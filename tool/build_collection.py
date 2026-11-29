@@ -33,7 +33,13 @@ Pe lângă cache, care ține REUȘITELE, se ține minte și un fel de eșec:
 TRANSPORT (rețea, timeout, 5xx, 429) NU se țin minte niciodată: sunt temporare,
 iar o oră de internet prost ar șterge definitiv sute de cântări bune din
 colecție. --retry-no-stanzas ignoră lista pentru rularea aceea, pentru cazul în
-care site-ul sau parserul se schimbă; fără expirare, fără reîncercări automate.
+care site-ul sau parserul se schimbă.
+
+Din 29 nov 2026 lista are și data probei („c123<TAB>2026-11-29”) și expiră
+după RETRY_DAYS (import_resursecrestine.py): 75569 și 301148 stăteau în ea, iar
+azi au câte 8 strofe. Liniile vechi, fără dată, sunt expirate. Textul luat din
+`window.cantecContent` (fetch_book_songs.convert) poartă `text_source`, iar
+ieșirea unică (write_songs_file, HOLD_BACK) decide dacă se publică.
 
 Output: tool/out/collections/<id>.json + tool/out/collections/collections.json
 Upload: gh release upload collections <files> -R timi-petre/worship-book-catalog,
@@ -42,14 +48,17 @@ of the file (write_package()), so it does not go out before it.
 """
 
 import argparse
+import datetime
 import json
 import pathlib
 import sys
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from import_resursecrestine import CATALOG_FILE, OUT, fetch, write_package  # noqa: E402
-from fetch_book_songs import canonical_book, to_chordpro  # noqa: E402
+from import_resursecrestine import (  # noqa: E402
+    CATALOG_FILE, OUT, RETRY_DAYS, _is_icam, fetch, latest_records, today,
+    write_package)
+from fetch_book_songs import canonical_book, convert  # noqa: E402
 
 RELEASE_URL = (
     "https://github.com/timi-petre/worship-book-catalog"
@@ -76,25 +85,18 @@ def eligible_entries():
             continue
         if canonical_book(rec.get("album", "")):
             continue  # belongs to a bundled hymnal, not collection material
+        if _is_icam("", "", "", rec.get("album", "")):
+            continue  # write_songs_file() would refuse the whole collection
         entries.append(rec)
     return entries
 
 
 def crawled_chordpro():
-    """ChordPro already fetched by fetch_book_songs.py, keyed by 'c' id."""
-    docs = {}
-    songs_file = OUT / "cantece_songs.jsonl"
-    if songs_file.exists():
-        for line in songs_file.read_text().split("\n"):
-            if not line.strip():
-                continue
-            try:
-                rec = json.loads(line)
-            except json.JSONDecodeError:
-                continue  # partial last line while the crawler still appends
-            if rec.get("ok") and rec.get("chordpro"):
-                docs[rec["id"]] = rec["chordpro"]
-    return docs
+    """Songs already fetched by fetch_book_songs.py, keyed by 'c' id: the
+    last record per id, when it has text (a partial last line, while the
+    crawler still appends, is skipped by the reader)."""
+    return {sid: rec for sid, rec in latest_records(OUT / "cantece_songs.jsonl").items()
+            if rec.get("ok") and rec.get("chordpro")}
 
 
 def main() -> None:
@@ -130,25 +132,32 @@ def main() -> None:
     col_dir.mkdir(parents=True, exist_ok=True)
     cache = col_dir / f"{args.cid}.songs.jsonl"
 
-    # Pagini care au raspuns dar n-au strofe. Langa cache, acelasi format: o
-    # linie pe id. Se scrie la fiecare esec, nu la final, fiindca rularea din
-    # CI e taiata cu SIGTERM la bugetul de timp.
+    # Pagini care au raspuns dar n-au strofe. Langa cache, o linie pe id, cu
+    # data probei dupa un TAB. Se scrie la fiecare esec, nu la final, fiindca
+    # rularea din CI e taiata cu SIGTERM la bugetul de timp.
     fail_file = col_dir / f"{args.cid}.no-stanzas.txt"
-    memorate = set()
+    memorate = {}  # id -> data ultimei probe ("" la liniile de dinainte de date)
     if fail_file.exists():
-        memorate = {
-            x.strip() for x in fail_file.read_text().split("\n") if x.strip()
-        }
+        for x in fail_file.read_text().split("\n"):
+            sid, _, data = x.strip().partition("\t")
+            if sid:
+                memorate[sid] = max(memorate.get(sid, ""), data)
+    azi = datetime.date.today()
+
+    def proaspata(sid: str) -> bool:
+        data = memorate.get(sid)
+        return bool(data) and (azi - datetime.date.fromisoformat(data)).days < RETRY_DAYS
+
     # --retry-no-stanzas citeste lista (ca sa nu scrie dubluri) dar nu mai sare
     # peste nimic: e reincercarea manuala, pentru cand site-ul s-a schimbat.
-    fara_strofe = set() if args.retry_no_stanzas else set(memorate)
+    fara_strofe = set() if args.retry_no_stanzas else {s for s in memorate if proaspata(s)}
 
     def tine_minte(sid: str) -> None:
-        if sid in memorate:
+        if proaspata(sid):
             return
-        memorate.add(sid)
+        memorate[sid] = today()
         with fail_file.open("a", encoding="utf-8") as f:
-            f.write(sid + "\n")
+            f.write(f"{sid}\t{memorate[sid]}\n")
 
     done = {}
     if cache.exists():
@@ -176,21 +185,27 @@ def main() -> None:
         todo = []
 
     crawled = crawled_chordpro() if todo else {}
+    # Fără text la fetch_book_songs.py: îl reia el, după RETRY_DAYS (pasul de
+    # dinainte în workflow). Cerut și aici, fiecare pagină s-ar cere de două
+    # ori, iar la prima rulare de după 29 nov 2026 ar fi fost ~1.900.
+    probed = set(latest_records(OUT / "cantece_songs.jsonl")) if todo else set()
     failed = 0
     with cache.open("a", encoding="utf-8") as out:
         for n, meta in enumerate(todo, 1):
             sid = "c" + meta["id"]
             if sid in done or sid in fara_strofe:
                 continue
+            if sid in probed and sid not in crawled:
+                continue
             if sid in crawled:
-                chordpro = crawled[sid]
+                fields = crawled[sid]
             else:
                 try:
                     page = fetch(meta["url"])
                     # book="" here: no "# Carte:" comment in the ChordPro
                     # (the album is just a site grouping); the JSON `book`
                     # field below is what groups the collection in the app.
-                    chordpro = to_chordpro(page, meta, "")
+                    fields = convert(page, meta, "")
                 except Exception as e:  # noqa: BLE001
                     # ESEC DE TRANSPORT (sau o crapatura a parserului): n-am
                     # ajuns la pagina. Temporar, deci NU se tine minte, altfel
@@ -206,9 +221,9 @@ def main() -> None:
                     print(f"  !! {meta['url']}: {e!r}", flush=True)
                     failed += 1
                     continue
-            if not chordpro:
-                # ESEC DE CONTINUT: pagina a raspuns, dar structura ei n-are
-                # versuri. Nu se schimba la reincercare, deci se tine minte.
+            if not fields["chordpro"]:
+                # ESEC DE CONTINUT: pagina a raspuns, dar n-are versuri, nici
+                # strofe, nici cantecContent. Se tine minte RETRY_DAYS.
                 print(f"  -- no stanzas: {meta['url']}", flush=True)
                 tine_minte(sid)
                 failed += 1
@@ -220,8 +235,10 @@ def main() -> None:
                 "theme": meta.get("theme", ""),
                 "url": meta["url"],
                 "album": meta.get("album", ""),
-                "chordpro": chordpro,
+                "chordpro": fields["chordpro"],
             }
+            if fields.get("text_source"):
+                rec["text_source"] = fields["text_source"]  # HOLD_BACK decides
             done[sid] = rec
             out.write(json.dumps(rec, ensure_ascii=False) + "\n")
             out.flush()

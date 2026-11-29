@@ -1,9 +1,21 @@
 #!/usr/bin/env python3
-"""One-time importer: resursecrestine.ro chord sheets -> ChordPro catalog.
+"""Importer: resursecrestine.ro chord sheets -> ChordPro catalog.
 
 Enumerates all songs in the "acorduri" (chords) section via the site's
-alphabetical index, fetches each song page, converts the chords-over-lyrics
-HTML into ChordPro, and writes assets/catalog/catalog.json for the app.
+unfiltered listing (walk_listing(), below), fetches each song page, converts
+the chords-over-lyrics HTML into ChordPro, and writes
+assets/catalog/catalog.json for the app.
+
+The listing (29 nov 2026, docs/investigatie-resursecrestine-2026-11-29.md).
+Until then both sections were enumerated letter by letter, A..Z without Q and
+X: 12 chord sheets and 70 songs whose title starts with a digit, a quote, a
+dot, Cyrillic or "[unnamed]" sit under no letter and were never seen. The
+song scan also restarted at A every week and ran out of budget around I, so
+186 songs uploaded since July under J..Z never came in. The unfiltered list
+(`index-alfabetic/0`) has every song, newest first in strict id order
+(checked on all 33.257 entries), so a weekly look at its first pages finds
+every new upload; a rotating full pass, resumed from a saved cursor, finds
+what sits deep in it and what the site deleted.
 
 Content license: the site's terms license user-submitted content under
 CC BY-NC-SA 3.0 (attribution + non-commercial + share-alike). Every song
@@ -15,7 +27,8 @@ retries with backoff. Resumable: progress is stored in tool/out/*.jsonl and
 already-fetched songs are skipped on re-run.
 
 Usage:
-  python3 tool/import_resursecrestine.py enumerate   # build the song index
+  python3 tool/import_resursecrestine.py enumerate [--sweep-pages N]
+                                                     # build the song index
   python3 tool/import_resursecrestine.py fetch       # fetch + convert songs
   python3 tool/import_resursecrestine.py finalize    # write catalog.json
   python3 tool/import_resursecrestine.py all         # all three phases
@@ -41,50 +54,298 @@ write_songs_file(), the one function catalog.json, the book packages and the
 collections are written through.
 """
 
+import collections
+import datetime
 import hashlib
 import html
 import http.client
 import json
+import os
 import pathlib
 import random
 import re
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-# Both must sit next to this file in EVERY copy of tool/, the public repo's
-# included: a missing one stops the run instead of publishing unguarded.
+# All three must sit next to this file in EVERY copy of tool/, the public
+# repo's included: a missing one stops the run instead of publishing unguarded.
+from b3_autori import B3_AUTHORS  # noqa: E402
 from fetch_cantaricrestine import BOOKS as CC_BOOKS  # noqa: E402
 from icam_ids import ICAM_IDS  # noqa: E402
 
 BASE = "https://www.resursecrestine.ro"
-# Letters as listed on the site's alphabetical index (no Q, no X).
-LETTERS = list("ABCDEFGHIJKLMNOPRSTUVWYZ")
-UA = "CantariDeLaudaImport/1.0 (one-time catalog import; contact: ontagonal@gmail.com)"
+# The requests say what makes them and never pose as a browser (audit
+# 1.15.0, S12). The contact address is not written here: the weekly run
+# takes the whole User-Agent from CATALOG_UA, an Actions variable of
+# worship-book-catalog that its owner sets; without it, the tool name alone.
+UA = os.environ.get("CATALOG_UA") or "CantariDeLaudaImport/1.0 (catalog import)"
 OUT = pathlib.Path(__file__).parent / "out"
 INDEX_FILE = OUT / "index.jsonl"
 SONGS_FILE = OUT / "songs.jsonl"
 CATALOG_FILE = pathlib.Path(__file__).parent.parent / "assets" / "catalog" / "catalog.json"
 
-DELAY_S = 0.9  # base delay between requests
+# Base delay between requests: with the jitter and the response time, never
+# more than one request a second.
+DELAY_S = 1.0
 
 
-def fetch(url: str, tries: int = 4) -> str:
-    """GET a URL politely, with retries and backoff. Returns decoded body."""
+class NotFound(RuntimeError):
+    """404 or 410: the page is gone, asking 3 more times would not bring it
+    back. A RuntimeError, so every caller that skips a failed page still does."""
+
+
+def fetch(url: str, tries: int = 4, with_url: bool = False):
+    """GET a URL politely, with retries and backoff. Returns the decoded body,
+    or (body, final URL after redirects) with `with_url`."""
     for attempt in range(tries):
         time.sleep(DELAY_S + random.uniform(0.0, 0.4))
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=30) as resp:
-                return resp.read().decode("utf-8", errors="replace")
+                body = resp.read().decode("utf-8", errors="replace")
+                return (body, resp.geturl()) if with_url else body
         except (urllib.error.URLError, TimeoutError, ConnectionError,
                 http.client.IncompleteRead, http.client.HTTPException) as e:
+            if isinstance(e, urllib.error.HTTPError) and e.code in (404, 410):
+                raise NotFound(f"{e.code}: {url}") from e
             wait = 5 * (attempt + 1)
             print(f"  ! {e} -> retry in {wait}s", flush=True)
             time.sleep(wait)
     raise RuntimeError(f"failed after {tries} tries: {url}")
+
+
+def today() -> str:
+    return datetime.date.today().isoformat()
+
+
+# A page that answered without usable content is asked again after this many
+# days (29 nov 2026). Until then such a record was final: 75569 and 301148
+# stayed "without stanzas" although the site has 8 stanzas on each today, and
+# c253275 was blocked for good. Transport failures are never recorded at all.
+RETRY_DAYS = 30
+
+
+def is_due(rec) -> bool:
+    """A content failure whose last probe is older than RETRY_DAYS (records
+    from before 29 nov 2026 carry no date: due)."""
+    if rec.get("ok"):
+        return False
+    probed = rec.get("probed")
+    if not probed:
+        return True
+    age = datetime.date.today() - datetime.date.fromisoformat(probed)
+    return age.days >= RETRY_DAYS
+
+
+def latest_records(path):
+    """id -> the LAST record of an append-only .jsonl state file: a re-probe
+    appends a new record for the same id instead of rewriting the file."""
+    return {rec["id"]: rec for rec in _read_jsonl(path)}
+
+
+# ------------------------------------------------------------ the listing
+
+ANNOUNCED = re.compile(r"<strong>\s*([\d.]+)\s+rezultate\s*</strong>")
+QUIET_PAGES = 2  # "noutăți": stop after this many pages without a new id
+# Pages of the rotating full pass per run: the chord list (241 pages) is done
+# every week, the song list (1.423) every third week, at ~2 s a page in CI.
+SWEEP_PAGES = 500
+
+
+def _listing_url(section, page):
+    url = f"{BASE}/{section}/index-alfabetic/0"
+    return url if page == 1 else f"{url}/pagina/{page}"
+
+
+def _gone_file():
+    return OUT / "gone.jsonl"
+
+
+def gone_ids():
+    """Catalog ids (acorduri: "123", cantece: "c123") of the songs the site
+    deleted, as verified by walk_listing(): write_songs_file() drops them."""
+    return {rec["id"] for rec in _read_jsonl(_gone_file())}
+
+
+def _save_json(path, data):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)
+
+
+def _is_gone(section, sid, url):
+    """True when the song's own page is gone: 404/410, or a redirect away from
+    it (a deleted song lands on the section's front page, seen 29 nov 2026).
+    None when the site could not be reached: nothing is decided then."""
+    try:
+        _, final = fetch(url, with_url=True)
+    except NotFound:
+        return True
+    except RuntimeError:
+        return None
+    return f"/{section}/{sid}/" not in final
+
+
+def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_PAGES):
+    """Brings index_file up to the site's listing; returns the run's report.
+
+    1. "noutăți": pages from the first one, until QUIET_PAGES in a row bring
+       no new id. The list is newest first, so this finds every new upload.
+    2. The rotating full pass: at most `sweep_pages` pages from the saved
+       cursor (<section>_sweep.json); every page read goes to
+       <section>_sweep_seen.txt, both flushed page by page, so a run cut by its
+       time budget loses nothing. New ids found deep in the list (titles
+       under no letter) are indexed like any other.
+    3. When the pass reaches the end, the indexed songs it did not see are
+       candidates, and each one's own page decides (_is_gone): the list
+       shifts while the pass spans several runs, so "not seen" alone would
+       delete live songs. Verified ones go to gone.jsonl; a song seen in the
+       list again leaves it.
+
+    A listing page inside the announced range that comes back without
+    entries stops the run (exit 1): a site that changed its markup must not
+    look like a site with nothing new. A transport failure only ends this
+    walk with a warning; the next run resumes.
+    """
+    OUT.mkdir(parents=True, exist_ok=True)
+    prefix = "" if section == "acorduri" else "c"
+    index = latest_records(index_file)
+    gone = {rec["id"]: rec for rec in _read_jsonl(_gone_file())}
+    cursor_file = OUT / f"{section}_sweep.json"
+    seen_file = OUT / f"{section}_sweep_seen.txt"
+    cursor = {"page": 1, "pending": []}
+    if cursor_file.exists():
+        cursor = json.loads(cursor_file.read_text(encoding="utf-8"))
+    back, added = set(), 0
+    announced = last = None
+
+    def read_page(page):
+        nonlocal announced, last
+        body = fetch(_listing_url(section, page))
+        if page == 1:
+            m = ANNOUNCED.search(body)
+            announced = int(m.group(1).replace(".", "")) if m else 0
+            nums = [int(x) for x in re.findall(
+                rf"/{section}/index-alfabetic/0/pagina/(\d+)", body)]
+            last = max(nums, default=1)
+        entries = entry_re.findall(body)
+        if not entries and announced and page <= last:
+            sys.exit(f"::error title=Lista {section} goala::pagina {page} din {last} "
+                     f"n-are nicio cantare, desi site-ul anunta {announced}; "
+                     "structura s-a schimbat? Nu scriu nimic.")
+        return entries
+
+    def take(entries, out, seen):
+        nonlocal added
+        new = 0
+        for path, sid, _slug, title, tail in entries:
+            if prefix + sid in gone:
+                back.add(prefix + sid)
+            if sid in index:
+                continue
+            rec = make_record(path, sid, title, tail)
+            index[sid] = rec
+            out.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            new += 1
+        out.flush()
+        seen.write("".join(e[1] + "\n" for e in entries))
+        seen.flush()
+        added += new
+        return new
+
+    with index_file.open("a", encoding="utf-8") as out, \
+            seen_file.open("a", encoding="utf-8") as seen:
+        try:
+            page, quiet = 1, 0
+            while quiet < QUIET_PAGES:
+                entries = read_page(page)
+                if not entries:
+                    break  # past the last page: empty, with 200
+                quiet = 0 if take(entries, out, seen) else quiet + 1
+                page += 1
+            print(f"[{section}] noutati: {page - 1} pagini, +{added}", flush=True)
+            page = cursor["page"]
+            for _ in range(sweep_pages):
+                if page > last or cursor["pending"]:
+                    break
+                entries = read_page(page)
+                if not entries:
+                    break
+                take(entries, out, seen)
+                page += 1
+                cursor["page"] = page
+                _save_json(cursor_file, cursor)
+            if page > last and not cursor["pending"]:
+                seen.flush()
+                seen_ids = set(seen_file.read_text(encoding="utf-8").split())
+                cursor = {"page": 1, "pending": sorted(
+                    (sid for sid in index
+                     if sid not in seen_ids and prefix + sid not in gone),
+                    key=int)}
+                _save_json(cursor_file, cursor)
+                seen.truncate(0)
+                print(f"[{section}] trecere completa; {len(cursor['pending'])} "
+                      "nevazute de verificat", flush=True)
+        except RuntimeError as e:
+            print(f"::warning title=Lista {section} intrerupta::{e}. "
+                  "Reiau de aici la rularea urmatoare.", flush=True)
+
+    verified = 0
+    while cursor["pending"]:
+        sid = cursor["pending"][0]
+        rec = index.get(sid, {})
+        state = _is_gone(section, sid, rec.get("url", ""))
+        if state is None:
+            break  # the site is unreachable: decide next run
+        if state:
+            gone[prefix + sid] = {"id": prefix + sid, "url": rec.get("url", ""),
+                                  "title": rec.get("title", ""), "date": today()}
+            with _gone_file().open("a", encoding="utf-8") as g:
+                g.write(json.dumps(gone[prefix + sid], ensure_ascii=False) + "\n")
+            verified += 1
+        cursor["pending"].pop(0)
+        _save_json(cursor_file, cursor)
+    if back:
+        for gid in back:
+            gone.pop(gid, None)
+        _gone_file().write_text("".join(
+            json.dumps(r, ensure_ascii=False) + "\n" for r in gone.values()),
+            encoding="utf-8")
+        print(f"[{section}] {len(back)} inapoi pe site, scoase din gone.jsonl")
+
+    in_gone = sum(1 for g in gone if g.startswith("c") == bool(prefix))
+    report = {"announced": announced, "index": len(index), "gone": in_gone,
+              "new": added, "newly_gone": verified, "sweep_page": cursor["page"],
+              "last_page": last, "pending": len(cursor["pending"]), "date": today()}
+    _report(section, report)
+    return report
+
+
+def _report(section, report):
+    """Announced vs indexed, in the log, the run summary and raport_liste.json.
+    A gap past the threshold is a ::warning, not silence."""
+    rf = OUT / "raport_liste.json"
+    allr = json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else {}
+    allr[section] = report
+    _save_json(rf, allr)
+    if report["announced"] is None:
+        return  # page 1 never answered: the warning above says why
+    gap = report["announced"] - (report["index"] - report["gone"])
+    line = (f"{section}: site {report['announced']}, index {report['index']}, "
+            f"sterse {report['gone']}, noi {report['new']}, trecerea la pagina "
+            f"{report['sweep_page']} din {report['last_page']}")
+    print(line, flush=True)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"- {line}\n")
+    if gap > max(25, report["announced"] // 200):
+        print(f"::warning title=Index {section} in urma site-ului::lipsesc {gap} "
+              "fata de cat anunta site-ul; trecerea completa le aduce", flush=True)
 
 
 # ---------------------------------------------------------------- enumerate
@@ -98,74 +359,22 @@ AUTHOR_IN_ENTRY = re.compile(r'index-autori/[^"]*"[^>]*>\s*([^<]+?)\s*</a>', re.
 THEME_IN_ENTRY = re.compile(r'index-tematic/[^"]*"[^>]*>\s*([^<]+?)\s*</a>', re.S)
 
 
-def enumerate_songs() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    seen = set()
-    if INDEX_FILE.exists():
-        for line in INDEX_FILE.read_text().split("\n"):
-            if line.strip():
-                seen.add(json.loads(line)["id"])
-        print(f"resuming enumeration; {len(seen)} songs already indexed")
+def _acorduri_record(path, sid, title, tail):
+    author_m = AUTHOR_IN_ENTRY.search(tail)
+    theme_m = THEME_IN_ENTRY.search(tail)
+    return {
+        "id": sid,
+        "url": BASE + path,
+        "title": html.unescape(title).strip(),
+        "author": html.unescape(author_m.group(1)).strip() if author_m else "",
+        "theme": html.unescape(theme_m.group(1)).strip() if theme_m else "",
+    }
 
-    done_letters = set()
-    progress = OUT / "letters_done.txt"
-    if progress.exists():
-        done_letters = set(progress.read_text().split())
 
-    with INDEX_FILE.open("a", encoding="utf-8") as out:
-        for letter in LETTERS:
-            if letter in done_letters:
-                continue
-            page = 1
-            found_letter = 0
-            prev_page_ids = None
-            while True:
-                url = f"{BASE}/acorduri/index-alfabetic/{letter}"
-                if page > 1:
-                    url += f"/pagina/{page}"
-                body = fetch(url)
-                entries = LISTING_ENTRY.findall(body)
-                if not entries:
-                    break
-                # Out-of-range page numbers return the last page again: stop
-                # when a page repeats. Pages whose songs are all already seen
-                # (from an interrupted earlier run) must still advance.
-                page_ids = {e[1] for e in entries}
-                if page_ids == prev_page_ids:
-                    break
-                prev_page_ids = page_ids
-                new_here = 0
-                for path, sid, slug, title, tail in entries:
-                    if sid in seen:
-                        continue
-                    seen.add(sid)
-                    new_here += 1
-                    author_m = AUTHOR_IN_ENTRY.search(tail)
-                    theme_m = THEME_IN_ENTRY.search(tail)
-                    out.write(
-                        json.dumps(
-                            {
-                                "id": sid,
-                                "url": BASE + path,
-                                "title": html.unescape(title).strip(),
-                                "author": html.unescape(author_m.group(1)).strip()
-                                if author_m
-                                else "",
-                                "theme": html.unescape(theme_m.group(1)).strip()
-                                if theme_m
-                                else "",
-                            },
-                            ensure_ascii=False,
-                        )
-                        + "\n"
-                    )
-                out.flush()
-                found_letter += new_here
-                print(f"[{letter}] page {page}: +{new_here} (letter total {found_letter})", flush=True)
-                page += 1
-            with progress.open("a") as p:
-                p.write(letter + "\n")
-    print(f"enumeration done: {len(seen)} songs indexed")
+def enumerate_songs(sweep_pages=SWEEP_PAGES) -> None:
+    r = walk_listing("acorduri", LISTING_ENTRY, INDEX_FILE, _acorduri_record,
+                     sweep_pages)
+    print(f"enumeration done: {r['index']} songs indexed")
 
 
 # ---------------------------------------------------------------- conversion
@@ -550,13 +759,17 @@ def fetch_songs() -> None:
     if not INDEX_FILE.exists():
         sys.exit("run the 'enumerate' phase first")
     index = [json.loads(l) for l in INDEX_FILE.read_text().split("\n") if l.strip()]
-    done = set()
-    if SONGS_FILE.exists():
-        for line in SONGS_FILE.read_text().split("\n"):
-            if line.strip():
-                done.add(json.loads(line)["id"])
-    todo = [e for e in index if e["id"] not in done]
-    print(f"{len(index)} indexed, {len(done)} fetched, {len(todo)} to go")
+    records = latest_records(SONGS_FILE)
+    gone = gone_ids()
+    # Never fetched first, then the content failures past RETRY_DAYS, the
+    # oldest probe first; songs the site deleted are not asked for.
+    new = [e for e in index if e["id"] not in records and e["id"] not in gone]
+    due = sorted((e for e in index if e["id"] in records and e["id"] not in gone
+                  and is_due(records[e["id"]])),
+                 key=lambda e: records[e["id"]].get("probed", ""))
+    todo = new + due
+    print(f"{len(index)} indexed, {len(records)} fetched, {len(new)} new, "
+          f"{len(due)} to re-probe")
 
     failed = 0
     with SONGS_FILE.open("a", encoding="utf-8") as out:
@@ -576,6 +789,7 @@ def fetch_songs() -> None:
             # later (phase 'reconvert') without hitting the site again.
             record["html"] = wrapper or ""
             record["page_title"] = page_title
+            record["probed"] = today()
             out.write(json.dumps(record, ensure_ascii=False) + "\n")
             out.flush()
             if n % 25 == 0 or n == len(todo):
@@ -685,16 +899,22 @@ CURATED_DIR = pathlib.Path(__file__).parent / "curated"
 ICAM_BOOK = "Laudele Domnului"
 
 
-def _is_icam(song_id, text="", book=""):
+def _is_icam(song_id, text="", book="", album=""):
     """Whether a song (or a correction) belongs to "Laudele Domnului", whose
     2024 text from Editura ICAM is licensed for the app ONLY (ADR 0016): its
     ids (tool/icam_ids.py, plus the `ld24-` ones), its source marker
     `ld2024/` and its book name, which the public catalog no longer carries
     under any source. The old cantaricrestine.ro text of the same book is
-    out too, so the name alone is enough to refuse."""
+    out too, so the name alone is enough to refuse.
+
+    The album too (29 nov 2026): a song uploaded on resursecrestine.ro with
+    the album "Laudele Domnului" gets no `book` (canonical_book() does not
+    know the name) and would pass every check above. None on the site that
+    day, but the full listing pass brings in whatever appears."""
     return (str(song_id) in ICAM_IDS or str(song_id).startswith("ld24-")
             or "ld2024/" in text or book == ICAM_BOOK
-            or f"# Carte: {ICAM_BOOK}" in text)
+            or f"# Carte: {ICAM_BOOK}" in text
+            or _fold_search(ICAM_BOOK) in _fold_search(album))
 
 
 # Songs taken out of EVERY published file, by id. The sources keep serving
@@ -708,6 +928,68 @@ REMOVED_SONGS = {
     "c5935",
     "c324953",
 }
+
+
+# Songs whose text the site serves only as a JavaScript string
+# (window.cantecContent, pages without labeled stanzas; fetch_book_songs.py),
+# 1.899 on 29 nov 2026. Most are international songs in English (Steven
+# Curtis Chapman, Michael W. Smith, Hillsong, Petra): the B3 risk of audit
+# 1.15.0 (docs/juridic.md, row B3; the rule in docs/audit-1.15.0-b3-autori.md,
+# copied in tool/b3_autori.py), which the 1.052 already published carry.
+# Until Timi decides, only the Romanian ones that B3 does not catch come in:
+# the rest is held back HERE, at the one exit, so neither the catalog nor a
+# collection can carry them. Their text stays in the state, so widening is
+# this tuple alone: ("B3",) lets the other languages in, () lets all in.
+# The songs with labeled stanzas never come here: theirs is the risk
+# already taken.
+HOLD_BACK = ("B3", "limba")
+_B3 = re.compile(r"\b(?:" + "|".join(B3_AUTHORS) + ")")
+_RO_WORDS = frozenset(
+    "si și de la pe cu ce sa să ma mă mi te tu eu el ea ne noi voi lor meu mea "
+    "tau tău ta tale mele sunt este e nu un o care cum am ai al din pentru "
+    "doamne domnul isus isuse dumnezeu dumnezeul tatal tatăl cer slava slavă".split())
+# English first, then the other languages seen among those pages (Italian,
+# Spanish, German, Hungarian), whose "e", "te", "tu" would count as Romanian.
+_FOREIGN_WORDS = frozenset(
+    "the you your my me i is of and to are we will for with his he thy thee "
+    "oh how lord god jesus love all be it that this "
+    "il che per io mio tuo dio sono con nelle signor signore gesu gesù "
+    "y que los las por señor ich und der die das ist nicht mein dich gott herr "
+    "és az hogy nem isten jézus uram".split())
+_RO_CHARS = re.compile("[ăâîșşțţ]")
+
+
+def _b3(author):
+    folded = unicodedata.normalize("NFKD", author).encode("ascii", "ignore")
+    return bool(_B3.search(folded.decode("ascii").lower()))
+
+
+def _is_romanian(text):
+    """ponytail: counts Romanian and foreign function words plus the letters
+    ăâîșț; a short Romanian text written without diacritics and with few
+    function words can come out "not Romanian" and wait with the held-back
+    ones, and a language missing from _FOREIGN_WORDS could pass as Romanian.
+    Checked on 29 nov 2026: 400 of 400 from Cântările Harului and 392 of 400
+    bookless songs judged Romanian (the 8 others are in English), 0 of 27
+    pages without stanzas misjudged. Upgrade: character n-gram profiles, if
+    Timi keeps the language rule."""
+    words = re.findall(r"[^\W\d_]+", text.lower())
+    if not words:
+        return False
+    ro = sum(w in _RO_WORDS for w in words) + len(_RO_CHARS.findall(text.lower()))
+    foreign = sum(w in _FOREIGN_WORDS for w in words)
+    return ro >= max(3, len(words) // 8) and ro > 2 * foreign
+
+
+def _held_back(song):
+    """Why a song stays out of every published file (HOLD_BACK), or None."""
+    if song.get("text_source") != "cantecContent":
+        return None
+    if "B3" in HOLD_BACK and _b3(song.get("author", "")):
+        return "B3"
+    if "limba" in HOLD_BACK and not _is_romanian(_strip_chordpro(song["chordpro"])):
+        return "limba"
+    return None
 
 
 PDC_BOOK = "Pe Drumul Credinței"  # the BCEV Union's book
@@ -830,17 +1112,32 @@ def write_songs_file(path, payload):
     # ICAM song here (a stale state, "ld" back in BOOKS, a hand-built input),
     # nothing is written (ADR 0016).
     icam = [s["id"] for s in payload["songs"]
-            if _is_icam(s["id"], s.get("chordpro", ""), s.get("book", ""))]
+            if _is_icam(s["id"], s.get("chordpro", ""), s.get("book", ""),
+                        s.get("album", ""))]
     if icam:
         sys.exit(f"{path.name}: {len(icam)} cantari din Laudele Domnului (ICAM), "
                  f"ex. {icam[:3]}; textul e licentiat doar pentru aplicatie, ADR 0016")
     # Dropped, not refused like ICAM: the sources bring them back every week
-    # (REMOVED_SONGS). In place, so a caller holding the list (the book
-    # packages) counts what was written; `count` follows.
+    # (REMOVED_SONGS), the state keeps the ones the site deleted (gone_ids(),
+    # verified by walk_listing()) and the held-back ones (HOLD_BACK). In
+    # place, so a caller holding the list (the book packages) counts what was
+    # written; `count` follows. `text_source` is a state marker, never shipped.
     songs = payload["songs"]
-    kept = [s for s in songs if str(s["id"]) not in REMOVED_SONGS]
+    gone = gone_ids()
+    out_of = collections.Counter()
+    kept = []
+    for s in songs:
+        sid = str(s["id"])
+        why = ("REMOVED_SONGS" if sid in REMOVED_SONGS
+               else "sterse de pe site" if sid in gone else _held_back(s))
+        if why:
+            out_of[why] += 1
+            continue
+        s.pop("text_source", None)
+        kept.append(s)
     if len(kept) != len(songs):
-        print(f"{path.name}: {len(songs) - len(kept)} scoase (REMOVED_SONGS)")
+        for why, n in sorted(out_of.items()):
+            print(f"{path.name}: {n} scoase ({why})")
         songs[:] = kept
         payload["count"] = len(kept)
     applied = rejected = 0
@@ -943,6 +1240,8 @@ def _content_hash(songs):
     h.update(json.dumps(LICENSES, ensure_ascii=False).encode("utf-8"))
     h.update(json.dumps([TEXT_FIELDS, sorted(COMMA_BELOW.items())]).encode("utf-8"))
     h.update(json.dumps(sorted(REMOVED_SONGS)).encode("utf-8"))
+    # The other two drops of write_songs_file(), for the same reason.
+    h.update(json.dumps([sorted(gone_ids()), HOLD_BACK, B3_AUTHORS]).encode("utf-8"))
     for f in sorted(CURATED_DIR.glob("*.cho")):
         h.update(f.name.encode("utf-8") + b"\0" + f.read_bytes())
     return h.hexdigest()
@@ -953,10 +1252,8 @@ def finalize() -> None:
         sys.exit("run the 'fetch' phase first")
     clean_lyrics = _load_clean_lyrics()
     songs = []
-    for line in SONGS_FILE.read_text().split("\n"):
-        if not line.strip():
-            continue
-        rec = json.loads(line)
+    # The last record per id: a re-probe appends (is_due).
+    for rec in latest_records(SONGS_FILE).values():
         if not rec.get("ok"):
             continue
         entry = {
@@ -982,10 +1279,12 @@ def finalize() -> None:
     if books_file.exists():
         numbers = _load_book_numbers()
         n_books = n_numbered = 0
-        for rec in _read_jsonl(books_file):
+        for rec in latest_records(books_file).values():
             # Same book name as the edition bundled in the app (ADR 0016):
             # from any public source it would merge into it in the Library.
-            if not rec.get("ok") or rec.get("book") == ICAM_BOOK:
+            # Dropped here, silently; write_songs_file() refuses (_is_icam).
+            if not rec.get("ok") or _is_icam("", "", rec.get("book", ""),
+                                             rec.get("album", "")):
                 continue
             entry = {
                 "id": rec["id"],
@@ -997,6 +1296,8 @@ def finalize() -> None:
                 "album": rec.get("album", ""),
                 "chordpro": rec["chordpro"],
             }
+            if rec.get("text_source"):
+                entry["text_source"] = rec["text_source"]  # HOLD_BACK decides
             # Hymn number within the book ("cântarea nr. N"), when fetched
             # (tool/fetch_book_numbers.py). Shown and searchable in the app.
             number = numbers.get(rec["id"])
@@ -1075,7 +1376,10 @@ def finalize() -> None:
 if __name__ == "__main__":
     phase = sys.argv[1] if len(sys.argv) > 1 else "all"
     if phase in ("enumerate", "all"):
-        enumerate_songs()
+        pages = SWEEP_PAGES
+        if "--sweep-pages" in sys.argv:
+            pages = int(sys.argv[sys.argv.index("--sweep-pages") + 1])
+        enumerate_songs(pages)
     if phase in ("fetch", "all"):
         fetch_songs()
     if phase == "reconvert":

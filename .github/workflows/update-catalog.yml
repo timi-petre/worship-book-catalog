@@ -73,38 +73,42 @@ jobs:
     timeout-minutes: 330
     env:
       GH_TOKEN: ${{ github.token }}
+      # User-Agent-ul cererilor spre resursecrestine.ro, cu adresa de contact:
+      # variabilă de Actions a repo-ului (Settings > Secrets and variables >
+      # Actions > Variables), pusă de proprietar. Fără ea, numele uneltei.
+      CATALOG_UA: ${{ vars.CATALOG_UA }}
     steps:
       - uses: actions/checkout@v4
 
+      # Ce se restaurează și ce se salvează stă într-o singură listă,
+      # STATE_FILES din tool/stare.py. Până pe 29 nov 2026 erau două liste
+      # aici, iar fișierul de progres al indexului de cântece lipsea din
+      # amândouă: fiecare rulare o lua de la A și nu trecea de I.
       - name: Restaurează starea importerului
         run: |
-          mkdir -p tool/out
-          gh release download state -p '*.gz' -D tool/out --clobber || echo "(fără stare, prima rulare descarcă tot)"
-          for f in tool/out/*.gz; do [ -e "$f" ] && gunzip -f "$f"; done
-          # Cache-ul colecției trăiește în collections/, acolo îl caută
-          # build_collection.py; în release-ul de stare stă plat.
-          mkdir -p tool/out/collections
-          # Cache-ul de reușite ȘI lista paginilor fără strofe: fără a doua,
-          # aceleași ~1.600 de pagini moarte s-ar cere din nou în fiecare
-          # săptămână, cu tot bugetul ars pe zero cântări noi.
-          for f in cantari-internet.songs.jsonl cantari-internet.no-stanzas.txt \
-                   cantarile-bibliei.songs.jsonl; do
-            if [ -e "tool/out/$f" ]; then mv "tool/out/$f" tool/out/collections/; fi
-          done
-          wc -l tool/out/*.jsonl tool/out/collections/*.jsonl \
-                tool/out/collections/*.txt 2>/dev/null || true
+          mkdir -p tool/out /tmp/stare
+          gh release download state -p '*.gz' -D /tmp/stare --clobber || echo "(fără stare, prima rulare descarcă tot)"
+          python3 tool/stare.py restore /tmp/stare
 
       # --- sursele, toate incrementale: fiecare script sare peste ce are deja
+      # Lista nefiltrată a site-ului, de la cel mai nou: noutățile, apoi o
+      # felie de 500 de pagini din trecerea completă, reluată din cursor
+      # (acordurile au 241 de pagini, deci trec întregi în fiecare săptămână;
+      # cântecele, 1.423, în trei săptămâni). Bugetul doar ca plasă: cursorul
+      # se salvează pagină cu pagină.
       - name: resursecrestine.ro, secțiunea acorduri
         run: |
-          rm -f tool/out/letters_done.txt
-          bash tool/ruleaza_cu_buget.sh 40m python3 tool/import_resursecrestine.py all
+          bash tool/ruleaza_cu_buget.sh 20m python3 tool/import_resursecrestine.py enumerate
+          bash tool/ruleaza_cu_buget.sh 20m python3 tool/import_resursecrestine.py fetch
 
       - name: resursecrestine.ro, indexul de cântece
-        run: bash tool/ruleaza_cu_buget.sh 20m python3 tool/scan_cantece_books.py
+        run: bash tool/ruleaza_cu_buget.sh 30m python3 tool/scan_cantece_books.py
 
+      # 75 de minute: o singură dată, la prima rulare după 29 nov 2026, se
+      # reiau și cele ~1.926 de pagini rămase „fără strofe” (textul lor e în
+      # cantecContent); ce nu încape se ia luni viitoare.
       - name: Cântările din cărți
-        run: bash tool/ruleaza_cu_buget.sh 60m python3 tool/fetch_book_songs.py
+        run: bash tool/ruleaza_cu_buget.sh 75m python3 tool/fetch_book_songs.py
 
       # Cererile spun cine le face (User-Agent cu contact), nu se dau drept
       # browser (auditul 1.15.0, S12). Dacă site-ul le refuză (401/403),
@@ -264,22 +268,13 @@ jobs:
       - name: Salvează starea importerului
         if: always()
         run: |
-          for f in index.jsonl songs.jsonl cantece_index.jsonl cantece_songs.jsonl \
-                   cantaricrestine_songs.jsonl chord_lyrics.jsonl book_numbers.jsonl; do
-            [ -e "tool/out/$f" ] && gzip -kf "tool/out/$f"
-          done
-          for f in cantari-internet.songs.jsonl cantari-internet.no-stanzas.txt \
-                   cantarile-bibliei.songs.jsonl; do
-            if [ -e "tool/out/collections/$f" ]; then
-              gzip -kf "tool/out/collections/$f"
-              mv "tool/out/collections/$f.gz" tool/out/
-            fi
-          done
+          rm -rf /tmp/stare-noua
+          python3 tool/stare.py save /tmp/stare-noua
           gh release create state --prerelease \
             -t "Stare importer (uz intern)" \
             -n "Fișiere interne pentru rulările incrementale, nu descărca manual." \
           || true
-          for f in tool/out/*.gz; do
+          for f in /tmp/stare-noua/*.gz; do
             [ -e "$f" ] && gh release upload state "$f" --clobber
           done
 
