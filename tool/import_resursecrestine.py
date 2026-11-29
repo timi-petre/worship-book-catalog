@@ -155,6 +155,11 @@ QUIET_PAGES = 2  # "noutăți": stop after this many pages without a new id
 # Pages of the rotating full pass per run: the chord list (241 pages) is done
 # every week, the song list (1.423) every third week, at ~2 s a page in CI.
 SWEEP_PAGES = 500
+# A candidate whose page does not answer moves to the back of its queue; after
+# this many runs it leaves the check, not deleted. This many unreachable in a
+# row and the check stops for the run: the site went down.
+GIVE_UP_RUNS = 3
+UNREACHABLE_STREAK = 3
 
 
 def _listing_url(section, page):
@@ -243,11 +248,14 @@ def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_P
        instead. Then the indexed songs it did not see are candidates, unless
        there are more than max(200, 2% of the index): that is a site in
        trouble, not deletions, so a ::warning and nothing deleted.
-    4. Each candidate's own page decides (_page_state), after a canary: a
-       song listed in this very run must come out alive, or the run stops.
-       A redirect onto the section's front page deletes at once; a 404 must
-       be seen again by a later run; anything else deletes nothing. Deleted
-       ones go to gone.jsonl; a song seen in the list again leaves it.
+    4. Each candidate's own page decides (_page_state), after a canary
+       (_canary): a song listed in this very run must come out alive, or the
+       run stops. A redirect onto the section's front page deletes at once; a
+       404 must be seen again by a later run; any other redirect deletes
+       nothing and is named in a ::warning and in the report; a page that
+       does not answer goes to the back of the queue and, after GIVE_UP_RUNS
+       runs, leaves it undeleted. Deleted ones go to gone.jsonl; a song seen
+       in the list again leaves it.
 
     Stops the run (exit 1), so nothing gets published: a first page without
     songs or without "N rezultate" while we hold an index (maintenance, a
@@ -263,7 +271,7 @@ def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_P
     cursor = {"pass": 1, "page": 1, "reached_last": False, "pending": [], "recheck": []}
     if cursor_file.exists():
         cursor.update(json.loads(cursor_file.read_text(encoding="utf-8")))
-    back, listed_now, added = set(), [], 0
+    back, listed_now, added, over_cap = set(), [], 0, []
     announced = last = None
 
     def stop(why):
@@ -349,9 +357,12 @@ def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_P
                                    and prefix + sid not in gone), key=int)
                     cap = max(200, len(index) // 50)
                     if len(cand) > cap:
+                        # All of them in raport_liste.json, for the check by
+                        # hand (docs/runbook.md, §2): none is deleted.
+                        over_cap = cand
                         print(f"::warning title=Prea multe nevazute in {section}::"
                               f"{len(cand)} peste pragul de {cap}; nu sterg nimic, "
-                              "de verificat de mana", flush=True)
+                              f"de verificat de mana (primele: {cand[:10]})", flush=True)
                     else:
                         fresh["pending"] = cand
                     print(f"[{section}] trecere completa ({len(seen_ids)} vazute); "
@@ -364,42 +375,61 @@ def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_P
             print(f"::warning title=Lista {section} intrerupta::{e}. "
                   "Reiau de aici la rularea urmatoare.", flush=True)
 
-    verified = 0
+    verified, unknown, gave_up = 0, [], []
     if (cursor["pending"] or cursor["recheck"]) and listed_now:
-        state = _page_state(section, listed_now[0], index[listed_now[0]].get("url", ""))
-        if state in ("deleted", "404", "unknown"):
-            stop(f"canarul {listed_now[0]}, listat chiar acum, iese „{state}” la "
-                 "verificare; verificarea nu mai e de incredere.")
-        if state == "unreachable":
+        if _canary(section, index, listed_now, stop) == "unreachable":
             print(f"::warning title=Verificare {section} amanata::site-ul nu "
                   "raspunde la canar; reiau la rularea urmatoare", flush=True)
         else:
+            tries = cursor.setdefault("tries", {})
+            streak = 0  # unreachable in a row: the site went down, stop for now
+
+            def defer(queue, sid):
+                """An unreachable candidate goes to the back of its queue; after
+                GIVE_UP_RUNS runs it leaves, NOT deleted, named in a warning,
+                so one page that always answers 5xx or 403 cannot hold the
+                full pass back forever (review, 29 nov 2026)."""
+                tries[sid] = tries.get(sid, 0) + 1
+                queue.remove(sid)
+                if tries[sid] >= GIVE_UP_RUNS:
+                    tries.pop(sid)
+                    gave_up.append(sid)
+                else:
+                    queue.append(sid)
+                _save_json(cursor_file, cursor)
+
             # 404s from an EARLIER run first: the second one that says so
-            # deletes. A snapshot, so the 404s found below wait for next run.
-            for sid in list(cursor["recheck"]):
-                rec = index.get(sid, {})
-                state = _page_state(section, sid, rec.get("url", ""))
-                if state == "unreachable":
-                    break
-                if state in ("deleted", "404"):
-                    _mark_gone(gone, prefix, sid, rec)
-                    verified += 1
-                cursor["recheck"].remove(sid)
-                _save_json(cursor_file, cursor)
-            while cursor["pending"] and state != "unreachable":
-                sid = cursor["pending"][0]
-                rec = index.get(sid, {})
-                state = _page_state(section, sid, rec.get("url", ""))
-                if state == "unreachable":
-                    break  # decide next run
-                if state == "deleted":
-                    _mark_gone(gone, prefix, sid, rec)
-                    verified += 1
-                elif state == "404":
-                    cursor["recheck"].append(sid)
-                cursor["pending"].pop(0)
-                _save_json(cursor_file, cursor)
-            _save_json(cursor_file, cursor)
+            # deletes; alive or anything else, it stays. A snapshot, so the
+            # 404s found below wait for the next run. Each candidate is asked
+            # at most once a run.
+            for queue in (cursor["recheck"], cursor["pending"]):
+                for sid in list(queue):
+                    if streak >= UNREACHABLE_STREAK:
+                        break
+                    rec = index.get(sid, {})
+                    state = _page_state(section, sid, rec.get("url", ""))
+                    if state == "unreachable":
+                        streak += 1
+                        defer(queue, sid)
+                        continue
+                    streak = 0
+                    if state == "deleted" or (state == "404" and queue is cursor["recheck"]):
+                        _mark_gone(gone, prefix, sid, rec)
+                        verified += 1
+                    elif state == "404":
+                        cursor["recheck"].append(sid)
+                    elif state == "unknown":
+                        unknown.append(sid)
+                    queue.remove(sid)
+                    tries.pop(sid, None)
+                    _save_json(cursor_file, cursor)
+            if gave_up:
+                print(f"::warning title=Nu raspund in {section}::{gave_up} n-au raspuns "
+                      f"la {GIVE_UP_RUNS} rulari; ies din verificare, NEsterse", flush=True)
+            if unknown:
+                print(f"::warning title=Redirect necunoscut in {section}::{unknown} "
+                      "trimit altundeva decat la ele sau la prima pagina; nesterse, "
+                      "de vazut de mana", flush=True)
     if back:
         for gid in back:
             gone.pop(gid, None)
@@ -411,9 +441,25 @@ def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_P
               "new": added, "newly_gone": verified, "sweep_page": cursor["page"],
               "pass": cursor["pass"], "last_page": last,
               "pending": len(cursor["pending"]), "recheck": len(cursor["recheck"]),
+              "unknown": unknown, "gave_up": gave_up, "over_cap": over_cap,
               "date": today()}
     _report(section, report)
     return report
+
+
+def _canary(section, index, listed_now, stop):
+    """"alive" or "unreachable"; stops the run otherwise. The last song read
+    in the listing must come out alive; when it looks deleted (it may have
+    been, just now), a second listed song decides before the run stops."""
+    picks = [listed_now[-1]] + [s for s in reversed(listed_now) if s != listed_now[-1]][:1]
+    seen = []
+    for sid in picks:
+        state = _page_state(section, sid, index[sid].get("url", ""))
+        if state in ("alive", "unreachable"):
+            return state
+        seen.append(f"{sid}: {state}")
+    stop(f"canarii {seen}, listati chiar acum, nu ies vii la verificare; "
+         "verificarea nu mai e de incredere.")
 
 
 def _report(section, report):
@@ -1233,7 +1279,7 @@ def write_songs_file(path, payload):
     songs = payload["songs"]
     gone = gone_ids()
     out_of = collections.Counter()
-    kept = []
+    kept, named = [], []
     for s in songs:
         sid = str(s["id"])
         why = ("REMOVED_SONGS" if sid in REMOVED_SONGS
@@ -1241,8 +1287,20 @@ def write_songs_file(path, payload):
         if why:
             out_of[why] += 1
             continue
-        s.pop("text_source", None)
+        if s.pop("text_source", None):
+            named.append(f"{sid} {s['title']}")
         kept.append(s)
+    # Each song from cantecContent that HOLD_BACK lets in, by name, in the log
+    # and the run summary, for whatever file it goes into: nobody has read
+    # them yet. Once: the marker is gone after this pass (write_package()
+    # writes a file twice; the book packages are cut from catalog.json).
+    if named:
+        print(f"{path.name}: din cantecContent, publicate {len(named)}:",
+              *named, sep="\n  ")
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                f.write(f"\n{path.name}, din cantecContent, publicate ({len(named)}):\n")
+                f.write("".join(f"- {x}\n" for x in named))
     if len(kept) != len(songs):
         for why, n in sorted(out_of.items()):
             print(f"{path.name}: {n} scoase ({why})")
@@ -1476,15 +1534,6 @@ def finalize() -> None:
         "content_hash": _content_hash(songs),
         "songs": songs,
     }
-    # Each song from cantecContent that HOLD_BACK lets in, by name, in the log
-    # and the run summary: they are the ones nobody has read yet.
-    passed = [f"{s['id']} {s['title']}" for s in songs
-              if s.get("text_source") and not _held_back(s)]
-    print(f"din cantecContent, publicate: {len(passed)}", *passed, sep="\n  ")
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-            f.write(f"\nDin cantecContent, publicate ({len(passed)}):\n")
-            f.write("".join(f"- {x}\n" for x in passed))
     write_songs_file(CATALOG_FILE, payload)
     size_mb = CATALOG_FILE.stat().st_size / 1e6
     print(f"catalog.json written: {len(songs)} songs, {size_mb:.1f} MB")

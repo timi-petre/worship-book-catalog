@@ -84,23 +84,26 @@ jobs:
       # STATE_FILES din tool/stare.py. Până pe 29 nov 2026 erau două liste
       # aici, iar fișierul de progres al indexului de cântece lipsea din
       # amândouă: fiecare rulare o lua de la A și nu trecea de I.
-      # Doar un release `state` care chiar lipsește înseamnă prima rulare; o
-      # descărcare picată din alt motiv (rețea, 5xx) oprește rularea, altfel
-      # ar lua totul de la zero. stare.py refuză și o stare venită pe jumătate.
+      # Doar un release `state` care chiar lipsește (HTTP 404 pe
+      # releases/tags/state) înseamnă prima rulare. Orice alt răspuns, ori o
+      # descărcare picată, oprește rularea, altfel ar lua totul de la zero.
+      # Codul HTTP decide, nu textul unei erori. stare.py refuză și o stare
+      # venită pe jumătate.
       - name: Restaurează starea importerului
         run: |
           if [ -z "$CATALOG_UA" ]; then
             echo "::warning title=CATALOG_UA lipsește::Cererile spre resursecrestine.ro și cantaricrestine.ro pleacă doar cu numele uneltei, fără contact. Variabila se pune în Settings > Secrets and variables > Actions > Variables."
           fi
           mkdir -p tool/out /tmp/stare
-          if ! out=$(gh release download state -p '*.gz' -D /tmp/stare --clobber 2>&1); then
-            if echo "$out" | grep -qi "release not found"; then
-              echo "(fără stare, prima rulare descarcă tot)"
-            else
-              echo "::error title=Starea nu s-a putut aduce::$out"
-              exit 1
-            fi
-          fi
+          code=$(curl -sS -o /dev/null -w '%{http_code}' \
+                   -H "Authorization: Bearer $GH_TOKEN" \
+                   "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/state" || true)
+          case "$code" in
+            200) gh release download state -p '*.gz' -D /tmp/stare --clobber ;;
+            404) echo "(fără stare, prima rulare descarcă tot)" ;;
+            *) echo "::error title=Starea nu s-a putut aduce::GitHub a răspuns '$code' la releases/tags/state; nu iau totul de la zero."
+               exit 1 ;;
+          esac
           python3 tool/stare.py restore /tmp/stare
 
       # --- sursele, toate incrementale: fiecare script sare peste ce are deja
