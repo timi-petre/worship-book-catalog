@@ -1085,13 +1085,15 @@ REMOVED_SONGS = {
 # Curtis Chapman, Michael W. Smith, Hillsong, Petra): the B3 risk of audit
 # 1.15.0 (docs/juridic.md, row B3; the rule in docs/audit-1.15.0-b3-autori.md,
 # copied in tool/b3_autori.py), which the 1.052 already published carry.
-# Until Timi decides, only the Romanian ones that B3 does not catch come in:
-# the rest is held back HERE, at the one exit, so neither the catalog nor a
-# collection can carry them. Their text stays in the state, so widening is
-# this tuple alone: ("B3",) lets the other languages in, () lets all in.
-# The songs with labeled stanzas never come here: theirs is the risk
-# already taken.
-HOLD_BACK = ("B3", "limba")
+#
+# Timi decided on 29 nov 2026, told it may more than double that risk: they
+# ALL come in (docs/juridic.md, §8). The tuple stays as the lever: a notice
+# from a rights holder is answered by putting "B3" and/or "limba" back, and
+# what it names is held back HERE, at the one exit, so neither the catalog
+# nor a collection can carry it; the text stays in the state, so no request
+# to the site is needed either way. The songs with labeled stanzas never
+# come here: theirs is the risk taken on 25 oct 2026.
+HOLD_BACK = ()
 _B3 = re.compile(r"\b(?:" + "|".join(B3_AUTHORS) + ")")
 _RO_WORDS = frozenset(
     "si și de la pe cu ce sa să ma mă mi te tu eu el ea ne noi voi lor meu mea "
