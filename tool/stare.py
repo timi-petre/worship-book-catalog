@@ -41,11 +41,30 @@ STATE_FILES = (
 )
 
 
+# The files every saved state has carried since the first weekly runs. A
+# download that brought some .gz but not one of these is a broken restore,
+# not a first run: going on would index and fetch everything again, or
+# publish books from half a state, so restore() stops (review, 29 nov 2026).
+REQUIRED = (
+    "index.jsonl", "songs.jsonl", "cantece_index.jsonl", "cantece_songs.jsonl",
+    "cantaricrestine_songs.jsonl", "chord_lyrics.jsonl", "book_numbers.jsonl",
+    "collections/cantari-internet.songs.jsonl",
+    "collections/cantari-internet.no-stanzas.txt",
+    "collections/cantarile-bibliei.songs.jsonl",
+)
+assert set(REQUIRED) <= set(STATE_FILES)
+
+
 def _flat(rel):
     return pathlib.PurePosixPath(rel).name + ".gz"
 
 
 def restore(src):
+    if any(src.glob("*.gz")):
+        missing = [rel for rel in REQUIRED if not (src / _flat(rel)).exists()]
+        if missing:
+            sys.exit(f"::error title=Stare incompleta::lipsesc {missing}; nu restaurez "
+                     "nimic, altfel rularea ar lua totul de la zero")
     for rel in STATE_FILES:
         gz = src / _flat(rel)
         if not gz.exists():

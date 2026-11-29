@@ -34,7 +34,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from import_resursecrestine import (  # noqa: E402
-    OUT, fetch, gone_ids, is_due, latest_records, today)
+    OUT, _neutralize_brackets, fetch, gone_ids, is_due, latest_records, today)
 
 INDEX = OUT / "cantece_index.jsonl"
 SONGS = OUT / "cantece_songs.jsonl"
@@ -44,9 +44,13 @@ STROFA = re.compile(
     r'<div class="strofa-text">(.*?)</div></div>',
     re.S,
 )
-# A JavaScript string literal; json.loads reads it once \' is undone.
+# A JavaScript string literal, escaped quotes included; json.loads reads it
+# once the two escapes JSON lacks are turned into its own (_JS_ESCAPE).
 CANTEC_CONTENT = re.compile(r'window\.cantecContent\s*=\s*("(?:[^"\\]|\\.)*")\s*;', re.S)
+# A backslash pair first, so "\\x41" (a literal backslash, then x41) stays.
+_JS_ESCAPE = re.compile(r"\\(\\|'|x([0-9a-fA-F]{2}))")
 BR = re.compile(r"<br\s*/?>")
+LINE_BREAK = re.compile(r"\r\n|\r|\n|<br\s*/?>", re.I)
 TAG = re.compile(r"<[^>]+>")
 
 
@@ -107,18 +111,26 @@ def cantec_content(page_html):
     m = CANTEC_CONTENT.search(page_html)
     if not m:
         return None
+    def js_to_json(e):
+        if e.group(1) == "'":
+            return "'"
+        if e.group(2):
+            return "\\u00" + e.group(2)
+        return e.group(0)  # an escaped backslash, as JSON writes it too
     try:
-        text = json.loads(m.group(1).replace("\\'", "'"))
+        text = json.loads(_JS_ESCAPE.sub(js_to_json, m.group(1)))
     except ValueError:
         return None
     return text if isinstance(text, str) and text.strip() else None
 
 
 def _text_body(text):
-    """Lines as the stanzas give them; a blank line between stanzas."""
+    """Lines as the stanzas give them; a blank line between stanzas. A line
+    break may be a <br> with no newline; a literal [ ] becomes ( ), as in the
+    chord sheets, or the app would read it as a chord (_neutralize_brackets)."""
     body = []
-    for raw_line in text.splitlines():
-        line = _clean(raw_line)
+    for raw_line in LINE_BREAK.split(text):
+        line = _neutralize_brackets(_clean(raw_line))
         if line:
             body.append(line)
         elif body and body[-1] != "":

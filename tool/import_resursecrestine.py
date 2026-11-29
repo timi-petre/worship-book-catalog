@@ -68,6 +68,7 @@ import sys
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -177,17 +178,53 @@ def _save_json(path, data):
     tmp.replace(path)
 
 
-def _is_gone(section, sid, url):
-    """True when the song's own page is gone: 404/410, or a redirect away from
-    it (a deleted song lands on the section's front page, seen 29 nov 2026).
-    None when the site could not be reached: nothing is decided then."""
+def _save_gone(gone):
+    """gone.jsonl rewritten whole, through a temp file: a run cut in the
+    middle leaves the old list or the new one, never half of it."""
+    tmp = _gone_file().with_suffix(".jsonl.tmp")
+    tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n"
+                           for r in gone.values()), encoding="utf-8")
+    tmp.replace(_gone_file())
+
+
+def _page_state(section, sid, url):
+    """What the song's own page says (narrowed by the review of 29 nov 2026):
+    "deleted"     a redirect exactly onto the section's front page, which is
+                  where the site sends a deleted song (seen that day);
+    "404"         404 or 410: deleted only when a LATER run says so again;
+    "alive"       the song's own page answered;
+    "unknown"     any other redirect (another song, a login, a notice);
+    "unreachable" 5xx, timeout, network: the site is not answering now.
+    Only the first two ever delete anything."""
     try:
         _, final = fetch(url, with_url=True)
     except NotFound:
-        return True
+        return "404"
     except RuntimeError:
-        return None
-    return f"/{section}/{sid}/" not in final
+        return "unreachable"
+    f, b = urllib.parse.urlsplit(final), urllib.parse.urlsplit(BASE)
+    if f"/{section}/{sid}/" in f.path:
+        return "alive"
+    if f.netloc == b.netloc and f.path.rstrip("/") == f"{b.path}/{section}":
+        return "deleted"
+    return "unknown"
+
+
+def _seen_ids(seen_file, pass_no):
+    """Ids the pass `pass_no` has seen. The file keeps "<pass>TAB<id>" lines,
+    so a new pass starts the moment the cursor says so, with no second write
+    that a cut run could leave undone."""
+    if not seen_file.exists():
+        return set()
+    tag = f"{pass_no}\t"
+    return {line[len(tag):] for line in seen_file.read_text(encoding="utf-8").split("\n")
+            if line.startswith(tag)}
+
+
+def _mark_gone(gone, prefix, sid, rec):
+    gone[prefix + sid] = {"id": prefix + sid, "url": rec.get("url", ""),
+                          "title": rec.get("title", ""), "date": today()}
+    _save_gone(gone)
 
 
 def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_PAGES):
@@ -196,20 +233,26 @@ def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_P
     1. "noutăți": pages from the first one, until QUIET_PAGES in a row bring
        no new id. The list is newest first, so this finds every new upload.
     2. The rotating full pass: at most `sweep_pages` pages from the saved
-       cursor (<section>_sweep.json); every page read goes to
-       <section>_sweep_seen.txt, both flushed page by page, so a run cut by its
-       time budget loses nothing. New ids found deep in the list (titles
-       under no letter) are indexed like any other.
-    3. When the pass reaches the end, the indexed songs it did not see are
-       candidates, and each one's own page decides (_is_gone): the list
-       shifts while the pass spans several runs, so "not seen" alone would
-       delete live songs. Verified ones go to gone.jsonl; a song seen in the
-       list again leaves it.
+       cursor (<section>_sweep.json, written through a temp file after each
+       page), starting after the pages the "noutăți" just read; every page
+       read goes to <section>_sweep_seen.txt with the pass number. A run cut
+       by its time budget loses nothing. New ids found deep in the list
+       (titles under no letter) are indexed like any other.
+    3. The pass ends only when its last page was read in this pass AND it saw
+       nearly as many songs as the site announces; a short pass starts again
+       instead. Then the indexed songs it did not see are candidates, unless
+       there are more than max(200, 2% of the index): that is a site in
+       trouble, not deletions, so a ::warning and nothing deleted.
+    4. Each candidate's own page decides (_page_state), after a canary: a
+       song listed in this very run must come out alive, or the run stops.
+       A redirect onto the section's front page deletes at once; a 404 must
+       be seen again by a later run; anything else deletes nothing. Deleted
+       ones go to gone.jsonl; a song seen in the list again leaves it.
 
-    A listing page inside the announced range that comes back without
-    entries stops the run (exit 1): a site that changed its markup must not
-    look like a site with nothing new. A transport failure only ends this
-    walk with a warning; the next run resumes.
+    Stops the run (exit 1), so nothing gets published: a first page without
+    songs or without "N rezultate" while we hold an index (maintenance, a
+    consent wall, a new paginator), and an empty page inside the announced
+    range. A transport failure only ends this walk with a warning.
     """
     OUT.mkdir(parents=True, exist_ok=True)
     prefix = "" if section == "acorduri" else "c"
@@ -217,32 +260,40 @@ def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_P
     gone = {rec["id"]: rec for rec in _read_jsonl(_gone_file())}
     cursor_file = OUT / f"{section}_sweep.json"
     seen_file = OUT / f"{section}_sweep_seen.txt"
-    cursor = {"page": 1, "pending": []}
+    cursor = {"pass": 1, "page": 1, "reached_last": False, "pending": [], "recheck": []}
     if cursor_file.exists():
-        cursor = json.loads(cursor_file.read_text(encoding="utf-8"))
-    back, added = set(), 0
+        cursor.update(json.loads(cursor_file.read_text(encoding="utf-8")))
+    back, listed_now, added = set(), [], 0
     announced = last = None
 
+    def stop(why):
+        sys.exit(f"::error title=Lista {section}::{why} Nu scriu nimic mai departe.")
+
     def read_page(page):
+        """Entries of a listing page; [] means the list ended."""
         nonlocal announced, last
         body = fetch(_listing_url(section, page))
+        entries = entry_re.findall(body)
         if page == 1:
             m = ANNOUNCED.search(body)
+            if (not entries or not m) and index:
+                stop(f"prima pagina vine fara cantari sau fara „N rezultate” "
+                     f"(intrari: {len(entries)}), desi avem {len(index)} in index; "
+                     "mentenanta, consimtamant sau alta paginare?")
             announced = int(m.group(1).replace(".", "")) if m else 0
             nums = [int(x) for x in re.findall(
                 rf"/{section}/index-alfabetic/0/pagina/(\d+)", body)]
             last = max(nums, default=1)
-        entries = entry_re.findall(body)
-        if not entries and announced and page <= last:
-            sys.exit(f"::error title=Lista {section} goala::pagina {page} din {last} "
-                     f"n-are nicio cantare, desi site-ul anunta {announced}; "
-                     "structura s-a schimbat? Nu scriu nimic.")
+        if not entries and page < last:
+            stop(f"pagina {page} din {last} n-are nicio cantare, desi site-ul "
+                 f"anunta {announced}; structura s-a schimbat?")
         return entries
 
     def take(entries, out, seen):
         nonlocal added
         new = 0
         for path, sid, _slug, title, tail in entries:
+            listed_now.append(sid)
             if prefix + sid in gone:
                 back.add(prefix + sid)
             if sid in index:
@@ -252,7 +303,7 @@ def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_P
             out.write(json.dumps(rec, ensure_ascii=False) + "\n")
             new += 1
         out.flush()
-        seen.write("".join(e[1] + "\n" for e in entries))
+        seen.write("".join(f"{cursor['pass']}\t{e[1]}\n" for e in entries))
         seen.flush()
         added += new
         return new
@@ -260,67 +311,107 @@ def walk_listing(section, entry_re, index_file, make_record, sweep_pages=SWEEP_P
     with index_file.open("a", encoding="utf-8") as out, \
             seen_file.open("a", encoding="utf-8") as seen:
         try:
-            page, quiet = 1, 0
+            page, quiet, n_read = 1, 0, 0
             while quiet < QUIET_PAGES:
                 entries = read_page(page)
                 if not entries:
-                    break  # past the last page: empty, with 200
+                    break  # past the last page (or the last one, emptied)
                 quiet = 0 if take(entries, out, seen) else quiet + 1
+                n_read = page
+                if page >= last:
+                    cursor["reached_last"] = True
                 page += 1
-            print(f"[{section}] noutati: {page - 1} pagini, +{added}", flush=True)
-            page = cursor["page"]
-            for _ in range(sweep_pages):
-                if page > last or cursor["pending"]:
-                    break
+            print(f"[{section}] noutati: {n_read} pagini, +{added}", flush=True)
+            page = max(cursor["page"], n_read + 1)  # those pages are read already
+            todo = 0 if (cursor["pending"] or cursor["recheck"]) else sweep_pages
+            while todo > 0 and not cursor["reached_last"]:
                 entries = read_page(page)
-                if not entries:
-                    break
-                take(entries, out, seen)
+                if entries:
+                    take(entries, out, seen)
+                if page >= last or not entries:
+                    cursor["reached_last"] = True
                 page += 1
+                todo -= 1
                 cursor["page"] = page
                 _save_json(cursor_file, cursor)
-            if page > last and not cursor["pending"]:
-                seen.flush()
-                seen_ids = set(seen_file.read_text(encoding="utf-8").split())
-                cursor = {"page": 1, "pending": sorted(
-                    (sid for sid in index
-                     if sid not in seen_ids and prefix + sid not in gone),
-                    key=int)}
+            _save_json(cursor_file, cursor)
+            if cursor["reached_last"] and not cursor["pending"] and not cursor["recheck"]:
+                seen_ids = _seen_ids(seen_file, cursor["pass"])
+                short = announced - len(seen_ids)
+                fresh = {"pass": cursor["pass"] + 1, "page": 1, "reached_last": False,
+                         "pending": [], "recheck": []}
+                if short > max(25, announced // 100):
+                    print(f"::warning title=Trecere {section} incompleta::a vazut "
+                          f"{len(seen_ids)} din {announced}; o iau de la capat, "
+                          "fara sa sterg nimic", flush=True)
+                else:
+                    cand = sorted((sid for sid in index if sid not in seen_ids
+                                   and prefix + sid not in gone), key=int)
+                    cap = max(200, len(index) // 50)
+                    if len(cand) > cap:
+                        print(f"::warning title=Prea multe nevazute in {section}::"
+                              f"{len(cand)} peste pragul de {cap}; nu sterg nimic, "
+                              "de verificat de mana", flush=True)
+                    else:
+                        fresh["pending"] = cand
+                    print(f"[{section}] trecere completa ({len(seen_ids)} vazute); "
+                          f"{len(fresh['pending'])} nevazute de verificat", flush=True)
+                cursor = fresh
                 _save_json(cursor_file, cursor)
-                seen.truncate(0)
-                print(f"[{section}] trecere completa; {len(cursor['pending'])} "
-                      "nevazute de verificat", flush=True)
+                seen.truncate(0)  # the old pass's lines; the cursor already moved on
         except RuntimeError as e:
+            _save_json(cursor_file, cursor)
             print(f"::warning title=Lista {section} intrerupta::{e}. "
                   "Reiau de aici la rularea urmatoare.", flush=True)
 
     verified = 0
-    while cursor["pending"]:
-        sid = cursor["pending"][0]
-        rec = index.get(sid, {})
-        state = _is_gone(section, sid, rec.get("url", ""))
-        if state is None:
-            break  # the site is unreachable: decide next run
-        if state:
-            gone[prefix + sid] = {"id": prefix + sid, "url": rec.get("url", ""),
-                                  "title": rec.get("title", ""), "date": today()}
-            with _gone_file().open("a", encoding="utf-8") as g:
-                g.write(json.dumps(gone[prefix + sid], ensure_ascii=False) + "\n")
-            verified += 1
-        cursor["pending"].pop(0)
-        _save_json(cursor_file, cursor)
+    if (cursor["pending"] or cursor["recheck"]) and listed_now:
+        state = _page_state(section, listed_now[0], index[listed_now[0]].get("url", ""))
+        if state in ("deleted", "404", "unknown"):
+            stop(f"canarul {listed_now[0]}, listat chiar acum, iese „{state}” la "
+                 "verificare; verificarea nu mai e de incredere.")
+        if state == "unreachable":
+            print(f"::warning title=Verificare {section} amanata::site-ul nu "
+                  "raspunde la canar; reiau la rularea urmatoare", flush=True)
+        else:
+            # 404s from an EARLIER run first: the second one that says so
+            # deletes. A snapshot, so the 404s found below wait for next run.
+            for sid in list(cursor["recheck"]):
+                rec = index.get(sid, {})
+                state = _page_state(section, sid, rec.get("url", ""))
+                if state == "unreachable":
+                    break
+                if state in ("deleted", "404"):
+                    _mark_gone(gone, prefix, sid, rec)
+                    verified += 1
+                cursor["recheck"].remove(sid)
+                _save_json(cursor_file, cursor)
+            while cursor["pending"] and state != "unreachable":
+                sid = cursor["pending"][0]
+                rec = index.get(sid, {})
+                state = _page_state(section, sid, rec.get("url", ""))
+                if state == "unreachable":
+                    break  # decide next run
+                if state == "deleted":
+                    _mark_gone(gone, prefix, sid, rec)
+                    verified += 1
+                elif state == "404":
+                    cursor["recheck"].append(sid)
+                cursor["pending"].pop(0)
+                _save_json(cursor_file, cursor)
+            _save_json(cursor_file, cursor)
     if back:
         for gid in back:
             gone.pop(gid, None)
-        _gone_file().write_text("".join(
-            json.dumps(r, ensure_ascii=False) + "\n" for r in gone.values()),
-            encoding="utf-8")
+        _save_gone(gone)
         print(f"[{section}] {len(back)} inapoi pe site, scoase din gone.jsonl")
 
     in_gone = sum(1 for g in gone if g.startswith("c") == bool(prefix))
     report = {"announced": announced, "index": len(index), "gone": in_gone,
               "new": added, "newly_gone": verified, "sweep_page": cursor["page"],
-              "last_page": last, "pending": len(cursor["pending"]), "date": today()}
+              "pass": cursor["pass"], "last_page": last,
+              "pending": len(cursor["pending"]), "recheck": len(cursor["recheck"]),
+              "date": today()}
     _report(section, report)
     return report
 
@@ -863,10 +954,18 @@ def _lyrics_match(lyrics, chordpro):
 
 def _load_clean_lyrics():
     """chord_id -> clean lyrics body, when tool/fetch_lyrics_for_chords.py ran.
-    Candidates only: write_songs_file() runs _lyrics_match on them."""
+    Candidates only: write_songs_file() runs _lyrics_match on them.
+
+    Never a text taken from window.cantecContent (29 nov 2026): it would ship
+    as the chord sheet's "Doar versuri" version and walk past HOLD_BACK.
+    fetch_lyrics_for_chords.py no longer seeds them; this drops any pairing
+    made before, by the url of the song it came from."""
+    held = {rec["url"] for rec in latest_records(OUT / "cantece_songs.jsonl").values()
+            if rec.get("text_source")}
     return {
         rec["chord_id"]: rec["lyrics"]
         for rec in _read_jsonl(OUT / "chord_lyrics.jsonl")
+        if rec.get("url") not in held
     }
 
 
@@ -910,11 +1009,15 @@ def _is_icam(song_id, text="", book="", album=""):
     The album too (29 nov 2026): a song uploaded on resursecrestine.ro with
     the album "Laudele Domnului" gets no `book` (canonical_book() does not
     know the name) and would pass every check above. None on the site that
-    day, but the full listing pass brings in whatever appears."""
+    day, but the full listing pass brings in whatever appears. Written the
+    way people write it: any case, with or without diacritics or hyphens,
+    and "LD 2024"."""
+    folded = re.sub(r"[^a-z0-9]+", " ", _fold_search(album))
     return (str(song_id) in ICAM_IDS or str(song_id).startswith("ld24-")
             or "ld2024/" in text or book == ICAM_BOOK
             or f"# Carte: {ICAM_BOOK}" in text
-            or _fold_search(ICAM_BOOK) in _fold_search(album))
+            or "laudele domnului" in folded
+            or re.search(r"\bld ?2024\b", folded) is not None)
 
 
 # Songs taken out of EVERY published file, by id. The sources keep serving
@@ -948,13 +1051,18 @@ _RO_WORDS = frozenset(
     "si și de la pe cu ce sa să ma mă mi te tu eu el ea ne noi voi lor meu mea "
     "tau tău ta tale mele sunt este e nu un o care cum am ai al din pentru "
     "doamne domnul isus isuse dumnezeu dumnezeul tatal tatăl cer slava slavă".split())
-# English first, then the other languages seen among those pages (Italian,
-# Spanish, German, Hungarian), whose "e", "te", "tu" would count as Romanian.
+# English first, then the other languages seen among those pages or close
+# to Romanian (Italian, Spanish, Portuguese, French, German, Hungarian), whose
+# "e", "te", "tu" would count as Romanian. None of them is also a Romanian
+# word that songs use ("le", "eu", "meu", "el", "mi" stay out).
 _FOREIGN_WORDS = frozenset(
     "the you your my me i is of and to are we will for with his he thy thee "
     "oh how lord god jesus love all be it that this "
     "il che per io mio tuo dio sono con nelle signor signore gesu gesù "
-    "y que los las por señor ich und der die das ist nicht mein dich gott herr "
+    "y que los las por señor dios yo para es eres está jesús "
+    "não você uma com deus senhor é em minha nós "
+    "je vous les des est dans pour nous et mon notre qui dieu seigneur jésus "
+    "ich und der die das ist nicht mein dich gott herr "
     "és az hogy nem isten jézus uram".split())
 _RO_CHARS = re.compile("[ăâîșşțţ]")
 
@@ -1368,6 +1476,15 @@ def finalize() -> None:
         "content_hash": _content_hash(songs),
         "songs": songs,
     }
+    # Each song from cantecContent that HOLD_BACK lets in, by name, in the log
+    # and the run summary: they are the ones nobody has read yet.
+    passed = [f"{s['id']} {s['title']}" for s in songs
+              if s.get("text_source") and not _held_back(s)]
+    print(f"din cantecContent, publicate: {len(passed)}", *passed, sep="\n  ")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(f"\nDin cantecContent, publicate ({len(passed)}):\n")
+            f.write("".join(f"- {x}\n" for x in passed))
     write_songs_file(CATALOG_FILE, payload)
     size_mb = CATALOG_FILE.stat().st_size / 1e6
     print(f"catalog.json written: {len(songs)} songs, {size_mb:.1f} MB")

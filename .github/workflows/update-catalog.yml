@@ -84,10 +84,23 @@ jobs:
       # STATE_FILES din tool/stare.py. Până pe 29 nov 2026 erau două liste
       # aici, iar fișierul de progres al indexului de cântece lipsea din
       # amândouă: fiecare rulare o lua de la A și nu trecea de I.
+      # Doar un release `state` care chiar lipsește înseamnă prima rulare; o
+      # descărcare picată din alt motiv (rețea, 5xx) oprește rularea, altfel
+      # ar lua totul de la zero. stare.py refuză și o stare venită pe jumătate.
       - name: Restaurează starea importerului
         run: |
+          if [ -z "$CATALOG_UA" ]; then
+            echo "::warning title=CATALOG_UA lipsește::Cererile spre resursecrestine.ro și cantaricrestine.ro pleacă doar cu numele uneltei, fără contact. Variabila se pune în Settings > Secrets and variables > Actions > Variables."
+          fi
           mkdir -p tool/out /tmp/stare
-          gh release download state -p '*.gz' -D /tmp/stare --clobber || echo "(fără stare, prima rulare descarcă tot)"
+          if ! out=$(gh release download state -p '*.gz' -D /tmp/stare --clobber 2>&1); then
+            if echo "$out" | grep -qi "release not found"; then
+              echo "(fără stare, prima rulare descarcă tot)"
+            else
+              echo "::error title=Starea nu s-a putut aduce::$out"
+              exit 1
+            fi
+          fi
           python3 tool/stare.py restore /tmp/stare
 
       # --- sursele, toate incrementale: fiecare script sare peste ce are deja
@@ -110,8 +123,8 @@ jobs:
       - name: Cântările din cărți
         run: bash tool/ruleaza_cu_buget.sh 75m python3 tool/fetch_book_songs.py
 
-      # Cererile spun cine le face (User-Agent cu contact), nu se dau drept
-      # browser (auditul 1.15.0, S12). Dacă site-ul le refuză (401/403),
+      # Cererile spun cine le face (User-Agent-ul din CATALOG_UA, cu contactul
+      # pus de proprietar), nu se dau drept browser (auditul 1.15.0, S12). Dacă site-ul le refuză (401/403),
       # scriptul iese nenul, fără să scrie nimic. Rularea merge totuși mai
       # departe pe starea restaurată, deci cărțile de pe cantaricrestine.ro se
       # publică din ultimele texte bune, nu se strică; ultimul pas face apoi
