@@ -9,14 +9,16 @@
      deschide direct și pagina nu se vede. Fără ea, sau cu o versiune mai
      veche de 1.6.0, omul ajunge aici. Fragmentul #d=... nu pleacă spre
      server, iar pagina nu afișează nimic din el: fără versuri aici.
+     Același drum poartă și codul QR al cărții bisericii (#b=..., ADR-0038):
+     adresa cărții e un secret, deci nici ea nu se afișează.
      Logica stă în link.js (CSP-ul nu permite scripturi inline noi). -->
 <meta name="robots" content="noindex">
 <!-- Site-ul e doar pe tema închisă (Timi, 19 nov 2026), fără comutator. -->
 <meta name="theme-color" content="#09090f">
 <link rel="icon" href="../assets/icon.png">
 <link rel="apple-touch-icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=13">
-<script src="link.js?v=1" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=15">
+<script src="link.js?v=3" defer></script>
 </head>
 <body>
 
@@ -25,8 +27,8 @@
     <img class="hero-icon" src="../assets/icon.png" alt="Iconița aplicației Cântări de Laudă" width="76" height="76">
     <h1>Cântări de Laudă</h1>
 
-    <!-- Unul din cele două blocuri îl arată link.js, după fragment. Fără
-         JavaScript rămân ascunse amândouă și se văd doar magazinele. -->
+    <!-- Unul din cele trei blocuri îl arată link.js, după fragment. Fără
+         JavaScript rămân ascunse toate și se văd doar magazinele. -->
     <div id="cu-link" hidden>
       <p class="lead">Cineva ți-a trimis o cântare sau un program din aplicație.</p>
       <div class="hero-actions">
@@ -40,6 +42,22 @@
       <p class="hero-note">
         Nimic din ce ți s-a trimis nu trece prin acest site: stă chiar în
         link și se deschide direct în aplicație.
+      </p>
+    </div>
+
+    <div id="cu-carte" hidden>
+      <p class="lead">Ai primit cartea de cântări a bisericii tale.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="deschide-carte" href="../">Deschide în aplicație</a>
+      </div>
+      <p class="hero-note">
+        Dacă apare o eroare sau nu se deschide nimic, aplicația nu e
+        instalată pe acest telefon sau e prea veche. Instaleaz-o, gratuit,
+        mai jos, ori actualizeaz-o; apoi atinge din nou linkul primit sau
+        scanează din nou codul QR.
+      </p>
+      <p class="hero-note">
+        Adresa cărții stă doar în link și nu trece prin acest site.
       </p>
     </div>
 

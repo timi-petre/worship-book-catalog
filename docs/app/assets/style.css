@@ -41,7 +41,7 @@
   /* Spațierea urcă în rem, nu în px: dacă utilizatorul mărește textul,
      layout-ul crește cu el (Dynamic Type, §15 din ghid). */
   --gap: clamp(1rem, 3vw, 2rem);
-  --section-y: clamp(1.5rem, 3vw, 3rem);
+  --section-y: clamp(2.5rem, 6vw, 5rem);
 }
 
 /* Alegerea manuală: o singură proprietate răstoarnă toată paleta. */
@@ -451,8 +451,117 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 
 .section { padding: var(--section-y) 0; }
 
-.section-head { max-width: 42ch; margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+/* Capul unei secțiuni ține lățimea paginii, ca să aibă aceeași margine
+   dreaptă cu cardurile de sub el. Rândul de citit îl limitează paragraful
+   (cel mult ~65 de caractere), nu tot capul: înainte, `max-width: 42ch` pe
+   cap strângea titlul și textul într-o coloană îngustă și lăsa goală jumătatea
+   dreaptă a ecranului (Timi, 28 nov 2026). */
+.section-head { margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+.section-head > h1, .section-head > h2 { max-width: 22ch; }
 .section-head p { color: var(--on-surface-variant); font-size: 1.0625rem; }
+.section-head p:not(.eyebrow) { max-width: 38rem; }
+.section-head > :last-child { margin-bottom: 0; }
+
+/* Cap cu paragraf, pe ecran lat: titlul în stânga, textul în dreapta, cu
+   baza aliniată. Pe telefon, unul sub altul. */
+@media (min-width: 56rem) {
+  .section-head.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 4rem);
+    align-items: end;
+  }
+  .section-head.split > .eyebrow { grid-column: 1 / -1; }
+  .section-head.split > h1, .section-head.split > h2 { margin-bottom: 0; }
+}
+
+/* Panourile alăturate (drepturile cărților și cartea bisericii): pe ecran
+   lat, două coloane, ca rândul de text să nu treacă de ~65 de caractere. */
+.panels {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+}
+.panels > .panel + .panel, .steps > .panel + .panel { margin-top: 0; }
+
+/* Pașii de pe pagina Android: carduri pe grilă, cu butonul jos, pe aceeași
+   linie la toate. Pe telefon, unul sub altul. */
+.steps {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.steps + .steps { margin-top: var(--gap); }
+.steps > .panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+.panel-action { margin-top: auto; padding-top: 0.5rem; }
+
+/* Confidențialitatea de pe prima pagină: patru puncte scurte, în carduri mici
+   pe grilă (două pe rând pe ecran lat, unul sub altul pe telefon). */
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+.facts li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.facts p { margin: 0; color: var(--on-surface-variant); max-width: 38rem; }
+.fact-icon {
+  flex: none;
+  width: 36px; height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.fact-icon svg { width: 20px; height: 20px; }
+
+/* Capul paginii Android: pe ecran lat, textul în stânga, iar în dreapta
+   captura și QR-ul spre pagină, pentru cine o citește pe calculator. Pe
+   telefon nu apar: acolo omul e deja unde trebuie, iar pașii urcă mai sus. */
+.page-head {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+.page-head > .section-head { margin-bottom: 0; }
+.page-head-media { display: none; }
+@media (min-width: 64rem) {
+  .page-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .page-head-media { display: flex; align-items: center; gap: 1.5rem; }
+}
+.page-head-media .feature-media { width: 15rem; }
+.qr-card {
+  width: 11rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 20px;
+  padding: 1.25rem;
+}
+.qr-card img { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 0.75rem; }
+.qr-card p { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--on-surface-variant); }
+
+/* Un paragraf de sine stătător într-o secțiune (sursele de pe pagina
+   funcțiilor) nu se întinde pe toată pagina. */
+.section > .wrap > p:not(.section-more) { max-width: 42rem; }
 
 .cards {
   display: grid;
@@ -509,6 +618,77 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 .book-list li:last-child { border-bottom: 0; }
 
 a { color: var(--accent-text); }
+
+/* Legătura spre „Toate funcțiile”, la capătul secțiunii „Ce face”. */
+.section-more { margin: var(--gap) 0 0; }
+
+/* ── Pagina „Toate funcțiile” (functii/index.html) ────────────────────────
+   Fiecare funcție: textul, iar lângă el captura, din aplicația reală. Pe
+   telefon captura vine sub text; pe ecran lat stă în dreapta, mereu în
+   aceeași parte, ca ochiul să nu sară dintr-o margine în alta. */
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.toc a:hover { border-color: var(--primary); color: var(--accent-text); }
+
+/* Ancora unui grup nu ajunge sub bara lipicioasă. */
+.group { scroll-margin-top: 4rem; }
+
+.feature {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  border-top: 1px solid var(--outline-variant);
+}
+
+@media (min-width: 48rem) {
+  .feature { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
+}
+
+.feature h3 { font-size: 1.375rem; }
+.feature p { color: var(--on-surface-variant); font-size: 1.0625rem; max-width: 46ch; }
+.feature p:last-child { margin-bottom: 0; }
+
+.feature-media {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 16.5rem);
+}
+
+/* O bucată de ecran, nu tot telefonul: mai lată, colțuri mai mici. */
+.feature-media.crop { width: min(100%, 20rem); }
+
+.feature-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  border: 1px solid var(--chrome-edge);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface);
+}
+
+.feature-media.crop img { border-radius: 16px; }
 
 /* ── Subsol ───────────────────────────────────────────────────────────── */
 

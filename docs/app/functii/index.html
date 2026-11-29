@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ro" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tot ce face aplicația, Cântări de Laudă</title>
+<meta name="description" content="Ce face Cântări de Laudă, pe rând, cu imagini din aplicație. Cum cauți o cântare, cum o muți în gama ta, cum faci programul de duminică, cum pui versurile pe ecranul mare și cum adaugi cartea bisericii sau cântările tale.">
+<!-- Site-ul e doar pe tema închisă (Timi, 19 nov 2026), fără comutator. -->
+<meta name="theme-color" content="#09090f">
+<link rel="icon" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css?v=15">
+
+
+<!-- Pagina descrie aplicația 1.22.0 (ADR-0036 până la ADR-0041). Capturile
+     și animațiile sunt din aplicația reală; versurile din
+     ele sunt doar din „Cântările Evangheliei”, ediția 1913, domeniu public
+     (docs/juridic.md, rândul „Cântările Evangheliei”), iar acordurile din
+     „Isus amicul cel bun” sunt puse de noi, într-o cântare scrisă în
+     aplicație. „Laudele Domnului” nu apare în capturi (decizia lui Timi). -->
+<link rel="canonical" href="https://cantari.ontagonal.app/functii/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tot ce face aplicația, Cântări de Laudă">
+<meta property="og:description" content="Cum cauți o cântare, cum o muți în gama ta, cum faci programul de duminică și cum pui versurile pe ecranul mare, cu imagini din aplicație.">
+<meta property="og:image" content="https://cantari.ontagonal.app/assets/fundal.jpg">
+<meta property="og:url" content="https://cantari.ontagonal.app/functii/">
+<meta property="og:locale" content="ro_RO">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="nav-brand" href="../">
+      <img src="../assets/icon.png" alt="" width="28" height="28">
+      Cântări de Laudă
+    </a>
+    <nav class="nav-links" aria-label="Secțiuni">
+      <a href="./" aria-current="page">Funcții</a>
+      <a href="../#carti">Cărțile</a>
+      <a href="../#confidentialitate">Confidențialitate</a>
+    </nav>
+    <a class="btn btn-primary" href="https://apps.apple.com/ro/app/id6796594509">Descarcă</a>
+  </div>
+</header>
+
+<main>
+
+<section class="section legal">
+  <div class="wrap">
+    <div class="section-head split">
+      <p class="eyebrow">Funcții</p>
+      <h1>Tot ce face aplicația.</h1>
+      <p>
+        Le luăm pe rând, cu imagini din aplicație: cum găsești cântarea, cum
+        o cânți la repetiție, cum faci programul de duminică și cum pui
+        versurile pe ecranul din sală.
+      </p>
+    </div>
+    <nav aria-label="Grupuri de funcții">
+      <ul class="toc">
+        <li><a href="#gasesti">Găsești cântarea</a></li>
+        <li><a href="#canti">Cânți</a></li>
+        <li><a href="#program">Programul</a></li>
+        <li><a href="#prezentare">Prezentarea și TV-ul</a></li>
+        <li><a href="#cartea-bisericii">Cartea bisericii</a></li>
+        <li><a href="#cantarile-tale">Cântările tale</a></li>
+        <li><a href="#fara-internet">Fără internet</a></li>
+        <li><a href="#cont">Contul</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<section class="section group" id="gasesti">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Găsești cântarea</p>
+      <h2>O cauți cum îți vine.</h2>
+    </div>
+
+    <article class="feature">
+      <div>
+        <h3>Căutarea iartă greșelile</h3>
+        <p>
+          Scrii titlul, numărul din carte sau un rând de care îți amintești,
+          cu sau fără diacritice. Dacă îți scapă o literă, aplicația îți spune
+          ce a înțeles, de pildă „Poate ai vrut «aurora»”, și îți arată
+          cântările potrivite.
+        </p>
+        <p>
+          Sub casetă alegi dacă cauți după „Titlu sau număr” sau în „Versuri”.
+          Cu filtrele strângi lista după autor sau temă și, unde se poate, după
+          gamă sau doar la cântările cu acorduri.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/03-cautare.png" width="640" height="1390" loading="lazy" decoding="async"
+             alt="Căutare cu o literă greșită, aurroa. Aplicația scrie: Nimic exact pentru aurroa, poate ai vrut aurora, și arată două cântări din Cântările Evangheliei.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Ce ai deschis duminica trecută</h3>
+        <p>
+          Sus pe pagina Cântări e rândul „Recente”. De acolo deschizi
+          istoricul, pe zile și cu ora, și găsești ce ai deschis duminica
+          trecută. Dedesubt stau cărțile tale, fiecare cu primele imnuri și un
+          buton care ți le arată pe toate. Cântările cu stea le găsești la
+          steaua din bara de sus, la Favorite.
+        </p>
+        <p>
+          Când cauți, apar primele cântările pe care le cânți des, favoritele
+          și cântările tale.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/01-lista-cantari.png" width="640" height="1390" loading="lazy" decoding="async"
+             alt="Pagina Cântări: sus rândul Recente, apoi primele imnuri din Cântările Evangheliei, numerotate ca în carte; în bara de sus, steaua favoritelor și roata Setărilor.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Ții degetul pe o cântare</h3>
+        <p>
+          Oriunde vezi o listă de cântări, pe pagina Cântări, la căutare,
+          într-o carte, într-o temă sau la „Cântările mele”, ții degetul pe o
+          cântare și se deschide un meniu. De acolo o salvezi la Favorite sau o
+          adaugi în program. La cântările scrise de tine poți s-o și editezi,
+          s-o redenumești sau s-o ștergi.
+        </p>
+      </div>
+      <figure class="feature-media crop">
+        <img src="../assets/functii/meniu-rand.png" width="500" height="606" loading="lazy" decoding="async"
+             alt="Meniul deschis cu apăsare lungă pe o cântare: Salvează la Favorite, Adaugă în program, Editează cântarea, Redenumește cântarea și Șterge cântarea.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Biblioteca și temele</h3>
+        <p>
+          În Bibliotecă găsești sus „Cântările mele”, apoi cărțile descărcate,
+          fiecare cu câte cântări are, și „Alte cântări”, cele care nu sunt în
+          nicio carte, multe cu acorduri. Mai jos stau temele. Ai nevoie de
+          ceva pentru o nuntă sau de Paște? Deschizi tema Nuntă sau Paște și
+          ai cântările ei. Mai sunt Laudă și închinare, Colinde și altele.
+        </p>
+        <p>
+          Cărțile le descarci, le actualizezi sau le ștergi oricând, din
+          „Gestionează cărțile”.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/05-biblioteca.png" width="640" height="1390" loading="lazy" decoding="async"
+             alt="Tema Evanghelizare, deschisă din Bibliotecă: cântările ei din Cântările Evangheliei, fiecare cu numărul din carte, autorul și primul rând.">
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="section group" id="canti">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Cânți</p>
+      <h2>Foaia de pe pupitru, în telefon.</h2>
+    </div>
+
+    <article class="feature">
+      <div>
+        <h3>Acorduri și transpunere</h3>
+        <p>
+          Cântarea e prea sus pentru vocea de azi? Apeși − sau + și toată
+          cântarea coboară sau urcă un semiton. Un punct auriu pe pastila gamei
+          îți amintește că nu mai cânți în gama scrisă. Dacă un imn are doar
+          versuri, alegi varianta lui cu acorduri, când există una.
+        </p>
+      </div>
+      <figure class="feature-media crop">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../assets/functii/transpunere.png">
+          <img src="../assets/functii/transpunere.gif" width="400" height="455" loading="lazy" decoding="async"
+               alt="Animație: la fiecare apăsare pe plus, acordurile urcă un semiton, din G în Ab, apoi în A, iar pe pastila gamei apare un punct auriu.">
+        </picture>
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Gama și capodastrul</h3>
+        <p>
+          Atingi pastila gamei și alegi gama de pe o roată. Capodastrul îl
+          treci doar ca să știi tu unde l-ai pus, iar acordurile rămân cum
+          sunt.
+        </p>
+        <p>
+          Nu știi în ce gamă a pornit colegul de la pian? Apeși „Ascultă gama”,
+          aplicația ascultă câteva secunde și ghicește gama. Sunetul nu se
+          înregistrează și nu pleacă de pe telefon.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/functii/gama-capodastru.png" width="500" height="1086" loading="lazy" decoding="async"
+             alt="Fereastra Alege gama, cu butonul Ascultă gama și două roți: gama și capodastrul, cu nota Doar o însemnare, acordurile rămân.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Tempoul și ghidul în cască</h3>
+        <p>
+          Alegi tempoul în bătăi pe minut sau îl bați cu degetul, la „Bate
+          ritmul”. De aici pornești și metronomul. Cu „Ghid în cască” auzi în
+          căști un click și o voce care numără, ca să intri la timp.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/functii/tempo.png" width="500" height="1086" loading="lazy" decoding="async"
+             alt="Fereastra Tempo: 80 BPM cu minus și plus, Bate ritmul, Pornește metronomul, bătăile pe vers și butonul Ghid în cască.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Mărești textul cu două degete</h3>
+        <p>
+          Stai mai departe de stativ și nu vezi bine? Depărtezi două degete pe
+          foaie și textul crește, le apropii și scade. Aplicația ține minte
+          mărimea pentru toate cântările. O găsești și în Setări, la „Mărimea
+          textului”.
+        </p>
+      </div>
+      <figure class="feature-media crop">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../assets/functii/marire.png">
+          <img src="../assets/functii/marire.gif" width="400" height="455" loading="lazy" decoding="async"
+               alt="Animație: versurile și acordurile cresc pe ecran, cum depărtezi două degete pe foaie.">
+        </picture>
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>„Cânt cu vocea”</h3>
+        <p>
+          Cânți doar cu vocea? Pornești „Cânt cu vocea” în Setări și
+          acordurile dispar de peste tot, ca să ai pe foaie doar versurile. Pe
+          o cântare anume le aduci înapoi din meniul ⋮.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/functii/cant-cu-vocea.png" width="500" height="1086" loading="lazy" decoding="async"
+             alt="Setările, grupate: la Cântări, comutatorul Cânt cu vocea, ascunde acordurile peste tot, pornit.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Cum se pun acordurile</h3>
+        <p>
+          Dai peste un acord pe care nu-l știi? Aici vezi fiecare acord din
+          cântare desenat pentru chitară, în mai multe poziții, sau pentru
+          pian.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/functii/acorduri-desen.png" width="500" height="1086" loading="lazy" decoding="async"
+             alt="Desenele acordurilor G, C și D pentru chitară, câte trei poziții, cu alegerea între Chitară și Pian.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Partituri</h3>
+        <p>
+          Când cântarea are partitură, sub titlu apare „Partitură”, cu melodia
+          pe portativ. Unele partituri sunt chiar în aplicație, la melodii din
+          domeniul public. Altele se deschid pe site-ul unde stau. Dacă ai
+          partitura în PDF, o poți adăuga tu.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/functii/partitura.png" width="500" height="1086" loading="lazy" decoding="async"
+             alt="Partitura cântării Mai aproape de Isus, din Cântările Evangheliei 1913, cu versurile sub note și sursa melodiei dedesubt.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Restul, în meniul ⋮</h3>
+        <p>
+          Ce nu vezi pe foaie e în meniul ⋮: mărimea textului, acordurile,
+          notița și partitura ta, trimiterea, editarea și resetarea cântării.
+          Lipsește cineva de la repetiție? Din „Trimite sau exportă” îi trimiți
+          cântarea cu un link sau cu un cod QR. Tot de acolo faci un PDF sau o
+          cauți pe YouTube.
+        </p>
+        <p>
+          Sub titlu, „Adaugă o notiță” îți ține gama în care o cântați sau cum
+          intri la refren. Pe o strofă anume ții degetul apăsat și lași o notă
+          doar acolo. Dacă vezi o greșeală într-o cântare din catalog, ne spui
+          ce e de corectat la „Raportează o greșeală”.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/functii/meniu-cantare.png" width="500" height="1086" loading="lazy" decoding="async"
+             alt="Meniul ⋮ al unei cântări: Mărimea textului, Ascunde acordurile, Cum se pun acordurile, Ale mele, Trimite sau exportă, Editează cântarea și Resetează cântarea.">
+      </figure>
+    </article>
+
+    <div class="cards">
+      <article class="card">
+        <h3>Derularea</h3>
+        <p>
+          Ai mâinile pe chitară? Apeși „Derulare” și foaia se mișcă singură.
+          Aplicația ține minte viteza la fiecare cântare. Într-un program, când
+          ajungi la capăt, vine singură cântarea următoare, după o numărătoare
+          pe care o poți anula.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Ascunde acordurile</h3>
+        <p>
+          Le ascunzi doar pe o cântare, din ⋮, iar celelalte rămân cum sunt.
+          „Resetează cântarea” o aduce înapoi cum era.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section group" id="program">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Programul</p>
+      <h2>Slujba de duminică, gata de vineri.</h2>
+    </div>
+
+    <article class="feature">
+      <div>
+        <h3>Faci programul</h3>
+        <p>
+          Pui în ordine cântările și momentele fără cântare, ca Rugăciune,
+          Citire, Anunțuri sau Predică. Dacă vrei altă ordine, tragi de mâner.
+          Duminică, când cânți din program, treci la cântarea următoare cu o
+          glisare.
+        </p>
+        <p>
+          Oamenii din echipă îi scrii o singură dată, cu rolurile lor, în fila
+          Programe. Apoi, la fiecare program, bifezi la „Cine slujește” pe cei
+          care slujesc duminica asta.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/04-program.png" width="640" height="1390" loading="lazy" decoding="async"
+             alt="Programul Duminică dimineață: sus Cine slujește, cu trei oameni și rolurile lor, apoi patru cântări și momentul Rugăciune.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Unește două cântări</h3>
+        <p>
+          Treceți dintr-o cântare direct în următoarea, fără pauză? Ții degetul
+          pe rândul ei din program și alegi „Unește cu următoarea”. Tot de
+          acolo o scoți din program, iar dacă te-ai grăbit, apeși „Anulează”.
+        </p>
+      </div>
+      <figure class="feature-media crop">
+        <img src="../assets/functii/program-rand.png" width="500" height="492" loading="lazy" decoding="async"
+             alt="Meniul unui rând din program: Unește cu următoarea și Scoate din program.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Programul de săptămâna trecută</h3>
+        <p>
+          Duminica asta cântați aproape ca data trecută? Din ⋮, „Fă un program
+          nou din acesta” îl refaci cu aceleași cântări și aceeași echipă, cu
+          data de azi. Tot de acolo îl redenumești, îl faci PDF sau îl ștergi.
+        </p>
+      </div>
+      <figure class="feature-media crop">
+        <img src="../assets/functii/program-meniu.png" width="500" height="417" loading="lazy" decoding="async"
+             alt="Meniul ⋮ al programului: Redenumește programul, Fă un program nou din acesta, Exportă PDF și Șterge programul.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Trimite programul echipei</h3>
+        <p>
+          Apeși butonul de partajare și pe ecran apare un cod QR cu tot
+          programul. La repetiție, colegii îl scanează cu camera telefonului și
+          îl primesc întreg, fără cont, iar dacă au aplicația la zi, chiar și
+          fără internet. Așa primesc o copie fixă. Un program foarte lung nu
+          încape în QR, iar atunci îl trimiți prin cod.
+        </p>
+        <p>
+          Cu un cont, programul primește și un cod de 6 caractere. Dacă mai
+          schimbi ceva vineri seara, echipa vede schimbarea fără să mai trimiți
+          nimic. Pentru cod e nevoie de internet.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/functii/trimite-qr.png" width="500" height="1086" loading="lazy" decoding="async"
+             alt="Fereastra Partajează cu echipa, cu un cod QR și explicația: copie fixă fără cont, iar cu un cont programul rămâne la zi pentru toți.">
+      </figure>
+    </article>
+
+    <div class="cards">
+      <article class="card">
+        <h3>Primite de la lider</h3>
+        <p>
+          Un program primit prin cod îl găsești în fila Programe, la „Primite
+          de la lider”. Unul primit prin QR, fără cod, devine un program al
+          tău, o copie fixă. În programul primit prin cod alegi sus dacă vrei
+          „Acorduri” sau „Versuri” la toate cântările. Ai o idee de cântare? O
+          propui, și fără cont, cu numele tău din aplicație. Pentru propunere
+          ai nevoie de internet.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Urmărești liderul</h3>
+        <p>
+          Când liderul pornește prezentarea, telefoanele echipei care au
+          programul deschis trec singure pe strofa lui. Pentru asta e nevoie de
+          internet. Dacă vrei să te uiți în altă parte, te oprești din ⋮, iar
+          la lider revii cu un buton.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Co-lideri</h3>
+        <p>
+          Liderul nu trebuie să le facă pe toate singur. Poate numi co-lideri,
+          care adaugă, scot și mută cântări, le editează acordurile și
+          reglajele și redenumesc programul, la fel ca el. Co-liderii îi alege
+          doar liderul și tot el poate opri partajarea. Pe cineva din echipă îl
+          pot bloca și el, și un co-lider.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Reglajele liderului, la toți</h3>
+        <p>
+          Când dai programul prin cod, odată cu el pleacă și reglajele
+          liderului, adică transpunerea, gama, notițele și tempoul, plus
+          numele celor care slujesc. Într-un program cu co-lideri, „Setează
+          pentru toți” face din reglajele de pe ecran reglajele programului.
+          „Editează pentru toți” pune cântarea editată în locul celei vechi, la
+          toți cei care au programul.
+        </p>
+      </article>
+      <article class="card">
+        <h3>O copie a ta</h3>
+        <p>
+          Vrei să schimbi ceva doar la tine? Dintr-un program primit, „Fă o
+          copie pe care o pot modifica” îl pune la programele tale. Copia nu se
+          mai actualizează când schimbă liderul ceva.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section group" id="prezentare">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Prezentarea și TV-ul</p>
+      <h2>Versurile, pe ecran mare.</h2>
+    </div>
+
+    <article class="feature">
+      <div>
+        <h3>„Prezentare”</h3>
+        <p>
+          Apeși „Prezentare” pe cântare și versurile umplu ecranul, alb pe
+          negru, strofă cu strofă. La strofa următoare treci cu o glisare. Dacă
+          atingi ecranul, apar comenzile, ca să-l rotești pe orizontală, să-l
+          faci negru sau să închizi prezentarea.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../assets/functii/prezentare.png">
+          <img src="../assets/functii/prezentare.gif" width="360" height="737" loading="lazy" decoding="async"
+               alt="Animație: pe cântarea Mai aproape de Isus se apasă Prezentare, prima strofă apare alb pe negru pe tot ecranul, apoi refrenul și strofa a doua, cu câte o glisare.">
+        </picture>
+      </figure>
+    </article>
+
+    <div class="cards">
+      <article class="card">
+        <h3>Pe televizor</h3>
+        <p>
+          Pe iPhone și iPad, „Proiectează pe TV” trimite versurile pe
+          televizorul din sală, printr-un adaptor HDMI sau prin AirPlay, și
+          fără internet. Pe telefon atingi strofa pe care o vrei, iar ea apare
+          pe televizor.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section group" id="cartea-bisericii">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Cartea bisericii</p>
+      <h2>Cântările voastre, în telefonul fiecăruia.</h2>
+    </div>
+
+    <article class="feature">
+      <div>
+        <h3>Cu linkul sau cu codul QR</h3>
+        <p>
+          Cântările pe care le aveți doar voi, traduceri făcute în biserică sau
+          cântări de la voi din zonă, biserica le poate ține într-un fișier pe
+          Google Drive sau pe serverul ei, ori într-un tabel Google Sheets.
+          Fiecare membru scanează codul QR al bisericii sau lipește linkul și
+          are cartea pe telefon, și fără internet.
+        </p>
+        <p>
+          Liderul face fișierul din cântările lui, cu „Exportă ca carte a
+          bisericii”. Când schimbă ceva în carte, telefoanele iau varianta nouă
+          singure. Cu „Doar cântările bisericii” ascunzi celelalte cărți, iar
+          cântările tale rămân.
+        </p>
+      </div>
+      <figure class="feature-media crop">
+        <img src="../assets/functii/carte-bisericii.png" width="500" height="750" loading="lazy" decoding="async"
+             alt="Ecranul Cartea bisericii: Scanează codul QR al bisericii, sau lipește linkul, Cum funcționează și ce vede biserica, Doar cântările bisericii și Exportă ca carte a bisericii.">
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="section group" id="cantarile-tale">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Cântările tale</p>
+      <h2>Ce nu e în carte, scrii tu.</h2>
+    </div>
+
+    <article class="feature">
+      <div>
+        <h3>Scrie de mână sau importă</h3>
+        <p>
+          Ai primit o cântare nouă pe o foaie, la tabără? În Bibliotecă apeși
+          „Cântare nouă” și o scrii de mână, cu versurile și acordurile. Dacă o
+          ai deja într-un fișier PDF, Word, text sau ProPresenter, o imporți.
+          O găsești apoi la „Cântările mele”.
+        </p>
+      </div>
+      <figure class="feature-media crop">
+        <img src="../assets/functii/cantare-noua.png" width="500" height="261" loading="lazy" decoding="async"
+             alt="Alegerea pentru o cântare nouă: Scrie de mână, versuri și acorduri, sau Importă din fișier, PDF, Word, text sau ProPresenter.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Vezi cum arată înainte să salvezi</h3>
+        <p>
+          Acordul îl scrii în paranteze drepte, chiar înaintea silabei, de
+          pildă [G]. La „Cum arată” vezi foaia gata, cu acordurile la locul
+          lor. Poți schimba și o cântare din catalog, într-o copie a ta, iar
+          originalul rămâne neatins.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/functii/editor.png" width="500" height="1086" loading="lazy" decoding="async"
+             alt="Editorul unei cântări noi, cu titlul, autorul și gama sus, pe Cum arată: strofa întâi cu acordurile deasupra versurilor.">
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="section group" id="fara-internet">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Fără internet</p>
+      <h2>Când n-ai semnal în sală.</h2>
+    </div>
+
+    <article class="feature">
+      <div>
+        <h3>Cărțile stau pe telefon</h3>
+        <p>
+          Cărțile descărcate, cântările tale și programele merg și fără
+          internet, în subsolul bisericii, la tabără sau în roaming. O dată pe
+          zi, aplicația se uită dacă au apărut versiuni noi ale cărților. Pe
+          Wi&#8209;Fi le ia singură, pe date mobile te întreabă întâi. Dacă nu
+          vrei să aștepți, apeși „Actualizează cărțile acum”.
+        </p>
+        <p>
+          Internet îți trebuie, de pildă, ca să descarci cărțile, să dai
+          programul prin cod, să urmărești liderul sau să intri în cont.
+        </p>
+      </div>
+      <figure class="feature-media crop">
+        <img src="../assets/functii/gestioneaza.png" width="500" height="515" loading="lazy" decoding="async"
+             alt="Ecranul Gestionează cărțile, cu butonul Actualizează cărțile acum și cărțile descărcate, fiecare cu numărul de cântări și mărimea.">
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="section group" id="cont">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Contul și restul</p>
+      <h2>Contul e opțional.</h2>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <h3>Fără cont</h3>
+        <p>
+          Fără cont cauți, cânți, faci programe și le dai prin cod QR. Contul
+          îl faci cu Google sau cu email, iar pe iPhone și iPad și cu Apple.
+          Cu el, programele tale sunt pe toate telefoanele tale și fiecare
+          program poate primi un cod pentru echipă. Îl ștergi oricând din
+          aplicație, cu tot cu datele lui.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Prima dată pe un ecran</h3>
+        <p>
+          Când ajungi prima oară pe un ecran, apare o fereastră mică, cu o
+          săgeată spre butonul despre care e vorba. Apare o singură dată. Dacă
+          vrei s-o mai vezi, apeși „Vezi tutorialul din nou”, în Setări.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Cum arată</h3>
+        <p>
+          Alegi tema luminoasă, cea întunecată, negru complet sau cum e pe
+          telefon, una din patru culori și numele bisericii în antet. Toate
+          sunt în Setări.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="muted">
+      Versurile din imagini sunt din „Cântările Evangheliei”, ediția 1913,
+      care e domeniu public, după transcrierea de pe resursecrestine.ro
+      (licență CC BY-NC-SA 3.0). Acordurile din „Isus amicul cel bun” le-am
+      pus noi. Partitura e culeasă pentru Cântări de Laudă (CC BY-NC-SA 3.0),
+      pe melodia I Am Thine de William H. Doane, domeniu public. Numele din
+      „Cine slujește” sunt inventate. Celelalte surse și drepturile cărților
+      le găsești la <a href="../#carti">Cărțile de cântări</a>.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <span>Cântări de Laudă, gratuită, fără reclame. Făcută pentru închinare.</span>
+    <nav aria-label="Legături utile">
+      <a href="https://apps.apple.com/ro/app/id6796594509">App Store</a>
+      <a href="https://timi-petre.github.io/worship-book-catalog/">Confidențialitate</a>
+      <a href="../termeni/">Termeni</a>
+      <a href="https://github.com/timi-petre/worship-book-catalog">Catalogul public</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/carousel.js?v=12" defer></script>
+</body>
+</html>
