@@ -7,7 +7,7 @@ is any random value). Terms of use permit free viewing/copying/distribution,
 like our free app. Hymn numbers come inside `denumire` ("001 Lui Dumnezeu
 să-I cânți"), the full text in `descriere`.
 
-Asked as who we are (UA below), never disguised as a browser. A refusal
+Asked as who we are (UA below, from CATALOG_UA), never disguised as a browser. A refusal
 (401/403) stops the run at once, with a non-zero exit and a message that says
 so: nothing is retried and nothing is written, so the resumable state keeps
 the last good texts and the weekly workflow publishes the books from it.
@@ -19,6 +19,7 @@ page. finalize() in import_resursecrestine.py merges them into the catalog.
 Run: python3 tool/fetch_cantaricrestine.py
 """
 import json
+import os
 import random
 import re
 import sys
@@ -30,14 +31,18 @@ from pathlib import Path
 OUT = Path(__file__).parent / "out"
 RESULT = OUT / "cantaricrestine_songs.jsonl"
 
-# Who is asking, with a contact (audit 1.15.0, S12). Until 26 oct 2026 this
-# was a browser's UA, because the site's filter had once answered 403 to
-# non-browser agents: a filter we went around on purpose, against the rule of
+# Who is asking (audit 1.15.0, S12). Until 26 oct 2026 this was a browser's
+# UA, because the site's filter had once answered 403 to non-browser agents:
+# a filter we went around on purpose, against the rule of
 # tool/build_partitura_links.py ("nu ocolim nimic"). On 26 oct 2026 one
-# request with this UA got 200 and JSON. If the site refuses it, we ask the
-# site for access; we do not put the disguise back.
-UA = ("CantariDeLaudaImport/1.0 (catalog for the free app Cantari de Lauda; "
-      "contact: ontagonal@gmail.com)")
+# request with our own UA and a contact got 200 and JSON. If the site refuses
+# it, we ask the site for access; we do not put the disguise back.
+#
+# The contact address is not written here (29 nov 2026): the whole UA comes
+# from CATALOG_UA, the Actions variable of worship-book-catalog that
+# import_resursecrestine.py reads too; without it, the tool's name alone.
+UA = (os.environ.get("CATALOG_UA")
+      or "CantariDeLaudaImport/1.0 (catalog for the free app Cantari de Lauda)")
 SLEEP = 1.0
 LIMIT = 200  # results per page, few requests per book
 

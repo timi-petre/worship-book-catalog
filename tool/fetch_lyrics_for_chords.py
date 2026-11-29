@@ -110,7 +110,10 @@ def main():
     for line in CANTECE_SONGS.read_text().split("\n"):
         if line.strip():
             r = json.loads(line)
-            if r.get("ok"):
+            # Not a text from window.cantecContent (29 nov 2026): as `lyrics`
+            # it would ship on the chord sheet and walk past HOLD_BACK
+            # (import_resursecrestine.py, which drops older pairings too).
+            if r.get("ok") and not r.get("text_source"):
                 fetched_books.setdefault(norm_title(r["title"]), r)
 
     done = set()
