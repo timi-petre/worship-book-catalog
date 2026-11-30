@@ -9,10 +9,10 @@
 <meta name="theme-color" content="#09090f">
 <link rel="icon" href="../assets/icon.png">
 <link rel="apple-touch-icon" href="../assets/icon.png">
-<link rel="stylesheet" href="../assets/style.css?v=15">
+<link rel="stylesheet" href="../assets/style.css?v=17">
 
 
-<!-- Pagina descrie aplicația 1.22.0 (ADR-0036 până la ADR-0041). Capturile
+<!-- Pagina descrie aplicația 1.23.0 (ADR-0036 până la ADR-0045). Capturile
      și animațiile sunt din aplicația reală; versurile din
      ele sunt doar din „Cântările Evangheliei”, ediția 1913, domeniu public
      (docs/juridic.md, rândul „Cântările Evangheliei”), iar acordurile din
@@ -94,6 +94,11 @@
           Cu filtrele strângi lista după autor sau temă și, unde se poate, după
           gamă sau doar la cântările cu acorduri.
         </p>
+        <p>
+          Cauți într-o carte sau într-o temă și n-ai găsit ce voiai? Sub
+          rezultate apeși „Caută în toată biblioteca” și aceeași căutare se
+          face în toate cărțile, fără s-o mai scrii o dată.
+        </p>
       </div>
       <figure class="feature-media">
         <img src="../assets/03-cautare.png" width="640" height="1390" loading="lazy" decoding="async"
@@ -130,12 +135,12 @@
           într-o carte, într-o temă sau la „Cântările mele”, ții degetul pe o
           cântare și se deschide un meniu. De acolo o salvezi la Favorite sau o
           adaugi în program. La cântările scrise de tine poți s-o și editezi,
-          s-o redenumești sau s-o ștergi.
+          s-o redenumești, s-o muți într-un folder sau s-o ștergi.
         </p>
       </div>
       <figure class="feature-media crop">
-        <img src="../assets/functii/meniu-rand.png" width="500" height="606" loading="lazy" decoding="async"
-             alt="Meniul deschis cu apăsare lungă pe o cântare: Salvează la Favorite, Adaugă în program, Editează cântarea, Redenumește cântarea și Șterge cântarea.">
+        <img src="../assets/functii/meniu-rand.png" width="500" height="871" loading="lazy" decoding="async"
+             alt="Cântările mele, cu folderele Corul și Tineret. Meniul deschis cu apăsare lungă pe cântarea Oriunde cu Isus: Salvează la Favorite, Adaugă în program, Editează cântarea, Redenumește cântarea, Mută în folder și Șterge cântarea.">
       </figure>
     </article>
 
@@ -177,6 +182,11 @@
           cântarea coboară sau urcă un semiton. Un punct auriu pe pastila gamei
           îți amintește că nu mai cânți în gama scrisă. Dacă un imn are doar
           versuri, alegi varianta lui cu acorduri, când există una.
+        </p>
+        <p>
+          Unele cântări scriu minorele cu literă mică, de pildă „d” pentru re
+          minor. Aplicația le citește ca minore, le transpune odată cu restul
+          și le lasă scrise cu literă mică, cum le-a scris autorul.
         </p>
       </div>
       <figure class="feature-media crop">
@@ -239,6 +249,27 @@
           <img src="../assets/functii/marire.gif" width="400" height="455" loading="lazy" decoding="async"
                alt="Animație: versurile și acordurile cresc pe ecran, cum depărtezi două degete pe foaie.">
         </picture>
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Refrenul după fiecare strofă</h3>
+        <p>
+          Când o cântare are un singur refren, aplicația îl pune întreg după
+          fiecare strofă, ca să nu mai derulezi înapoi la el. La fel în
+          prezentare, pe televizor și în PDF. Dacă autorul a scris ordinea în
+          care se cântă, de pildă „O: 1 R 2 R”, aplicația o urmează.
+        </p>
+        <p>
+          Textul cântării rămâne cum e scris, iar cântările cu refrene diferite
+          sau scrise altfel rămân cum sunt. Dacă vrei refrenul o singură dată,
+          oprești „Refrenul după fiecare strofă” în Setări, la Cântări.
+        </p>
+      </div>
+      <figure class="feature-media">
+        <img src="../assets/functii/refren.png" width="500" height="1086" loading="lazy" decoding="async"
+             alt="Cântarea Mai aproape de Isus, din Cântările Evangheliei 1913: după strofa a doua apare din nou refrenul întreg, apoi strofa a treia.">
       </figure>
     </article>
 
@@ -480,7 +511,8 @@
           Apeși „Prezentare” pe cântare și versurile umplu ecranul, alb pe
           negru, strofă cu strofă. La strofa următoare treci cu o glisare. Dacă
           atingi ecranul, apar comenzile, ca să-l rotești pe orizontală, să-l
-          faci negru sau să închizi prezentarea.
+          faci negru sau să închizi prezentarea. Așa e pe o cântare deschisă
+          singură; în programul pe care îl conduci rămâi pe foaie, ca mai jos.
         </p>
       </div>
       <figure class="feature-media">
@@ -493,6 +525,18 @@
     </article>
 
     <div class="cards">
+      <article class="card">
+        <h3>Liderul rămâne pe foaie</h3>
+        <p>
+          În programul pe care îl conduci, „Prezentare” pornește prezentarea
+          pentru echipă, iar tu rămâi pe foaia cu acorduri. Strofa pe care o
+          atingi, sau cea la care te oprești când derulezi, ajunge la
+          telefoanele echipei și se vede marcată la tine. Jos
+          ai săgeți spre strofa dinainte și cea următoare, un buton care arată
+          prezentarea pe tot ecranul și unul care o oprește. Într-un program al
+          tău, nepartajat, rămâi la fel pe foaie, fără să trimiți ceva cuiva.
+        </p>
+      </article>
       <article class="card">
         <h3>Pe televizor</h3>
         <p>
@@ -558,6 +602,28 @@
       <figure class="feature-media crop">
         <img src="../assets/functii/cantare-noua.png" width="500" height="261" loading="lazy" decoding="async"
              alt="Alegerea pentru o cântare nouă: Scrie de mână, versuri și acorduri, sau Importă din fișier, PDF, Word, text sau ProPresenter.">
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>Foldere pentru cântările tale</h3>
+        <p>
+          Ai strâns multe cântări ale tale? Le pui pe foldere, de pildă ale
+          corului sau cele de la tabără. În „Cântările mele” apeși butonul cu
+          folderul din bara de sus și îi dai un nume. Apoi ții degetul pe o
+          cântare și alegi „Mută în folder”. Cântările scrise de tine intră
+          singure în „Personale”, iar cele aduse dintr-un fișier în
+          „Importate”.
+        </p>
+        <p>
+          Dacă ștergi un folder, cântările din el nu se șterg, ci trec la „Fără
+          folder”. Cu un cont, folderele ajung pe toate telefoanele tale.
+        </p>
+      </div>
+      <figure class="feature-media crop">
+        <img src="../assets/functii/foldere.png" width="500" height="530" loading="lazy" decoding="async"
+             alt="Cântările mele, cu folderul Corul, cu 2 cântări, folderul Tineret, cu o cântare, și la Fără folder cântarea Mai aproape de Isus.">
       </figure>
     </article>
 
@@ -633,6 +699,15 @@
           Când ajungi prima oară pe un ecran, apare o fereastră mică, cu o
           săgeată spre butonul despre care e vorba. Apare o singură dată. Dacă
           vrei s-o mai vezi, apeși „Vezi tutorialul din nou”, în Setări.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Turul de un minut</h3>
+        <p>
+          După ce alegi cărțile, aplicația te întreabă dacă vrei un tur de un
+          minut. Te duce pe rând pe ecranele adevărate și îți arată căutarea,
+          gama, „Prezentare”, programul și cântările tale. Îl oprești când vrei
+          și îl reiei oricând din Setări, la Ajutor, „Turul aplicației”.
         </p>
       </article>
       <article class="card">

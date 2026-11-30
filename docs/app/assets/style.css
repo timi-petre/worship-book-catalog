@@ -1,4 +1,4 @@
-/* Cântări de Laudă — pagina de prezentare.
+/* Cântări de Laudă, pagina de prezentare.
    Paleta e cea reală din lib/theme.dart (aspectul violet, ADR 0022: seed
    #8750F6, schema fidelity pe luminos, schema din machetă pe întunecat), ca
    site-ul să arate ca aplicația, nu ca o interpretare a ei. */
@@ -29,7 +29,7 @@
   --chrome: light-dark(rgba(255, 255, 255, 0.72), rgba(21, 21, 28, 0.72));
   --chrome-edge: light-dark(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12));
   /* Umbrele au două straturi, iar virgula dintre ele ar fi citită drept
-     separatorul de argumente al lui `light-dark()` — de aceea fiecare strat
+     separatorul de argumente al lui `light-dark()`, de aceea fiecare strat
      își are variabila lui, și abia apoi se lipesc. */
   --shadow-sm-1: light-dark(0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4));
   --shadow-sm-2: light-dark(0 4px 12px rgba(16, 24, 40, 0.06), 0 4px 12px rgba(0, 0, 0, 0.3));
@@ -117,7 +117,7 @@ p { margin: 0 0 1em; letter-spacing: 0; }
    Nu o bandă opacă care consumă o fâșie din ecran (§12). */
 
 /* Sus, bara e invizibilă: aceeași culoare ca pagina, fără sticlă și fără
-   linie. Un material translucid are rost doar când trece ceva pe sub el —
+   linie. Un material translucid are rost doar când trece ceva pe sub el,
    la începutul paginii n-are ce separa, iar o bandă albă peste un fundal
    colorat citește ca o cusătură. Materialul se materializează la scroll,
    odată cu conținutul care intră sub bară. */
@@ -183,7 +183,7 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 @media (max-width: 34rem) { .nav-links { display: none; } }
 
 /* Pe ecrane înguste, bara are trei lucruri de dus: numele, tema și butonul.
-   Strâng spațiile în loc să las numele să se rupă pe două rânduri — un rând
+   Strâng spațiile în loc să las numele să se rupă pe două rânduri, un rând
    rupt îngroașă bara pentru toată pagina. */
 @media (max-width: 26rem) {
   .nav-row { gap: 0.25rem; }
@@ -191,7 +191,7 @@ p { margin: 0 0 1em; letter-spacing: 0; }
   .nav .btn { padding-inline: 0.875rem; }
 }
 
-/* Butonul din bară e mai compact decât cele din pagină — bara e cronică, nu
+/* Butonul din bară e mai compact decât cele din pagină, bara e cronică, nu
    un îndemn. Pastila scade la ~38px, dar ținta de atingere rămâne 44px,
    întinsă invizibil peste ea: text mic nu are voie să însemne țintă mică.
    Înălțimea mai mică nu mișcă textul, fiindcă rândul e centrat pe axă. */
@@ -213,7 +213,7 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 }
 
 /* Comutatorul de temă: doar iconiță, dar cu aceeași țintă de 44px ca restul.
-   Rămâne discret — e o preferință, nu un îndemn. */
+   Rămâne discret, e o preferință, nu un îndemn. */
 .icon-btn {
   width: 44px;
   height: 44px;
@@ -254,7 +254,7 @@ p { margin: 0 0 1em; letter-spacing: 0; }
   letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
-  /* Doar transform/opacity — proprietăți compuse pe GPU, fără layout. */
+  /* Doar transform/opacity, proprietăți compuse pe GPU, fără layout. */
   transition: transform 100ms ease-out, box-shadow 150ms ease, background-color 150ms ease;
   will-change: transform;
 }
@@ -339,7 +339,7 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 .shots-viewport {
   position: relative;
   /* Pista e mai lată decât cadrul: capturile vecine se văd intrând, iar
-     restul e tăiat aici — altfel ar lărgi pagina pe orizontală. */
+     restul e tăiat aici, altfel ar lărgi pagina pe orizontală. */
   overflow: hidden;
   padding-block: 1rem;
   /* Degetul poate derula pagina pe verticală; orizontala e a noastră. */
@@ -374,7 +374,7 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 .shot img { width: 100%; height: auto; display: block; }
 
 /* Săgețile: pastile de sticlă peste marginile cadrului. Cea din stânga
-   lipsește la prima captură, cea din dreapta la ultima — o săgeată care nu
+   lipsește la prima captură, cea din dreapta la ultima, o săgeată care nu
    duce nicăieri e o promisiune falsă. Dispar prin opacitate, nu prin
    `display`, ca să nu salte layout-ul. */
 .shots-arrow {
@@ -613,6 +613,98 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 .legal h1 { font-size: clamp(2rem, 6vw, 3rem); }
 .terms-text { max-width: 48rem; overflow-wrap: break-word; }
 
+/* Nota de informare pe două straturi (GDPR art. 12 alin. 1): pe scurt la
+   vedere, restul sub <details>, deschis de om, fără JavaScript (CSP-ul nu
+   permite scripturi inline noi). Conturul la tastatură vine din :focus-visible. */
+.terms-text details {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--outline-variant);
+}
+.terms-text summary { cursor: pointer; color: var(--accent-text); font-weight: 600; }
+.terms-text details[open] summary { margin-bottom: 0.75rem; }
+.terms-text details p { color: var(--on-surface-variant); font-size: 0.9375rem; }
+/* La tipărire nota iese întreagă, și cu „Detalii” închis. Doar unde browserul
+   știe ::details-content; în rest selectorul e invalid, regula cade singură și
+   ecranul rămâne neatins (e în @media print oricum). */
+@media print {
+  .terms-text details::details-content { content-visibility: visible; }
+}
+
+/* Două carduri alăturate, așezate ca un ecran de prețuri (Timi, 30 nov
+   2026): în stânga aplicația, gratuită; în dreapta, scos în față, un titlu în
+   locul prețului. Din model s-a luat doar așezarea; culorile și literele
+   rămân ale site-ului. Pe telefon, unul sub altul, în ordinea din pagină.
+   Foaia e comună tuturor paginilor, deci comentariile de aici nu numesc
+   pagina care le folosește (garda stă în test/site/). */
+.plans {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  margin-bottom: var(--gap);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: break-word;
+}
+/* Scos în față prin margine, umbră și o tentă de violet sus, nu printr-un
+   fundal plin: e o invitație, nu un îndemn. */
+.plan-featured {
+  border-color: var(--primary);
+  background: linear-gradient(color-mix(in srgb, var(--primary) 14%, var(--surface)), var(--surface) 14rem);
+  box-shadow: var(--shadow-lg);
+}
+.plan > p:not(.eyebrow, .plan-price), .plan-foot p { color: var(--on-surface-variant); }
+.plan h3 { font-size: 1rem; margin: 0.5rem 0 0.5rem; }
+.plan-name { font-size: 1.375rem; margin-bottom: 0.25rem; }
+.plan-price {
+  font-size: clamp(2.25rem, 6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+}
+.checks { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.checks li { position: relative; padding-left: 1.75rem; margin-bottom: 0.5rem; }
+.checks li::before {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.3em;
+  width: 0.4rem;
+  height: 0.75rem;
+  border: solid var(--accent-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+/* Lista de costuri n-are bifă: o bifă într-un card de lângă un preț se
+   citește „primești asta”, iar acolo nu se primește nimic în plus. */
+.costs { padding-left: 1.25rem; margin: 0 0 1.25rem; color: var(--on-surface-variant); }
+.costs li { margin-bottom: 0.25rem; }
+.costs li::marker { color: var(--accent-text); }
+/* Doar butonul de jos al cardului e cât cardul; cel din blocul de la final
+   rămâne pe măsura textului, discret. */
+.plan-action .btn { width: 100%; }
+.plan-note { margin: 0.75rem 0 0; font-size: 0.875rem; text-align: center; }
+.plan-foot {
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--outline-variant);
+}
+.plan-foot strong { color: var(--on-surface); }
+/* Un șir lung, în grupuri, trece întreg pe rândul următor când nu
+   încape lângă eticheta lui, ca ultimul grup să nu rămână singur pe un rând;
+   se rupe doar sub ~330px. */
+.keep-whole { display: inline-block; }
+.plan-foot p:last-child { margin-bottom: 0; }
+
 .book-list { list-style: none; padding: 0; margin: 0 0 1rem; }
 .book-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--outline-variant); }
 .book-list li:last-child { border-bottom: 0; }
@@ -721,7 +813,7 @@ a { color: var(--accent-text); }
     transition-duration: 0.01ms !important;
   }
   .card:hover { transform: none; }
-  /* Caruselul devine o listă derulabilă normal — fără fizică, dar întreg. */
+  /* Caruselul devine o listă derulabilă normal, fără fizică, dar întreg. */
   .shots-track { overflow-x: auto; scroll-snap-type: x mandatory; }
   .shot { scroll-snap-align: center; }
 }
