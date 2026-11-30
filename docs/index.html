@@ -35,16 +35,14 @@
 <p class="meta">
   Aplicația: <strong>Cântări de Laudă</strong> (Praise Songs), <code>com.worship.worship_book</code><br>
   Operator: Timotei Sorin Petre, persoană fizică · Contact: <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a><br>
-  Ultima actualizare: 2026-11-29 · <a href="#english">English version below</a>
+  Ultima actualizare: 2026-11-30 · <a href="#english">English version below</a>
 </p>
 
 <div class="card">
 <h2>Pe scurt</h2>
 <p><strong>Fără cont, Cântări de Laudă nu trimite nimic din care să fii recunoscut, cu
 două excepții:</strong> când deschizi un program partajat de altcineva, trimite numele pe
-care l-ai ales în aplicație și un identificator anonim, ca liderul să te vadă în echipă;
-iar când raportezi o greșeală într-o cântare din catalog, trimite raportul cu un
-identificator anonim, fără numele tău. Ca orice aplicație care folosește internetul,
+care l-ai ales în aplicație și un identificator anonim, ca liderul să te vadă în echipă; iar când raportezi o greșeală într-o cântare din catalog, trimite raportul cu un identificator anonim, fără numele tău. Separat, pagina liderului (<code>cantari.ontagonal.app/lider</code>), când o folosești, creează un identificator anonim al browserului, pe care proprietarul programului îl face co-lider din aplicație. Ca orice aplicație care folosește internetul,
 cererile ei tehnice (cărțile de cântări, verificarea versiunii noi) ajung la serverele
 respective cu adresa IP a telefonului. Contul e opțional; cu el, ce scrie la „Ce se
 sincronizează cu contul” se păstrează privat în cont. Rapoartele de eroare
@@ -102,17 +100,20 @@ jurnalele lui, după politica lui:</p>
   dacă ești conectat, și pleacă odată cu programul pe care îl partajezi.</li>
   <li><strong>Versiunea nouă:</strong> la fiecare pornire, aplicația întreabă App Store
   (iPhone, iPad) sau Google Play (Android) dacă există o versiune mai nouă.</li>
-  <li><strong>App Check:</strong> fiecare cerere către Firebase (contul, programele
-  partajate, rapoartele de greșeală) poartă o dovadă că vine din aplicația adevărată,
+  <li><strong>App Check:</strong> fiecare cerere din aplicație către Firebase (contul, programele partajate, rapoartele de greșeală) poartă o dovadă că vine din aplicația adevărată,
   obținută pe telefon de la Google Play Integrity (Android) sau Apple App Attest (iPhone,
-  iPad). Nu conține nume și nici date din cont; apără programele partajate și rapoartele
-  de abuz.</li>
+  iPad). Nu conține nume și nici date din cont; apără programele partajate și rapoartele de abuz. Un browser n-are o asemenea dovadă, deci pagina liderului nu are App Check.</li>
   <li><strong>Linkurile pe care le trimiți:</strong> o cântare sau un program trimise ca
   link deschid pagina <code>cantari.ontagonal.app</code> pentru cine le atinge. Cântarea
   sau programul stau în partea linkului de după „#”, pe care browserul n-o trimite
   serverului. Pagina e găzduită de Cloudflare, care, ca persoană împuternicită, păstrează
   jurnale tehnice cu adresa IP a vizitatorilor; site-ul nu folosește cookies sau
   analytics.</li>
+  <li><strong>Pagina liderului:</strong> <code>cantari.ontagonal.app/lider</code>
+  ține sesiunea în stocarea de sesiune a browserului (sessionStorage), nu în cookies, doar cât e
+  deschisă fila, și își trimite cererile direct la Firebase (Google), care primește
+  adresa IP a browserului, ca orice site. Nu folosește cookies sau analytics, iar
+  software-ul Firebase pe care îl rulează e găzduit pe același site.</li>
 </ul>
 
 <h2>Ce se sincronizează cu contul</h2>
@@ -200,6 +201,17 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
   închiderea prezentării; dacă aplicația e oprită înainte, până la prima deschidere a
   programului de către un editor după 3 ore sau până la oprirea partajării. Nu se ține
   niciun istoric. Urmărirea cere internet.</li>
+  <li><strong>Pagina liderului (<code>cantari.ontagonal.app/lider</code>, când o
+  folosești):</strong> pagina creează în browser un identificator anonim al acelui
+  browser (Firebase Authentication, fără email și fără nume) și îl ține în stocarea
+  browserului doar cât e deschisă fila. Îl arată ca un cod QR; proprietarul
+  programului îl scanează în aplicație și îl adaugă ca co-lider. De atunci e păstrat
+  în program ca orice co-lider, doar ca identificator, fără nume, și apare ca cel
+  care conduce în înregistrarea de poziție descrisă mai sus. Pagina citește textul
+  cântărilor din program doar ca să afle strofa curentă, în memorie: nu îl afișează
+  și nu îl salvează. „Ieși” închide sesiunea și șterge identificatorul; locul lui
+  printre co-lideri rămâne până îl scoate proprietarul sau până oprește
+  partajarea.</li>
 </ul>
 
 <h2>Raportarea unei greșeli dintr-o cântare din catalog</h2>
@@ -242,8 +254,7 @@ rapoartele de eroare automat, fără comutator.</p>
   Microfonul e folosit doar cât rulează acel buton, iar permisiunea se cere prima dată
   când îl apeși.</li>
   <li><strong>Camera (opțională, la cerere, din 1.6.0):</strong> butonul „Scanează codul
-  QR” din Programe și cel din Cartea bisericii citesc fiecare codul unui program, al unei
-  cântări sau al cărții unei biserici. Imaginea
+  QR” din Programe și cel din Cartea bisericii citesc fiecare codul unui program, al unei cântări sau al cărții unei biserici; scanerul din ecranul membrilor unui program citește și codul QR al paginii liderului. Imaginea
   camerei e citită <strong>pe dispozitivul tău</strong>, de un cititor de coduri inclus în
   aplicație, și aruncată: nu se salvează nicio poză și nicio imagine nu pleacă de pe
   telefon. Se păstrează doar programul sau cântarea pe care alegi apoi să le salvezi.
@@ -258,7 +269,7 @@ rapoartele de eroare automat, fără comutator.</p>
 <h2>Cine primește datele</h2>
 <ul>
   <li><strong>Google (Firebase)</strong>, ca persoană împuternicită, după termenii Firebase
-  de prelucrare a datelor: Firebase Authentication (conturile și identificatorii anonimi),
+  de prelucrare a datelor: Firebase Authentication (conturile și identificatorii anonimi, inclusiv cel al paginii liderului),
   Cloud Firestore (datele sincronizate, programele partajate, rapoartele; regiune UE),
   Crashlytics (doar dacă îl pornești, cu excepția trimiterii de o singură dată
   pe iPhone și iPad, vezi „Rapoartele de eroare”) și App Check.</li>
@@ -267,8 +278,7 @@ rapoartele de eroare automat, fără comutator.</p>
   Authentication. Cu Sign in with Apple îți poți ascunde emailul; atunci primim doar o
   adresă privată de redirecționare.</li>
   <li><strong>Cloudflare</strong>, ca persoană împuternicită, după acordul lui de prelucrare
-  a datelor: găzduiește pagina <code>cantari.ontagonal.app</code> (inclusiv linkurile pe
-  care le trimiți) și păstrează jurnalele tehnice cu adresa IP a vizitatorilor.</li>
+  a datelor: găzduiește pagina <code>cantari.ontagonal.app</code> (inclusiv linkurile pe care le trimiți și pagina liderului, <code>/lider</code>) și păstrează jurnalele tehnice cu adresa IP a vizitatorilor.</li>
   <li><strong>GitHub, App Store și Google Play:</strong> cererile tehnice de mai
   sus și, pentru notificările despre conținut, GitHub găzduiește și jurnalul de
   la „Contact”, fără nume sau adrese.</li>
@@ -299,7 +309,7 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
 <ul>
   <li><strong>Executarea serviciului pe care îl ceri (art. 6 alin. 1 lit. b):</strong>
   contul și sincronizarea lui, programele partajate, numele tău în echipa unui program,
-  co-liderii și propunerile.</li>
+  co-liderii (și din pagina liderului) și propunerile.</li>
   <li><strong>Interesul legitim (art. 6 alin. 1 lit. f):</strong> rapoartele de greșeală
   (corectarea catalogului), emailurile pe care ni le scrii (răspunsul către tine și
   îmbunătățirea aplicației), App Check, rezervarea codului și blocarea (apărarea
@@ -342,6 +352,10 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
   12 luni se șterge oricum.</li>
   <li><strong>Identificatorii anonimi:</strong> unul nefolosit de 12 luni (aplicația nu
   s-a conectat deloc cu el în acest timp) se șterge, împreună cu numele de pe el.</li>
+  <li><strong>Pagina liderului:</strong> identificatorul ei, până apeși „Ieși”, care
+  îl șterge; închiderea filei încheie sesiunea, dar nu îl șterge, iar unul nefolosit
+  de 12 luni se șterge ca orice identificator anonim. Locul lui printre co-lideri,
+  până îl scoate proprietarul sau până oprește partajarea.</li>
   <li><strong>Rezervările codurilor:</strong> codul, identificatorul contului
   și, la un program scos după o notificare, semnul că a fost scos, fără
   termen.</li>
@@ -492,7 +506,7 @@ motivul la adresa contului, din același cont Gmail, și cum poți contesta deci
 <p class="meta">
   App: <strong>Praise Songs</strong> (Cântări de Laudă), <code>com.worship.worship_book</code><br>
   Controller: Timotei Sorin Petre, natural person · Contact: <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a><br>
-  Last updated: 2026-11-29
+  Last updated: 2026-11-30
 </p>
 
 <div class="card">
@@ -500,8 +514,7 @@ motivul la adresa contului, din același cont Gmail, și cum poți contesta deci
 <p><strong>Without an account, Praise Songs sends nothing that identifies you, with two
 exceptions:</strong> when you open a setlist someone else shared with you, it sends the
 name you chose in the app and an anonymous identifier, so the leader can see you in the
-team; and when you report a mistake in a catalog song, it sends your report with an
-anonymous identifier, without your name. Like any app that uses the internet, its
+team; and when you report a mistake in a catalog song, it sends your report with an anonymous identifier, without your name. Separately, the leader's web page (<code>cantari.ontagonal.app/lider</code>), when you use it, creates an anonymous identifier of the browser, which the setlist's owner makes a co-leader from the app. Like any app that uses the internet, its
 technical requests (the song books, the check for a new version) reach those servers with
 your device's IP address. An account is optional; with one, the items listed under "What
 syncs with your account" are kept privately in it. Crash reports are sent only
@@ -558,16 +571,20 @@ under its own privacy policy:</p>
   in a setlist you share.</li>
   <li><strong>New version:</strong> at each start, the app asks the App Store (iPhone,
   iPad) or Google Play (Android) whether a newer version exists.</li>
-  <li><strong>App Check:</strong> every request to Firebase (account, shared setlists,
-  mistake reports) carries a proof that it comes from the real app, obtained on your
+  <li><strong>App Check:</strong> every request from the app to Firebase (account, shared setlists, mistake reports) carries a proof that it comes from the real app, obtained on your
   device from Google Play Integrity (Android) or Apple App Attest (iPhone, iPad). It
-  carries no name and no account data; it protects the shared setlists and the reports
-  from abuse.</li>
+  carries no name and no account data; it protects the shared setlists and the reports from abuse. A browser has no such proof, so the leader's web page has no App Check.</li>
   <li><strong>Links you send:</strong> a song or setlist sent as a link opens the page
   <code>cantari.ontagonal.app</code> for whoever taps it. The song or setlist travels in
   the part of the link after "#", which the browser does not send to the server. The page
   is hosted by Cloudflare, which, as our processor, keeps technical logs with the IP
   address of visitors; the site uses no cookies or analytics.</li>
+  <li><strong>The leader's web page:</strong>
+  <code>cantari.ontagonal.app/lider</code> keeps its session in the browser's
+  session storage (sessionStorage), not in cookies, only while the tab is open, and sends its
+  requests straight to Firebase (Google), which receives the browser's IP address,
+  like any website. It uses no cookies or analytics, and the Firebase software it
+  runs is hosted on the same site.</li>
 </ul>
 
 <h2>What syncs with your account</h2>
@@ -658,6 +675,17 @@ also stays on your phone until you open a setlist someone else shared.</p>
   presentation is closed; if the app is killed first, until the first time an editor
   opens the setlist more than 3 hours later, or until sharing stops. No history is kept.
   Following needs an internet connection.</li>
+  <li><strong>The leader's web page (<code>cantari.ontagonal.app/lider</code>, when
+  you use it):</strong> the page creates an anonymous identifier of that browser
+  (Firebase Authentication, without email or name) and keeps it in the browser's
+  storage only while the tab is open. It shows the identifier as a QR code; the
+  setlist's owner scans it in the app and adds it as a co-leader. From then on it is
+  stored in the setlist like any co-leader, as an identifier only, without a name,
+  and appears as the one leading in the position record described above. The page
+  reads the song text of the setlist only to work out the current verse, in memory:
+  it does not show it or save it. "Exit" ends the session and deletes the
+  identifier; its place among the co-leaders stays until the owner removes it or
+  stops sharing.</li>
 </ul>
 
 <h2>Reporting a mistake in a catalog song</h2>
@@ -698,8 +726,7 @@ automatically, without a switch.</p>
   microphone is used only while that button is running, and the permission is asked the
   first time you press it.</li>
   <li><strong>Camera (optional, on request, from 1.6.0):</strong> the "Scan a QR code"
-  button in Setlists and the one under Church songbook each read the QR code of a shared
-  setlist or song and of a church songbook. The camera image is
+  button in Setlists and the one under Church songbook each read the QR code of a shared setlist or song and of a church songbook; the scanner on a setlist's members screen also reads the QR code of the leader's web page. The camera image is
   read <strong>on your device</strong>, by a code reader built into the app, and dropped:
   no picture is saved and no image leaves your phone. Only the setlist or song you then
   choose to save is kept. The camera is used only while the scanner is open, and the
@@ -713,7 +740,7 @@ automatically, without a switch.</p>
 <h2>Who receives your data</h2>
 <ul>
   <li><strong>Google (Firebase)</strong>, as our processor, under the Firebase data
-  processing terms: Firebase Authentication (accounts and anonymous identifiers), Cloud
+  processing terms: Firebase Authentication (accounts and anonymous identifiers, including that of the leader's web page), Cloud
   Firestore (synced data, shared setlists, reports; EU region), Crashlytics
   (only if you turn it on, except the one-time case on iPhone and iPad, see
   "Crash reports") and App Check.</li>
@@ -722,7 +749,7 @@ automatically, without a switch.</p>
   and name to Firebase Authentication. With Sign in with Apple you can hide your email;
   then we only receive a private relay address.</li>
   <li><strong>Cloudflare</strong>, as a processor, under its data processing addendum: it
-  hosts the page <code>cantari.ontagonal.app</code> (including the links you send) and
+  hosts the page <code>cantari.ontagonal.app</code> (including the links you send and the leader's page <code>/lider</code>) and
   keeps the technical logs with the IP address of visitors.</li>
   <li><strong>GitHub, the App Store and Google Play:</strong> the technical
   requests described above and, for notices about content, GitHub also hosts the
@@ -752,8 +779,7 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
 <h2>Legal bases (GDPR art. 6)</h2>
 <ul>
   <li><strong>Performance of the service you ask for (art. 6(1)(b)):</strong> the account
-  and its sync, shared setlists, your name in a setlist's team, co-leaders and
-  proposals.</li>
+  and its sync, shared setlists, your name in a setlist's team, co-leaders (also from the leader's web page) and proposals.</li>
   <li><strong>Legitimate interest (art. 6(1)(f)):</strong> mistake reports (keeping the
   catalog correct), the emails you write to us (answering you and improving the app),
   App Check, the code reservation and blocking (keeping the shared
@@ -796,6 +822,10 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
   12 months is deleted regardless.</li>
   <li><strong>Anonymous identifiers:</strong> one unused for 12 months (the app has not
   connected with it at all in that time) is deleted, together with the name on it.</li>
+  <li><strong>The leader's web page:</strong> its identifier, until you press
+  "Exit", which deletes it; closing the tab ends the session but does not delete it,
+  and one unused for 12 months is deleted like any anonymous identifier. Its place
+  among the co-leaders, until the owner removes it or stops sharing.</li>
   <li><strong>Code reservations:</strong> the code, the account identifier and,
   for a setlist taken down after a notice, the mark that it was taken down,
   without a time limit.</li>
