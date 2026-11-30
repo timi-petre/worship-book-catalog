@@ -41,8 +41,8 @@
 <div class="card">
 <h2>Pe scurt</h2>
 <p><strong>Fără cont, Cântări de Laudă nu trimite nimic din care să fii recunoscut, cu
-două excepții:</strong> când deschizi un program partajat de altcineva, trimite numele pe
-care l-ai ales în aplicație și un identificator anonim, ca liderul să te vadă în echipă; iar când raportezi o greșeală într-o cântare din catalog, trimite raportul cu un identificator anonim, fără numele tău. Separat, pagina liderului (<code>cantari.ontagonal.app/lider</code>), când o folosești, creează un identificator anonim al browserului, pe care proprietarul programului îl face co-lider din aplicație. Ca orice aplicație care folosește internetul,
+trei excepții:</strong> când deschizi un program partajat de altcineva, trimite numele pe
+care l-ai ales în aplicație și un identificator anonim, ca liderul să te vadă în echipă; când alegi să partajezi chiar tu un program, pleacă și el cu numele ales și un identificator anonim (vezi „Programele partajate”); iar când raportezi o greșeală într-o cântare din catalog, trimite raportul cu un identificator anonim, fără numele tău. Separat, pagina liderului (<code>cantari.ontagonal.app/lider</code>), când o folosești, creează un identificator anonim al browserului, pe care proprietarul programului îl face co-lider din aplicație. Ca orice aplicație care folosește internetul,
 cererile ei tehnice (cărțile de cântări, verificarea versiunii noi) ajung la serverele
 respective cu adresa IP a telefonului. Contul e opțional; cu el, ce scrie la „Ce se
 sincronizează cu contul” se păstrează privat în cont. Rapoartele de eroare
@@ -67,7 +67,10 @@ scrie la <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a>.</p>
   îl trimite împreună cu numele, cum scrie la „Oamenii dintr-un program partajat”. Numele
   ți-l cere o singură dată, atunci; dacă sari peste el, nu creează și nu trimite nimic, iar
   programul se citește fără ca tu să apari în echipa lui.</li>
-  <li>Cealaltă excepție e raportul unei greșeli, trimis doar dacă vrei, descris la
+  <li>Când partajezi chiar tu un program fără cont (din versiunea 1.23.0), aplicația îți
+  cere același nume, creează același identificator anonim (sau îl folosește pe cel pe care
+  îl are deja) și ține programul sub el, cum scrie la „Programele partajate”.</li>
+  <li>A treia excepție e raportul unei greșeli, trimis doar dacă vrei, descris la
   „Raportarea unei greșeli dintr-o cântare din catalog”. Rapoartele de eroare pleacă doar
   dacă le pornești (cu excepția trimiterii de o singură dată pe iPhone și iPad, vezi
   „Rapoartele de eroare”). Nimic altceva despre tine nu se încarcă.</li>
@@ -110,7 +113,7 @@ jurnalele lui, după politica lui:</p>
   jurnale tehnice cu adresa IP a vizitatorilor; site-ul nu folosește cookies sau
   analytics.</li>
   <li><strong>Pagina liderului:</strong> <code>cantari.ontagonal.app/lider</code>
-  ține sesiunea în stocarea de sesiune a browserului (sessionStorage), nu în cookies, doar cât e
+  ține sesiunea în stocarea browserului (sessionStorage), nu în cookies, doar cât e
   deschisă fila, și își trimite cererile direct la Firebase (Google), care primește
   adresa IP a browserului, ca orice site. Nu folosește cookies sau analytics, iar
   software-ul Firebase pe care îl rulează e găzduit pe același site.</li>
@@ -144,10 +147,15 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
 
 <h2>Programele partajate</h2>
 <ul>
-  <li><strong>Partajarea e prin alegere și cere cont:</strong> când partajezi un program,
+  <li><strong>Partajarea e prin alegere, cu sau fără cont:</strong> când partajezi un program,
   numele lui, cântările din el (titlul și textul), numele date cântărilor pentru echipă și
   numele tău afișat devin lizibile pentru oricine are codul de partajare. Oprești
-  partajarea oricând.</li>
+  partajarea oricând. Fără cont (din versiunea 1.23.0; înainte, partajarea cerea cont),
+  numele afișat e numele ales în aplicație, iar programul e ținut sub identificatorul
+  anonim, deci e legat de telefonul acela: dacă dezinstalezi aplicația, îi ștergi datele
+  sau schimbi telefonul, nu-l mai poți opri sau schimba din aplicație (aplicația îți spune
+  asta la prima partajare). Scrie-ne și îl scoatem noi. Dacă îți faci un cont nou în
+  aplicație, identificatorul devine acel cont, iar programul rămâne al tău.</li>
   <li><strong>Numele echipei și reglajele tale pleacă mereu odată cu programul (din
   versiunea 1.19.0):</strong> cine slujește și rolul fiecăruia la acel program, plus
   reglajele tale pe cântările lui (notițele, gama, transpunerea, tempoul și track-ul);
@@ -161,7 +169,7 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
   arăta că cineva face parte dintr-o comunitate religioasă, deci adaugă numele altor
   oameni într-un program doar cu acordul lor.</li>
   <li><strong>Codul rămâne rezervat (din versiunea 1.16):</strong> codul rămâne rezervat
-  contului tău, ca nimeni altcineva să nu-l poată folosi pentru alt program: se păstrează
+  contului tău (fără cont, identificatorului anonim), ca nimeni altcineva să nu-l poată folosi pentru alt program: se păstrează
   doar codul și identificatorul intern al contului, fără program și fără nume,
   și după ștergerea contului, când identificatorul nu mai duce la tine. La un
   program scos după o notificare, rezervarea păstrează și un semn că a fost
@@ -351,13 +359,14 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
   rezolvate (corectura apare în catalog sau raportul e respins); orice raport mai vechi de
   12 luni se șterge oricum.</li>
   <li><strong>Identificatorii anonimi:</strong> unul nefolosit de 12 luni (aplicația nu
-  s-a conectat deloc cu el în acest timp) se șterge, împreună cu numele de pe el.</li>
+  s-a conectat deloc cu el în acest timp) se șterge, împreună cu numele de pe el, afară
+  de unul care încă are un program partajat: rămâne până se șterge programul.</li>
   <li><strong>Pagina liderului:</strong> identificatorul ei, până apeși „Ieși”, care
   îl șterge; închiderea filei încheie sesiunea, dar nu îl șterge, iar unul nefolosit
   de 12 luni se șterge ca orice identificator anonim. Locul lui printre co-lideri,
   până îl scoate proprietarul sau până oprește partajarea.</li>
-  <li><strong>Rezervările codurilor:</strong> codul, identificatorul contului
-  și, la un program scos după o notificare, semnul că a fost scos, fără
+  <li><strong>Rezervările codurilor:</strong> codul, identificatorul contului sau cel
+  anonim și, la un program scos după o notificare, semnul că a fost scos, fără
   termen.</li>
   <li><strong>Un program partajat scos după o notificare:</strong> o copie privată a lui,
   cu lista echipei, propunerile și datele de prezență, pe calculatorul dezvoltatorului,
@@ -408,7 +417,8 @@ sau la autoritatea din țara UE în care locuiești.</p>
   trimise se șterg tot cum scrie acolo; la cerere, pe email, le ștergem mai devreme. Dacă
   ți-ai făcut contul după ce ai folosit aplicația fără cont, ștergerea acoperă și
   intrările de dinainte.</li>
-  <li><strong>Fără cont:</strong> Cont → Șterge datele mele din programe îți scoate
+  <li><strong>Fără cont:</strong> Cont → Șterge datele mele din programe oprește întâi
+  partajarea programelor pe care le conduci fără cont, apoi îți scoate
   intrările din listele de echipă ale programelor urmărite pe telefonul respectiv,
   împreună cu propunerile tale încă nepreluate din ele și cu înregistrarea de poziție a
   unei prezentări pe care o conduceai în ele, scoate numele de pe identificatorul anonim și șterge identificatorul. Dacă Firebase nu mai lasă
@@ -416,7 +426,9 @@ sau la autoritatea din țara UE în care locuiești.</p>
   anonim n-o poate da), în Firebase Authentication rămâne un identificator fără nume și
   fără date, care nu mai duce la tine și se șterge după 12 luni de nefolosire. Numele ales
   rămâne doar pe telefonul tău. Intrarea într-un cont care există deja scoate și ea întâi
-  aceste intrări și acest nume. Intrările rămase (de pildă, deschise fără internet) se
+  aceste intrări și acest nume; cât conduci programe fără cont, aplicația nu te lasă să
+  intri într-un cont existent până nu le oprești partajarea (un cont nou le păstrează).
+  Intrările rămase (de pildă, deschise fără internet) se
   șterg după 90 de zile, sau la cerere, pe email. Rapoartele de greșeală trimise se șterg
   cum scrie la „Cât păstrăm datele”; după ștergerea identificatorului nu mai duc la
   tine.</li>
@@ -443,7 +455,8 @@ numele ales și codurile programelor.</p>
 <p>Aplicația nu se adresează copiilor și nu cere vârsta nimănui. Fără cont, în afară de
 cererile tehnice (vezi „Cereri tehnice, cu sau fără cont”), singurele date personale pe
 care le trimite sunt numele pe care îl alegi când deschizi un program partajat de
-altcineva, cu un identificator anonim, rapoartele de greșeală pe care alegi să le trimiți,
+altcineva sau partajezi chiar tu un program, cu un identificator anonim (iar când
+partajezi, și programul), rapoartele de greșeală pe care alegi să le trimiți,
 fără nume și fără email, și rapoartele de eroare, trimise doar dacă le pornești (cu
 excepția trimiterii de o singură dată pe iPhone și iPad, vezi „Rapoartele de eroare”). Cu
 cont, păstrează datele de la „Ce se sincronizează cu contul”.</p>
@@ -498,7 +511,9 @@ al dezvoltatorului, pe GitHub, cât e nevoie.</p>
 
 <p>Dacă un program partajat de tine e scos după o notificare sau o raportare, îți scriem
 motivul la adresa contului, din același cont Gmail, și cum poți contesta decizia. Jurnalul
-ține doar data acelui email și o trimitere la conversație, fără adresa ta.</p>
+ține doar data acelui email și o trimitere la conversație, fără adresa ta. Fără cont nu
+avem o adresă la care să-ți scriem; ne poți scrie tu, cu codul programului, și îți
+răspundem cu motivul.</p>
 
 <hr>
 
@@ -511,10 +526,11 @@ motivul la adresa contului, din același cont Gmail, și cum poți contesta deci
 
 <div class="card">
 <h2>Summary</h2>
-<p><strong>Without an account, Praise Songs sends nothing that identifies you, with two
+<p><strong>Without an account, Praise Songs sends nothing that identifies you, with three
 exceptions:</strong> when you open a setlist someone else shared with you, it sends the
 name you chose in the app and an anonymous identifier, so the leader can see you in the
-team; and when you report a mistake in a catalog song, it sends your report with an anonymous identifier, without your name. Separately, the leader's web page (<code>cantari.ontagonal.app/lider</code>), when you use it, creates an anonymous identifier of the browser, which the setlist's owner makes a co-leader from the app. Like any app that uses the internet, its
+team; when you choose to share a setlist yourself, it goes out with the name you chose and
+an anonymous identifier too (see "Shared setlists"); and when you report a mistake in a catalog song, it sends your report with an anonymous identifier, without your name. Separately, the leader's web page (<code>cantari.ontagonal.app/lider</code>), when you use it, creates an anonymous identifier of the browser, which the setlist's owner makes a co-leader from the app. Like any app that uses the internet, its
 technical requests (the song books, the check for a new version) reach those servers with
 your device's IP address. An account is optional; with one, the items listed under "What
 syncs with your account" are kept privately in it. Crash reports are sent only
@@ -538,7 +554,10 @@ the app, a natural person. For anything about this policy or your data, write to
   together with that name, as described under "People in a shared setlist". The name
   is asked for once, at that moment; if you skip it, the app creates nothing and sends
   nothing, and you read the setlist without appearing in its team.</li>
-  <li>The other exception is a mistake report you choose to send, described under
+  <li>When you share a setlist yourself without an account (from version 1.23.0), the app
+  asks for the same name, creates the same anonymous identifier (or uses the one it already
+  has) and keeps the setlist under it, as described under "Shared setlists".</li>
+  <li>The third exception is a mistake report you choose to send, described under
   "Reporting a mistake in a catalog song". Crash reports are sent only if you turn them on
   (except the one-time case on iPhone and iPad, see "Crash reports"). Nothing else about you
   is uploaded.</li>
@@ -615,10 +634,16 @@ also stays on your phone until you open a setlist someone else shared.</p>
 
 <h2>Shared setlists</h2>
 <ul>
-  <li><strong>Sharing is by choice and needs an account:</strong> when you share a
+  <li><strong>Sharing is by choice, with or without an account:</strong> when you share a
   setlist, its name, its songs (title and text), the names you give songs for your team
   and your display name become readable by anyone who has the sharing code. Stop sharing
-  at any time to take it offline.</li>
+  at any time to take it offline. Without an account (from version 1.23.0; before, sharing
+  needed an account), your display name is the name you chose in the app and the setlist
+  is kept under the anonymous identifier, so it is tied to that phone: if you uninstall the
+  app, clear its data or change phones, you can no longer stop or change it from the app
+  (the app tells you the first time you share). Write to us and we take it down. If you
+  create a new account in the app, the identifier becomes that account and the setlist
+  stays yours.</li>
   <li><strong>Team names and your settings always go with the setlist (from version
   1.19.0):</strong> who is serving and their roles in that setlist, and your settings on
   its songs (notes, key, transposition, tempo and track); in a setlist with co-leaders,
@@ -631,7 +656,8 @@ also stays on your phone until you open a setlist someone else shared.</p>
   reveal that someone takes part in a religious community, so add other people's names
   to a setlist only with their agreement.</li>
   <li><strong>The code stays reserved (from version 1.16):</strong> the code stays
-  reserved to your account, so no one else can reuse it for another setlist: only the code
+  reserved to your account (without an account, to the anonymous identifier), so no one
+  else can reuse it for another setlist: only the code
   and your internal account identifier are kept, without the setlist or your
   name, also after you delete your account, when the identifier no longer leads
   to you. For a setlist taken down after a notice, the reservation also keeps a
@@ -821,13 +847,14 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
   correction is published in the catalog or the report is rejected); any report older than
   12 months is deleted regardless.</li>
   <li><strong>Anonymous identifiers:</strong> one unused for 12 months (the app has not
-  connected with it at all in that time) is deleted, together with the name on it.</li>
+  connected with it at all in that time) is deleted, together with the name on it, except
+  one that still has a shared setlist: it stays until that setlist is deleted.</li>
   <li><strong>The leader's web page:</strong> its identifier, until you press
   "Exit", which deletes it; closing the tab ends the session but does not delete it,
   and one unused for 12 months is deleted like any anonymous identifier. Its place
   among the co-leaders, until the owner removes it or stops sharing.</li>
-  <li><strong>Code reservations:</strong> the code, the account identifier and,
-  for a setlist taken down after a notice, the mark that it was taken down,
+  <li><strong>Code reservations:</strong> the code, the account identifier or the
+  anonymous one and, for a setlist taken down after a notice, the mark that it was taken down,
   without a time limit.</li>
   <li><strong>A shared setlist taken down after a notice:</strong> a private copy of it,
   with its team list, proposals and presence data, on the developer's computer, until the
@@ -877,14 +904,16 @@ the EU country where you live.</p>
   deleted as described there too; we delete them sooner on request by email. If you
   created the account after using the app without one, this also covers the entries from
   before.</li>
-  <li><strong>Without an account:</strong> Account → Delete my data from setlists removes
-  your entries from the team lists of the setlists you followed on that phone, together
+  <li><strong>Without an account:</strong> Account → Delete my data from setlists first stops
+  sharing the setlists you lead without an account, then removes your entries from the team lists of the setlists you followed on that phone, together
   with your proposals to them not yet taken in and the position record of a presentation
   you were leading in them, removes your name from the anonymous identifier and deletes the identifier. If Firebase no
   longer lets the phone delete it (it can ask for a recent sign-in, which an anonymous
   identifier cannot give), an identifier without a name or any data remains in Firebase
   Authentication; it no longer leads to you and is deleted after 12 months unused. The name you chose stays only on your phone. Signing in to an account that
-  already exists removes those entries and that name first, too. Entries left behind (for
+  already exists removes those entries and that name first, too; while you lead setlists
+  without an account, the app does not sign you in to an existing account until you stop
+  sharing them (a new account keeps them). Entries left behind (for
   example, opened offline) are deleted after 90 days, or on request by email. Mistake
   reports you sent are deleted as described under "How long we keep data"; once the
   identifier is deleted, they no longer lead to you.</li>
@@ -911,7 +940,8 @@ the name you chose and the setlist codes.</p>
 <p>The app is not directed at children and does not ask anyone's age. Without an account,
 apart from the technical requests (see "Technical requests, with or without an account"),
 the only personal data it sends is the name you choose when you open a setlist someone
-else shared, with an anonymous identifier, the mistake reports you choose to send, which
+else shared or share a setlist yourself, with an anonymous identifier (and, when you
+share, the setlist), the mistake reports you choose to send, which
 carry no name and no email, and the crash reports, sent only if you turn them on (except
 the one-time case on iPhone and iPad, see "Crash reports"). With an account, it keeps the
 data listed under "What syncs with your account".</p>
@@ -966,7 +996,8 @@ developer's private code repository on GitHub, for as long as needed.</p>
 <p>If a setlist you share is taken down after a notice or a report, we email you the reason
 at your account's address, from the same Gmail account, and tell you how to contest the
 decision. The log keeps only the date of that email and a reference to the conversation,
-without your address.</p>
+without your address. Without an account we have no address to write to; you can write to
+us, with the setlist's code, and we answer with the reason.</p>
 
 </body>
 </html>
