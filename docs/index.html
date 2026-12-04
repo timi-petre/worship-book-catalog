@@ -87,8 +87,8 @@ jurnalele lui, după politica lui:</p>
   <code>timi-petre/worship-book-catalog</code>). Când deschizi aplicația sau te întorci
   în ea, aplicația citește lista ca să vadă dacă cărțile tale au o versiune nouă: cel mult
   o verificare reușită pe zi; una care pică se reia la următoarea deschidere sau revenire.
-  Pe Wi-Fi descarcă singură versiunile noi. „Laudele Domnului” 2024 e chiar în aplicație
-  și nu se descarcă.</li>
+  Pe Wi-Fi descarcă singură versiunile noi. „Laudele Domnului” (edițiile 2024 și 2005) e
+  chiar în aplicație și nu se descarcă.</li>
   <li><strong>Cartea bisericii (din versiunea 1.20.0):</strong> o biserică își poate ține
   cântările într-un fișier al ei, pe Google Drive sau pe serverul ei (din versiunea
   1.21.0, și într-un tabel Google Sheets). Dacă îl adaugi cu linkul sau codul QR primit de
@@ -119,10 +119,11 @@ jurnalele lui, după politica lui:</p>
   sau programul stau în partea linkului de după „#”, pe care browserul n-o trimite
   serverului. Pagina e găzduită de Cloudflare, care, ca persoană împuternicită, păstrează
   jurnale tehnice cu adresa IP a vizitatorilor; site-ul nu folosește cookies sau
-  analytics.</li>
+  analytics și ține minte în stocarea locală a browserului doar tema aleasă.</li>
   <li><strong>Pagina liderului:</strong> <code>cantari.ontagonal.app/lider</code>
   ține sesiunea în stocarea browserului (sessionStorage), nu în cookies, doar cât e
-  deschisă fila, și își trimite cererile direct la Firebase (Google), care primește
+  deschisă fila, ține minte în stocarea locală a browserului (localStorage) doar
+  versiunea termenilor acceptați și își trimite cererile direct la Firebase (Google), care primește
   adresa IP a browserului, ca orice site. Nu folosește cookies sau analytics, iar
   software-ul Firebase pe care îl rulează e găzduit pe același site.</li>
 </ul>
@@ -397,7 +398,8 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
   scoate proprietarul sau până oprește partajarea. Numele calculatorului din lista echipei, până la „Ieși”, care îl șterge; rămas,
   până îl șterge aplicația proprietarului, la prima deschidere a programului de
   către proprietar după 90 de zile de la scriere, sau până la oprirea partajării
-  ori ștergerea programului.</li>
+  ori ștergerea programului. Versiunea termenilor acceptați rămâne în browser până ștergi
+  datele site-ului; „Ieși” n-o șterge.</li>
   <li><strong>Rezervările codurilor:</strong> codul, identificatorul contului sau cel
   anonim și, la un program scos după o notificare, semnul că a fost scos, fără
   termen.</li>
@@ -500,7 +502,7 @@ cont, păstrează datele de la „Ce se sincronizează cu contul”.</p>
   CC BY-NC-SA 3.0 (atribuire, necomercial, distribuire în aceleași condiții,
   <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">creativecommons.org/licenses/by-nc-sa/3.0</a>);
   fiecare cântare numește pagina de unde vine.</li>
-  <li><strong>„Laudele Domnului”, ediția 2024:</strong> prin acord cu Editura ICAM, toate
+  <li><strong>„Laudele Domnului”, edițiile 2024 și 2005:</strong> prin acord cu Editura ICAM, toate
   drepturile rezervate. Doar în aplicație, fără drept de redistribuire.</li>
   <li><strong>„Pe Drumul Credinței”:</strong> cu permisiunea Uniunii Bisericilor Creștine
   după Evanghelie (BCEV), pentru folosirea în aplicație. Nu e sub o licență Creative
@@ -607,8 +609,8 @@ under its own privacy policy:</p>
   <code>timi-petre/worship-book-catalog</code>). When you open the app or return to it, the
   app reads that list to see whether your books have a new version: at most one successful
   check a day; a failed one is retried the next time you open or return to the app. On
-  Wi-Fi it downloads the new versions by itself. "Laudele Domnului" 2024 is inside the app
-  and needs no download.</li>
+  Wi-Fi it downloads the new versions by itself. "Laudele Domnului" (the 2024 and 2005
+  editions) is inside the app and needs no download.</li>
   <li><strong>Church songbook (from version 1.20.0):</strong> a church may keep its songs in
   a file of its own, on Google Drive or on its own server (from version 1.21.0, also in a
   Google Sheets spreadsheet). If you add it with the link or the QR code it gave you, the
@@ -637,11 +639,13 @@ under its own privacy policy:</p>
   <code>cantari.ontagonal.app</code> for whoever taps it. The song or setlist travels in
   the part of the link after "#", which the browser does not send to the server. The page
   is hosted by Cloudflare, which, as our processor, keeps technical logs with the IP
-  address of visitors; the site uses no cookies or analytics.</li>
+  address of visitors; the site uses no cookies or analytics and remembers in the browser's
+  local storage only the theme you chose.</li>
   <li><strong>The leader's web page:</strong>
   <code>cantari.ontagonal.app/lider</code> keeps its session in the browser's
-  session storage (sessionStorage), not in cookies, only while the tab is open, and sends its
-  requests straight to Firebase (Google), which receives the browser's IP address,
+  session storage (sessionStorage), not in cookies, only while the tab is open, remembers in
+  the browser's local storage (localStorage) only which version of the terms you accepted,
+  and sends its requests straight to Firebase (Google), which receives the browser's IP address,
   like any website. It uses no cookies or analytics, and the Firebase software it
   runs is hosted on the same site.</li>
 </ul>
@@ -918,7 +922,8 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
   without "Exit", until the owner removes it or stops sharing. The computer's name in the team list, until "Exit", which deletes it; left
   behind, until the owner's app deletes it, the first time the owner opens the
   setlist more than 90 days after it was written, or until sharing stops or the
-  setlist is deleted.</li>
+  setlist is deleted. The version of the terms you accepted stays in the browser until you
+  clear the site's data; "Exit" does not delete it.</li>
   <li><strong>Code reservations:</strong> the code, the account identifier or the
   anonymous one and, for a setlist taken down after a notice, the mark that it was taken down,
   without a time limit.</li>
@@ -1018,7 +1023,7 @@ data listed under "What syncs with your account".</p>
   CC BY-NC-SA 3.0 (attribution, non-commercial, share-alike,
   <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">creativecommons.org/licenses/by-nc-sa/3.0</a>);
   each song names the page it comes from.</li>
-  <li><strong>"Laudele Domnului", 2024 edition:</strong> by agreement with Editura ICAM,
+  <li><strong>"Laudele Domnului", 2024 and 2005 editions:</strong> by agreement with Editura ICAM,
   all rights reserved. Only inside the app, not for redistribution.</li>
   <li><strong>"Pe Drumul Credinței":</strong> with the permission of Uniunea Bisericilor
   Creștine după Evanghelie (BCEV), for use in the app only. It is not under a Creative
