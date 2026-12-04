@@ -214,18 +214,33 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
   browser (Firebase Authentication, fără email și fără nume) și îl ține în stocarea
   browserului doar cât e deschisă fila. Îl arată ca un cod QR; proprietarul
   programului îl scanează în aplicație și îl adaugă ca co-lider. De atunci e păstrat
-  în program ca orice co-lider, doar ca identificator, fără nume, și apare ca cel
-  care conduce în înregistrarea de poziție descrisă mai sus. Pagina citește textul
+  în program ca orice co-lider, doar ca identificator, și apare ca cel care conduce
+  în înregistrarea de poziție descrisă mai sus. După legare, pagina scrie și numele
+  calculatorului în lista echipei programului, unde îl văd proprietarul și
+  co-liderii, la „Cine are programul”: un nume pe care îl alegi pe pagină înainte de
+  legare sau, dacă îl lași cum e, unul făcut din browser și din sistemul de operare
+  (de pildă „Calculator, Chrome pe Mac”), fără numărul versiunii. Lângă el pleacă
+  ora scrierii, proprietarul programului și data după care aplicația proprietarului îl șterge (90 de zile). În lista
+  echipei nu se scrie nimic altceva despre dispozitiv: nicio versiune, nicio
+  mărime a ecranului, niciun alt semn al calculatorului (ce poartă orice cerere
+  stă la „Cereri tehnice, cu sau fără cont”). Numele apare și ca sugestie la
+  „Cine slujește”; dacă proprietarul îl adaugă acolo, intră în echipa
+  programului, pe care o poate citi oricine are codul programului. Pagina nu
+  ține minte numele: stă doar în câmpul de pe pagină. Pagina citește textul
   cântărilor din program ca să afle strofa curentă și arată versurile cântărilor
   deja din program, pe pagină și în fereastra „Ecran sală”, o a doua fereastră a
   aceleiași pagini, care le primește doar de la fila care a deschis-o. Versurile
   stau doar în memoria browserului. Pagina nu le salvează în browser, nu le pune
   în adresa paginii și nu trimite mai departe, niciunui server, versurile primite
-  din program. Se șterg la „Ieși”, la „Anulează” și la închiderea filei. „Ieși” (și „Anulează”) scoate întâi browserul dintre
-  co-liderii programului, apoi închide sesiunea și șterge identificatorul. Dacă
-  fila se închide fără „Ieși” sau scoaterea nu reușește, locul printre
-  co-lideri rămâne, fără nume, până îl scoate proprietarul sau până oprește
-  partajarea.</li>
+  din program. Se șterg la „Ieși”, la „Anulează” și la închiderea filei. „Ieși” (și
+  „Anulează”) șterge întâi numele calculatorului din lista echipei, apoi scoate
+  browserul dintre co-liderii programului, apoi închide sesiunea și șterge
+  identificatorul. Dacă fila se închide fără „Ieși” sau scoaterea nu reușește, locul
+  printre co-lideri rămâne până îl scoate proprietarul sau până oprește partajarea,
+  iar numele rămâne în lista echipei până îl șterge aplicația proprietarului, la
+  prima deschidere a programului de către proprietar după 90 de zile de la
+  scriere; dacă proprietarul nu-l deschide, până se șterge programul (24 de luni
+  fără nicio scriere) sau până la oprirea partajării.</li>
 </ul>
 
 <h2>Raportarea unei greșeli dintr-o cântare din catalog</h2>
@@ -371,7 +386,10 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
   îl șterge; închiderea filei încheie sesiunea, dar nu îl șterge, iar unul nefolosit
   de 12 luni se șterge ca orice identificator anonim. Locul lui printre co-lideri,
   până la „Ieși”, care îl scoate; rămas de la o filă închisă fără „Ieși”, până îl
-  scoate proprietarul sau până oprește partajarea.</li>
+  scoate proprietarul sau până oprește partajarea. Numele calculatorului din lista echipei, până la „Ieși”, care îl șterge; rămas,
+  până îl șterge aplicația proprietarului, la prima deschidere a programului de
+  către proprietar după 90 de zile de la scriere, sau până la oprirea partajării
+  ori ștergerea programului.</li>
   <li><strong>Rezervările codurilor:</strong> codul, identificatorul contului sau cel
   anonim și, la un program scos după o notificare, semnul că a fost scos, fără
   termen.</li>
@@ -713,19 +731,34 @@ also stays on your phone until you open a setlist someone else shared.</p>
   (Firebase Authentication, without email or name) and keeps it in the browser's
   storage only while the tab is open. It shows the identifier as a QR code; the
   setlist's owner scans it in the app and adds it as a co-leader. From then on it is
-  stored in the setlist like any co-leader, as an identifier only, without a name,
-  and appears as the one leading in the position record described above. The page
+  stored in the setlist like any co-leader, as an identifier only, and appears as
+  the one leading in the position record described above. Once linked, the page
+  also writes the computer's name in the setlist's team list, where the owner and
+  the co-leaders see it under "Who has the setlist": a name you choose on the page
+  before linking, or, if you leave it as it is, one made from the browser and the
+  operating system (for example "Computer, Chrome on Mac"), without a version
+  number. Next to it go the time it was written, the owner of the setlist and the
+  date after which the owner's app deletes it (90 days). Nothing else about the
+  device is written in the team list: no version, no screen size, no other mark
+  of the computer (what every request carries is under "Technical requests, with
+  or without an account"). The name also shows up as a suggestion in "Who is
+  serving"; if the owner adds it there, it becomes part of the setlist's team,
+  which anyone with the setlist code can read. The
+  page does not remember the name: it stays only in the field on the page. The page
   reads the song text of the setlist to work out the current verse and shows the
   lyrics of the songs already in the setlist, on the page and in the "Hall screen"
   window, a second window of the same page that gets them only from the tab that
   opened it. The lyrics stay only in the browser's memory. The page does not save
   them in the browser, does not put them in the page's address and does not pass
   on the lyrics it receives from the setlist to any server. They are cleared on
-  "Exit", on "Cancel" and when the tab is closed. "Exit" (and "Cancel") first removes the browser
-  from the setlist's co-leaders, then ends the session and deletes the identifier.
-  If the tab is closed without "Exit", or the removal does not succeed, the
-  place among the co-leaders stays, without a name, until the owner removes it or
-  stops sharing.</li>
+  "Exit", on "Cancel" and when the tab is closed. "Exit" (and "Cancel") first
+  deletes the computer's name from the team list, then removes the browser from
+  the setlist's co-leaders, then ends the session and deletes the identifier. If
+  the tab is closed without "Exit", or the removal does not succeed, the place
+  among the co-leaders stays until the owner removes it or stops sharing, and the name stays in the team list until the owner's app deletes it, the first
+  time the owner opens the setlist more than 90 days after it was written; if the
+  owner does not open it, until the setlist is deleted (24 months without a
+  write) or sharing stops.</li>
 </ul>
 
 <h2>Reporting a mistake in a catalog song</h2>
@@ -867,7 +900,10 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
   "Exit", which deletes it; closing the tab ends the session but does not delete it,
   and one unused for 12 months is deleted like any anonymous identifier. Its place
   among the co-leaders, until "Exit", which removes it; left behind by a tab closed
-  without "Exit", until the owner removes it or stops sharing.</li>
+  without "Exit", until the owner removes it or stops sharing. The computer's name in the team list, until "Exit", which deletes it; left
+  behind, until the owner's app deletes it, the first time the owner opens the
+  setlist more than 90 days after it was written, or until sharing stops or the
+  setlist is deleted.</li>
   <li><strong>Code reservations:</strong> the code, the account identifier or the
   anonymous one and, for a setlist taken down after a notice, the mark that it was taken down,
   without a time limit.</li>
