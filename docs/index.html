@@ -42,7 +42,7 @@
 <h2>Pe scurt</h2>
 <p><strong>Fără cont, Cântări de Laudă nu trimite nimic din care să fii recunoscut, cu
 trei excepții:</strong> când deschizi un program partajat de altcineva, trimite numele pe
-care l-ai ales în aplicație și un identificator anonim, ca liderul să te vadă în echipă; când alegi să partajezi chiar tu un program, pleacă și el cu numele ales și un identificator anonim (vezi „Programele partajate”); iar când raportezi o greșeală într-o cântare din catalog, trimite raportul cu un identificator anonim, fără numele tău. Separat, pagina liderului (<code>cantari.ontagonal.app/lider</code>), când o folosești, creează un identificator anonim al browserului, pe care proprietarul programului îl face co-lider din aplicație. Ca orice aplicație care folosește internetul,
+care l-ai ales în aplicație și un identificator anonim (și, dacă îl dai, răspunsul tău „Vin” sau „Nu pot”), ca liderul să te vadă în echipă; când alegi să partajezi chiar tu un program, pleacă și el cu numele ales și un identificator anonim (vezi „Programele partajate”); iar când raportezi o greșeală într-o cântare din catalog, trimite raportul cu un identificator anonim, fără numele tău. Separat, pagina liderului (<code>cantari.ontagonal.app/lider</code>), când o folosești, creează un identificator anonim al browserului, pe care proprietarul programului îl face co-lider din aplicație. Ca orice aplicație care folosește internetul,
 cererile ei tehnice (cărțile de cântări, verificarea versiunii noi) ajung la serverele
 respective cu adresa IP a telefonului. Contul e opțional; cu el, ce scrie la „Ce se
 sincronizează cu contul” se păstrează privat în cont. Rapoartele de eroare
@@ -65,7 +65,8 @@ scrie la <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a>.</p>
   numele stă pe telefon.</li>
   <li>Când deschizi un program partajat de altcineva (din versiunea 1.6.0), aplicația
   creează un identificator anonim (Firebase Authentication, fără email și fără parolă) și
-  îl trimite împreună cu numele, cum scrie la „Oamenii dintr-un program partajat”. Acolo,
+  îl trimite împreună cu numele (și, dacă îl dai, cu răspunsul tău „Vin” sau „Nu pot”),
+  cum scrie la „Oamenii dintr-un program partajat”. Acolo,
   numele ți-l cere o singură dată; dacă sari peste el, nu creează și nu trimite nimic, iar
   programul se citește fără ca tu să apari în echipa lui.</li>
   <li>Când partajezi chiar tu un program fără cont (din versiunea 1.23.0), aplicația îți
@@ -140,7 +141,7 @@ citi:</p>
   <li>folderele în care îți așezi cântările în „Cântările mele”: numele pe care le dai
   și ce cântare e în fiecare;</li>
   <li>programele tale, cu numele și rolurile celor care slujesc la fiecare, dacă le
-  treci;</li>
+  treci, și cu data și ora lor, dacă le pui;</li>
   <li>notițele tale pe cântări și reglajele fiecărei cântări (gama aleasă, transpunerea,
   tempoul, numele dat cântării pentru echipă);</li>
   <li>istoricul cântărilor deschise: cel mult ultimele 500 de deschideri, cu data și ora,
@@ -151,20 +152,33 @@ citi:</p>
 <p><strong>Rămân doar pe telefon:</strong> lista „Oamenii din echipă” (numele și rolurile
 obișnuite pe care le ții în aplicație), partiturile PDF adăugate de tine, cărțile
 descărcate, căutările și setările aplicației, inclusiv ecranul pe care îl alegi pentru
-urmărirea liderului (acorduri sau versuri, din versiunea 1.19.0). Fără cont, și numele
+urmărirea liderului (acorduri sau versuri, din versiunea 1.19.0), linkul grupului de
+WhatsApp al echipei, pe care îl salvezi în Programe (pleacă de pe telefon doar într-un
+program pe care îl partajezi cu el, vezi „Programele partajate”) și mementourile pe care
+le pornești. Fără cont, și numele
 ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
 
 <h2>Programele partajate</h2>
 <ul>
   <li><strong>Partajarea e prin alegere, cu sau fără cont:</strong> când partajezi un program,
-  numele lui, cântările din el (titlul și textul), numele date cântărilor pentru echipă și
-  numele tău afișat devin lizibile pentru oricine are codul de partajare. Oprești
+  numele lui, cântările din el (titlul și textul), numele date cântărilor pentru echipă,
+  numele tău afișat, data și ora programului, dacă sunt puse, și linkul de invitație al
+  grupului de WhatsApp al echipei, dacă îl adaugi la partajare, devin lizibile pentru
+  oricine are codul de partajare. Oprești
   partajarea oricând. Fără cont (din versiunea 1.23.0; înainte, partajarea cerea cont),
   numele afișat e numele ales în aplicație, iar programul e ținut sub identificatorul
   anonim, deci e legat de telefonul acela: dacă dezinstalezi aplicația, îi ștergi datele
   sau schimbi telefonul, nu-l mai poți opri sau schimba din aplicație (aplicația îți spune
   asta la prima partajare). Scrie-ne și îl scoatem noi. Dacă îți faci un cont nou în
   aplicație, identificatorul devine acel cont, iar programul rămâne al tău.</li>
+  <li><strong>Data și grupul de WhatsApp ale unui program:</strong> data și ora le pun
+  sau le schimbă liderul și co-liderii (și din pagina liderului) și rămân în program cât
+  e partajat. Linkul grupului îl adaugă doar liderul: dacă ți-ai salvat în Programe
+  linkul grupului echipei, dialogul de partajare îl adaugă în program
+  când îi bifezi căsuța sau când trimiți programul cu ea bifată; e nebifată până la prima ta alegere, pe care telefonul o ține minte și o arată la partajările următoare. Programele deja partajate păstrează linkul până îl debifezi în dialogul lor de partajare, de pe oricare telefon al tău; ștergerea linkului din Programe nu-l scoate din ele. Adaugă linkul doar cu acordul grupului și, de preferat, cu aprobarea membrilor noi pornită în WhatsApp. Aplicația nu arată linkul ca text, doar
+  un buton care deschide grupul în WhatsApp, dar oricine are codul îl poate citi și poate
+  intra în grup (sau cere intrarea, dacă grupul cere aprobare), iar apoi vede ce le arată WhatsApp membrilor grupului, de pildă numerele lor de telefon, numele și pozele. În WhatsApp poți cere aprobarea membrilor noi și poți
+  reseta linkul oricând; un link resetat nu mai deschide grupul.</li>
   <li><strong>Numele echipei și reglajele tale pleacă mereu odată cu programul (din
   versiunea 1.19.0):</strong> cine slujește și rolul fiecăruia la acel program, plus
   reglajele tale pe cântările lui (notițele, gama, transpunerea, tempoul și track-ul);
@@ -175,8 +189,9 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
   partajare pornite; comutatoarele stau oprite până le pornești tu sau până folosești cu
   același cont versiunea 1.19.0 ori una mai nouă, care le pornește la programele pe care
   le partajezi. Numele dintr-un program sau dintr-o echipă de laudă a unei biserici pot
-  arăta că cineva face parte dintr-o comunitate religioasă, deci adaugă numele altor
-  oameni într-un program doar cu acordul lor.</li>
+  arăta că cineva face parte dintr-o comunitate religioasă și, când programul are dată,
+  cine slujește la o slujbă anume, într-o zi anume, deci adaugă numele altor oameni
+  într-un program doar cu acordul lor.</li>
   <li><strong>Codul rămâne rezervat (din versiunea 1.16):</strong> codul rămâne rezervat
   contului tău (fără cont, identificatorului anonim), ca nimeni altcineva să nu-l poată folosi pentru alt program: se păstrează
   doar codul și identificatorul intern al contului, fără program și fără nume,
@@ -185,14 +200,14 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
   scos, ca să nu mai poată fi publicat din nou sub acel cod. La un program șters după ce
   partajarea lui s-a oprit singură, păstrează ora ștergerii, din același motiv.</li>
   <li><strong>Oamenii dintr-un program partajat:</strong> când deschizi un program
-  partajat, lista echipei lui păstrează numele tău și momentul ultimei deschideri, și te
+  partajat, lista echipei lui păstrează numele tău, momentul ultimei deschideri și, dacă
+  îl dai, răspunsul tău „Vin” sau „Nu pot” pentru programul acela, și te
   arată „online” pentru scurt timp după aceea. Cu cont, numele e numele afișat al contului
   (sau, dacă nu ai unul, eticheta generică „worship team”; versiunile de până la 1.15
   foloseau partea din fața lui „@” din email). Fără cont, e numele ales în aplicație,
   păstrat lângă identificatorul anonim pe care aplicația îl creează prima dată când
   deschizi un program partajat de altcineva (sau lângă cel creat deja pentru un raport de
-  greșeală). Lista o văd doar liderul programului și co-liderii numiți de el. Intrarea ta
-  se șterge la 90 de zile după ultima ta deschidere, când liderul oprește partajarea sau
+  greșeală). Lista o văd doar liderul programului și co-liderii numiți de el. Răspunsul arată dacă vii la slujba de la data programului, deci poate arăta că faci parte dintr-o comunitate religioasă. E legat de data aceea: dacă data se mută, răspunsul vechi nu mai contează. Îl poți schimba sau retrage până la începutul programului; la mai mult de o zi după slujbă, telefonul tău îl șterge singur la prima deschidere a programului, la fel după ce liderul te face co-lider; dacă ești blocat în program, telefonul tău nu-l mai poate șterge; altfel rămâne cât intrarea ta (vezi „Cât păstrăm datele”). Intrarea ta se șterge la 90 de zile după ultima ta deschidere (o șterge aplicația liderului, la prima lui deschidere a programului după acest termen, sau curățenia noastră lunară), când liderul oprește partajarea sau
   când își șterge contul; ne poți cere oricând pe email s-o ștergem.</li>
   <li><strong>Co-liderii:</strong> liderul te poate face co-lider cu sau fără cont. Un
   co-lider e păstrat în programul partajat doar ca identificator intern al contului, fără
@@ -302,8 +317,29 @@ rapoartele de eroare automat, fără comutator.</p>
   <li><strong>„Ascultă pe YouTube”, linkurile spre partituri și „Caută pe
   internet”:</strong> deschid YouTube, site-ul partiturii sau o căutare Google, în
   aplicația YouTube sau în browser. Aplicația nu trimite nimic; ce faci acolo ține de
-  politica de confidențialitate a site-ului respectiv.</li>
+  politica de confidențialitate a site-ului respectiv. La fel butonul care deschide
+  grupul de WhatsApp al unui program partajat: deschide WhatsApp, sub politica de
+  confidențialitate a WhatsApp.</li>
 </ul>
+
+<h2>Mementourile</h2>
+<p>Mementourile pentru programe sunt notificări programate pe telefonul tău, doar la
+programele la care le pornești. Telefonul le programează singur, înainte de începutul
+programului; nu pleacă nimic la noi și nici la alt server. Tu
+alegi, la fiecare program, când sună: cu 5 minute, cu 30 de minute sau cu 2
+ore înainte de începutul programului, ori seara dinainte, la 19:00 după ora
+telefonului; alegerea stă pe telefon, cu mementoul, și o poți schimba oricând.
+Pe Android un memento poate suna mai târziu (telefonul grupează alarmele
+ca să cruțe bateria), uneori după începutul programului, mai ales cel cu 5
+minute.
+Mementoul arată ziua (azi sau mâine), ora și numele programului, ales de cine a făcut programul, și apare pe ecranul blocat, dacă telefonul nu e setat să ascundă
+conținutul notificărilor. Permisiunea de notificări se cere prima dată când
+pornești un memento; un memento îl oprești din același loc, „Memento înainte de
+program”, iar pe toate, din setările de notificări ale telefonului. Dacă programul se mută sau se
+oprește, telefonul află abia când programul sau lista de programe e deschisă;
+până atunci, mementoul sună la ora veche. Ieșirea din cont și „Șterge
+datele mele din programe” opresc mementourile programelor primite; cele ale programelor
+tale rămân, ca programele, pe telefon.</p>
 
 <h2>Cine primește datele</h2>
 <ul>
@@ -347,7 +383,8 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
 <h2>Temeiurile legale (GDPR art. 6)</h2>
 <ul>
   <li><strong>Executarea serviciului pe care îl ceri (art. 6 alin. 1 lit. b):</strong>
-  contul și sincronizarea lui, programele partajate, numele tău în echipa unui program,
+  contul și sincronizarea lui, programele partajate, numele tău și răspunsul tău „Vin” sau
+  „Nu pot” în echipa unui program,
   co-liderii (și din pagina liderului) și propunerile.</li>
   <li><strong>Interesul legitim (art. 6 alin. 1 lit. f):</strong> rapoartele de greșeală
   (corectarea catalogului), emailurile pe care ni le scrii (răspunsul către tine și
@@ -372,11 +409,11 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
 <ul>
   <li><strong>Datele contului:</strong> cât timp ai contul; se șterg când îl ștergi (vezi
   „Ștergerea”).</li>
-  <li><strong>Intrarea ta în lista echipei unui program:</strong> se șterge la 90 de zile
-  după ultima ta deschidere a programului, sau mai devreme, când liderul oprește
-  partajarea.</li>
-  <li><strong>Programele partajate:</strong> până când liderul oprește partajarea sau își
-  șterge contul. Un program partajat în care nu s-a mai scris nimic de 24 de luni se
+  <li><strong>Intrarea ta în lista echipei unui program, cu răspunsul „Vin” sau „Nu
+  pot”:</strong> se șterge la 90 de zile după ultima ta deschidere a programului (o șterge aplicația liderului, la prima lui deschidere a programului după acest termen, sau curățenia noastră lunară), sau mai devreme, când liderul oprește partajarea. Răspunsul poate pleca mai devreme: când îl retragi sau când telefonul tău îl șterge, la prima deschidere a programului la mai mult de o zi după slujbă sau după ce liderul te face co-lider. Dacă ești blocat în program, telefonul tău nu-l mai poate șterge, iar răspunsul rămâne până se șterge intrarea ta (90 de zile).</li>
+  <li><strong>Programele partajate, cu data și linkul grupului de WhatsApp:</strong> până
+  când liderul oprește partajarea sau își șterge contul, ori, pentru link, până
+  când liderul scoate linkul. Un program partajat în care nu s-a mai scris nimic de 24 de luni se
   șterge, împreună cu lista echipei, propunerile și datele de prezență; rezervarea codului
   rămâne, cum scrie mai sus. Când liderul alege la partajare o oprire automată, după ea
   programul îl mai văd doar el și co-liderii, iar liderul îl poate partaja din nou; se
@@ -495,7 +532,8 @@ numele ales și codurile programelor.</p>
 cererile tehnice (vezi „Cereri tehnice, cu sau fără cont”), singurele date personale pe
 care le trimite sunt numele pe care îl alegi când deschizi un program partajat de
 altcineva sau partajezi chiar tu un program, cu un identificator anonim (iar când
-partajezi, și programul), rapoartele de greșeală pe care alegi să le trimiți,
+partajezi, și programul; într-un program pe care îl deschizi, răspunsul tău „Vin” sau
+„Nu pot”, dacă îl dai), rapoartele de greșeală pe care alegi să le trimiți,
 fără nume și fără email, și rapoartele de eroare, trimise doar dacă le pornești (cu
 excepția trimiterii de o singură dată pe iPhone și iPad, vezi „Rapoartele de eroare”). Cu
 cont, păstrează datele de la „Ce se sincronizează cu contul”.</p>
@@ -509,7 +547,7 @@ cont, păstrează datele de la „Ce se sincronizează cu contul”.</p>
   <li><strong>„Laudele Domnului”, edițiile 2024 și 2005:</strong> prin acord cu Editura ICAM, toate
   drepturile rezervate. Doar în aplicație, fără drept de redistribuire.</li>
   <li><strong>„Pe Drumul Credinței”:</strong> cu permisiunea Uniunii Bisericilor Creștine
-  după Evanghelie (BCEV), pentru folosirea în aplicație. Nu e sub o licență Creative
+  după Evanghelie (BCEV), doar pentru folosirea în această aplicație. Nu e sub o licență Creative
   Commons și nu se redistribuie.</li>
   <li><strong>Cărțile de pe cantaricrestine.ro</strong> (Imnuri Creștine, Cântările
   Evangheliei, Lăudați pe Domnul, Cântecele Bucuriei și celelalte): site-ul permite
@@ -567,7 +605,7 @@ răspundem cu motivul.</p>
 <h2>Summary</h2>
 <p><strong>Without an account, Praise Songs sends nothing that identifies you, with three
 exceptions:</strong> when you open a setlist someone else shared with you, it sends the
-name you chose in the app and an anonymous identifier, so the leader can see you in the
+name you chose in the app and an anonymous identifier (and, if you give it, your answer on whether you are coming), so the leader can see you in the
 team; when you choose to share a setlist yourself, it goes out with the name you chose and
 an anonymous identifier too (see "Shared setlists"); and when you report a mistake in a catalog song, it sends your report with an anonymous identifier, without your name. Separately, the leader's web page (<code>cantari.ontagonal.app/lider</code>), when you use it, creates an anonymous identifier of the browser, which the setlist's owner makes a co-leader from the app. Like any app that uses the internet, its
 technical requests (the song books, the check for a new version) reach those servers with
@@ -591,7 +629,8 @@ the app, a natural person. For anything about this policy or your data, write to
   optional, and the name stays on your phone.</li>
   <li>When you open a setlist someone else shared (from version 1.6.0), the app creates an
   anonymous identifier (Firebase Authentication, without email or password) and sends it
-  together with that name, as described under "People in a shared setlist". There, the
+  together with that name (and, if you give it, your answer on whether you are coming),
+  as described under "People in a shared setlist". There, the
   name is asked for once; if you skip it, the app creates nothing and sends
   nothing, and you read the setlist without appearing in its team.</li>
   <li>When you share a setlist yourself without an account (from version 1.23.0), the app
@@ -666,7 +705,7 @@ and follow you to your other devices. Nobody else can read them:</p>
   <li>the folders you sort your songs into in "My songs": the names you give them and
   which song is in which;</li>
   <li>your setlists, including the names and roles of the people serving in each one, if
-  you add them;</li>
+  you add them, and their date and time, if you set them;</li>
   <li>your notes on songs and each song's settings (the key you chose, transposition,
   tempo, the name you give a song for your team);</li>
   <li>the history of the songs you opened: up to the last 500 openings, with date and
@@ -677,14 +716,18 @@ and follow you to your other devices. Nobody else can read them:</p>
 <p><strong>Stays only on your phone:</strong> the "People in the team" list (the names and usual
 roles you keep in the app), the sheet music PDFs you add, the downloaded books, your
 searches and the app's settings, including the screen you choose for following the
-leader (chords or lyrics, from version 1.19.0). Without an account, the name you chose
+leader (chords or lyrics, from version 1.19.0), the link of your team's WhatsApp group
+that you save in Setlists (it leaves the phone only in a setlist you share with it, see
+"Shared setlists") and the reminders you turn on. Without an account, the name you chose
 also stays on your phone until you open a setlist someone else shared.</p>
 
 <h2>Shared setlists</h2>
 <ul>
   <li><strong>Sharing is by choice, with or without an account:</strong> when you share a
-  setlist, its name, its songs (title and text), the names you give songs for your team
-  and your display name become readable by anyone who has the sharing code. Stop sharing
+  setlist, its name, its songs (title and text), the names you give songs for your team,
+  your display name, the date and time of the setlist, if they are set, and the invite
+  link of your team's WhatsApp group, if you add it when sharing, become readable by
+  anyone who has the sharing code. Stop sharing
   at any time to take it offline. Without an account (from version 1.23.0; before, sharing
   needed an account), your display name is the name you chose in the app and the setlist
   is kept under the anonymous identifier, so it is tied to that phone: if you uninstall the
@@ -692,6 +735,15 @@ also stays on your phone until you open a setlist someone else shared.</p>
   (the app tells you the first time you share). Write to us and we take it down. If you
   create a new account in the app, the identifier becomes that account and the setlist
   stays yours.</li>
+  <li><strong>The date and the WhatsApp group of a setlist:</strong> the date and time are
+  set or changed by the leader and the co-leaders (also from the leader's web page) and
+  stay in the setlist while it is shared. Only the leader adds the group link: if you
+  have saved your team's group link in Setlists, the sharing dialog adds it to the
+  setlist when you tick its box or when you send the setlist with the box ticked; the box is unticked until your first choice, which your phone remembers and shows the next time you share. Setlists you have already shared keep the link until you untick it in their sharing dialog, from any of your phones; deleting the link from Setlists does not remove it from them. Add it only with the group's agreement and, preferably, with approval of new members turned on in WhatsApp. The app does not show the link as text, only a button that opens the group in WhatsApp,
+  but anyone with the code can read it and join the group (or ask to join, if the group
+  requires approval), and then sees what WhatsApp shows to the group's members, such as their phone numbers, names and photos. In
+  WhatsApp you can require approval of new members and reset the link at any time; a
+  reset link no longer opens the group.</li>
   <li><strong>Team names and your settings always go with the setlist (from version
   1.19.0):</strong> who is serving and their roles in that setlist, and your settings on
   its songs (notes, key, transposition, tempo and track); in a setlist with co-leaders,
@@ -701,8 +753,9 @@ also stays on your phone until you open a setlist someone else shared.</p>
   their switches in the sharing dialog turned on; the switches stay off until you turn
   them on, or until you use version 1.19.0 or later with the same account, which turns
   them on for the setlists you share. Names in a church's setlist or worship team can
-  reveal that someone takes part in a religious community, so add other people's names
-  to a setlist only with their agreement.</li>
+  reveal that someone takes part in a religious community and, when the setlist has a
+  date, who serves at a given service on a given day, so add other people's names to a
+  setlist only with their agreement.</li>
   <li><strong>The code stays reserved (from version 1.16):</strong> the code stays
   reserved to your account (without an account, to the anonymous identifier), so no one
   else can reuse it for another setlist: only the code
@@ -713,14 +766,14 @@ also stays on your phone until you open a setlist someone else shared.</p>
   code. For a setlist deleted after its sharing stopped by itself, it keeps the time of
   that deletion, for the same reason.</li>
   <li><strong>People in a shared setlist:</strong> when you open a shared setlist, its
-  team list records your name and the time you last opened it, and shows you as "online"
+  team list records your name and the time you last opened it and, if you give it, your
+  answer on whether you are coming to that setlist, and shows you as "online"
   for a short while after. With an account, the name is your account's display name (or,
   if you have none, the generic label "worship team"; versions up to 1.15 used the part of
   your email before the "@"). Without an account, it is the name you chose in the app,
   stored with the anonymous identifier the app creates the first time you open a setlist
   someone else shared (or the one it already created for a mistake report). Only the
-  setlist's leader and the co-leaders the leader appoints can see this list. Your entry is
-  deleted 90 days after you last opened the setlist, when the leader stops sharing it, or
+  setlist's leader and the co-leaders the leader appoints can see this list. Your answer shows whether you will be at the service on the setlist's date, so it can reveal that you take part in a religious community. It is tied to that date: if the date changes, the old answer no longer counts. You can change or withdraw it until the setlist starts; more than a day after the service, your phone deletes it by itself the first time you open the setlist, and it does the same after the leader makes you a co-leader; if you are blocked from the setlist, your phone can no longer delete it; otherwise it stays as long as your entry (see "How long we keep data"). Your entry is deleted 90 days after you last opened the setlist (by the leader's app, the first time the leader opens the setlist after that, or by our monthly cleanup), when the leader stops sharing it, or
   when the leader deletes their account; you can ask us by email to delete it at any
   time.</li>
   <li><strong>Co-leaders:</strong> the leader can make you a co-leader with or without an
@@ -831,8 +884,28 @@ automatically, without a switch.</p>
   <li><strong>"Listen on YouTube", sheet music links and "Search the web":</strong> they
   open YouTube, the sheet music site or a Google search in the YouTube app or in your
   browser. The app itself sends nothing; what you do there falls under the privacy policy
-  of that site.</li>
+  of that site. The same goes for the button that opens a shared setlist's WhatsApp
+  group: it opens WhatsApp, under WhatsApp's own privacy policy.</li>
 </ul>
+
+<h2>Reminders</h2>
+<p>Setlist reminders are notifications scheduled on your phone, only for the setlists
+where you turn them on. The phone schedules them itself, before the setlist starts;
+nothing is sent to us or to any other server. You choose, for each
+setlist, when it rings: 5 minutes, 30 minutes or 2 hours before the setlist
+starts, or the evening before, at 19:00 phone time; the choice stays on your
+phone, with the reminder, and you can change it at any time. On Android a
+reminder can ring later (the phone groups alarms to save the battery),
+sometimes after the setlist has started, especially the 5-minute one. A reminder shows the day
+(today or tomorrow), the time and the setlist's name, chosen by whoever made the setlist, and
+appears on the lock screen unless your phone is set to hide notification
+content. The app asks for the notifications permission the first time you turn
+a reminder on; you turn a reminder off in the same place, "Reminder before the
+setlist", and all of them in your phone's notification settings. If the setlist is moved or stopped, the
+phone only learns it while the setlist or the list of setlists is open; until
+then the reminder rings at the old time. Signing out and
+"Delete my data from setlists" turn off the reminders of setlists you received; those of
+your own setlists stay on the phone, like the setlists themselves.</p>
 
 <h2>Who receives your data</h2>
 <ul>
@@ -876,7 +949,8 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
 <h2>Legal bases (GDPR art. 6)</h2>
 <ul>
   <li><strong>Performance of the service you ask for (art. 6(1)(b)):</strong> the account
-  and its sync, shared setlists, your name in a setlist's team, co-leaders (also from the leader's web page) and proposals.</li>
+  and its sync, shared setlists, your name and your answer on whether you are coming in
+  a setlist's team, co-leaders (also from the leader's web page) and proposals.</li>
   <li><strong>Legitimate interest (art. 6(1)(f)):</strong> mistake reports (keeping the
   catalog correct), the emails you write to us (answering you and improving the app),
   App Check, the code reservation and blocking (keeping the shared
@@ -901,10 +975,11 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
 <ul>
   <li><strong>Account data:</strong> as long as you keep the account; deleted when you
   delete it (see "Deletion").</li>
-  <li><strong>Your entry in a setlist's team list:</strong> deleted 90 days after you last
-  opened the setlist, or earlier, when the leader stops sharing it.</li>
-  <li><strong>Shared setlists:</strong> until the leader stops sharing them or deletes
-  their account. A shared setlist in which nothing has been written for 24 months is
+  <li><strong>Your entry in a setlist's team list, with your answer on whether you are
+  coming:</strong> deleted 90 days after you last opened the setlist (by the leader's app, the first time the leader opens the setlist after that, or by our monthly cleanup), or earlier, when the leader stops sharing it. Your answer can go sooner: when you withdraw it, or when your phone deletes it the first time you open the setlist more than a day after the service or after the leader makes you a co-leader. If you are blocked from the setlist, your phone can no longer delete it, and it stays until your entry is deleted (90 days).</li>
+  <li><strong>Shared setlists, with their date and the WhatsApp group link:</strong> until the
+  leader stops sharing them or deletes their account, or, for the link, until
+  the leader removes it. A shared setlist in which nothing has been written for 24 months is
   deleted, together with its team list, proposals and presence data; its code reservation
   stays, as described above. When the leader chooses an automatic stop when sharing, only
   the leader and the co-leaders see the setlist after it, and the leader can share it
@@ -1020,7 +1095,8 @@ the name you chose and the setlist codes.</p>
 apart from the technical requests (see "Technical requests, with or without an account"),
 the only personal data it sends is the name you choose when you open a setlist someone
 else shared or share a setlist yourself, with an anonymous identifier (and, when you
-share, the setlist), the mistake reports you choose to send, which
+share, the setlist; in a setlist you open, your answer on whether you are coming, if you
+give it), the mistake reports you choose to send, which
 carry no name and no email, and the crash reports, sent only if you turn them on (except
 the one-time case on iPhone and iPad, see "Crash reports"). With an account, it keeps the
 data listed under "What syncs with your account".</p>
