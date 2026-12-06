@@ -9,6 +9,9 @@
      deschide direct și pagina nu se vede. Fără ea, sau cu o versiune mai
      veche de 1.6.0, omul ajunge aici. Fragmentul #d=... nu pleacă spre
      server, iar pagina nu afișează nimic din el: fără versuri aici.
+     Singura excepție e linkul scurt #c=ABC234 al lui „Trimite”: pagina
+     arată codul programului (nu e secret, stă și în mesaj), ca să-l tasteze
+     cine are o aplicație care nu citește #c=.
      Același drum poartă și codul QR al cărții bisericii (#b=..., ADR-0038):
      adresa cărții e un secret, deci nici ea nu se afișează.
      Logica stă în link.js (CSP-ul nu permite scripturi inline noi). -->
@@ -18,7 +21,7 @@
 <link rel="icon" href="../assets/icon.png">
 <link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="stylesheet" href="../assets/style.css?v=17">
-<script src="link.js?v=3" defer></script>
+<script src="link.js?v=4" defer></script>
 </head>
 <body>
 
@@ -27,7 +30,7 @@
     <img class="hero-icon" src="../assets/icon.png" alt="Iconița aplicației Cântări de Laudă" width="76" height="76">
     <h1>Cântări de Laudă</h1>
 
-    <!-- Unul din cele trei blocuri îl arată link.js, după fragment. Fără
+    <!-- Unul din cele patru blocuri îl arată link.js, după fragment. Fără
          JavaScript rămân ascunse toate și se văd doar magazinele. -->
     <div id="cu-link" hidden>
       <p class="lead">Cineva ți-a trimis o cântare sau un program din aplicație.</p>
@@ -58,6 +61,22 @@
       </p>
       <p class="hero-note">
         Adresa cărții stă doar în link și nu trece prin acest site.
+      </p>
+    </div>
+
+    <!-- Linkul scurt (#c=ABC234): doar codul programului, pe care link.js
+         îl scrie aici după ce îi verifică forma. -->
+    <div id="cu-cod" hidden>
+      <p class="lead">Cineva ți-a trimis un program din aplicație.</p>
+      <p class="lead">Codul programului: <strong id="cod"></strong></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="deschide-cod" href="../">Deschide în aplicație</a>
+      </div>
+      <p class="hero-note">
+        Dacă apare o eroare sau nu se deschide nimic, aplicația nu e
+        instalată pe acest telefon sau e prea veche. O găsești gratuit mai
+        jos. Cu aplicația instalată, intră în Programe › Introdu un cod și
+        tastează codul de mai sus; programul vine de pe internet.
       </p>
     </div>
 
