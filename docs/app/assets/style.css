@@ -641,7 +641,7 @@ p { margin: 0 0 1em; letter-spacing: 0; }
   display: grid;
   gap: var(--gap);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  align-items: start;
+  align-items: stretch;
   margin-bottom: var(--gap);
 }
 .plan {
@@ -691,6 +691,7 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 .costs li::marker { color: var(--accent-text); }
 /* Doar butonul de jos al cardului e cât cardul; cel din blocul de la final
    rămâne pe măsura textului, discret. */
+.plan-action { margin-top: auto; }
 .plan-action .btn { width: 100%; }
 .plan-note { margin: 0.75rem 0 0; font-size: 0.875rem; text-align: center; }
 .plan-foot {
