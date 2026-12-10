@@ -35,7 +35,7 @@
 <p class="meta">
   Aplicația: <strong>Cântări de Laudă</strong> (Praise Songs), <code>com.worship.worship_book</code><br>
   Operator: Timotei Sorin Petre, persoană fizică · Contact: <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a><br>
-  Ultima actualizare: 2026-12-06 · <a href="#english">English version below</a>
+  Ultima actualizare: 2026-12-10 · <a href="#english">English version below</a>
 </p>
 
 <div class="card">
@@ -90,16 +90,42 @@ jurnalele lui, după politica lui:</p>
   o verificare reușită pe zi; una care pică se reia la următoarea deschidere sau revenire.
   Pe Wi-Fi descarcă singură versiunile noi. „Laudele Domnului” (edițiile 2024 și 2005) e
   chiar în aplicație și nu se descarcă.</li>
-  <li><strong>Cartea bisericii (din versiunea 1.20.0):</strong> o biserică își poate ține
+  <li><strong>Colecția bisericii (din versiunea 1.20.0):</strong> o biserică își poate ține
   cântările într-un fișier al ei, pe Google Drive sau pe serverul ei (din versiunea
   1.21.0, și într-un tabel Google Sheets). Dacă îl adaugi cu linkul sau codul QR primit de
   la ea, aplicația îl descarcă <strong>direct de acolo</strong>, nu prin noi, și îl
   păstrează pe telefon. Din versiunea 1.21.0 îl verifică din nou când deschizi aplicația
   sau revii în ea, cel mult o dată la 15 minute și pe orice rețea; în versiunea 1.20.0, o
   dată pe zi, pe Wi-Fi. Serverul acela (Google sau furnizorul bisericii) vede adresa IP a
-  telefonului, ca orice site pe care îl deschizi. Linkul stă doar în reglajele de pe
+  telefonului, ca orice site pe care îl deschizi. Din versiunea 1.27.0, colecția
+  poate sta și pe un server din rețeaua locală a bisericii (o adresă <code>http</code>
+  din rețeaua locală, de pildă <code>http://192.168.1.10/carte.json</code>). Aplicația o
+  cere doar cât telefonul e pe Wi-Fi sau Ethernet, niciodată doar pe date mobile, dar pe
+  orice Wi-Fi în care e telefonul: nu poate ști care e al bisericii. Cu un VPN pornit pe
+  Wi-Fi, cererea poate pleca în schimb prin tunelul VPN-ului, spre rețeaua lui, după cum
+  o rutează VPN-ul, tot necriptată de aplicație. La o adresă
+  <code>http://nume.local/…</code>, aplicația caută numele în rețeaua Wi-Fi la fiecare
+  încercare, iar aparatele din acea rețea văd căutarea. Dacă nu ajunge la o adresă din
+  rețeaua locală (<code>http</code> sau <code>https</code>), o încearcă din nou la fiecare
+  deschidere sau revenire în aplicație, fără pauza de 15 minute; pe iPhone, o cerere
+  locală fără răspuns mai pleacă o dată, după 2,5 secunde. Un transfer
+  <code>http</code> nu e criptat, iar un aparat cu aceeași adresă dintr-o altă rețea poate
+  vedea cererea, cu tot cu link, și poate răspunde. Serverul local vede adresa telefonului
+  din acea rețea, ora fiecărei cereri și semnătura tehnică a aplicației
+  (<code>Dart/… (dart:io)</code>, fără numele tău); împreună cu evidența rețelei (de
+  pildă a routerului bisericii), asta poate arăta când a fost telefonul la biserică.
+  Colecția de pe un server local e deci cât de privată e rețeaua; pentru una pe care
+  n-au voie s-o vadă alții, biserica ar trebui să folosească o adresă
+  <code>https</code>. Orice adresă din afara rețelei bisericii trebuie să fie
+  <code>https</code>. Pe iPhone, aplicația cere voie la rețeaua locală doar pentru asta.
+  Tot din versiunea 1.27.0 alegi cât stau cântările pe telefon: mereu, 30 de zile, 7 zile
+  (zile calendaristice, de la ziua ultimei sincronizări reușite sau a alegerii, dacă e mai
+  nouă) sau „Nu le păstra”, doar cât e legătura (se șterg când pornești aplicația și când
+  revii în ea după mai mult de o oră în fundal; de fiecare dată aplicația îi cere din nou
+  serverului colecția). Alegerea stă pe telefon. Cântările puse la favorite sau într-un
+  program rămân oricum. Linkul stă doar în reglajele de pe
   telefon (și în copia de rezervă iCloud sau Google a telefonului, dacă o folosești): nu
-  urcă în cont și nu intră în rapoartele de eroare. Cartea bisericii nu ajunge la noi;
+  urcă în cont și nu intră în rapoartele de eroare. Colecția bisericii nu ajunge la noi;
   n-o găzduim și n-o citim. O cântare din ea pe care o pui la favorite sau într-un
   program devine una dintre cântările tale: ca oricare, se sincronizează cu contul tău,
   dacă ești conectat, și pleacă odată cu programul pe care îl partajezi.</li>
@@ -112,6 +138,14 @@ jurnalele lui, după politica lui:</p>
   dintre cântările tale.</li>
   <li><strong>Versiunea nouă:</strong> la fiecare pornire, aplicația întreabă App Store
   (iPhone, iPad) sau Google Play (Android) dacă există o versiune mai nouă.</li>
+  <li><strong>Evaluarea în magazin (din versiunea 1.27.0):</strong> cel mult o dată la 120
+  de zile, după ce ai folosit aplicația, ea le cere App Store sau Google Play să-ți arate
+  fereastra lor de evaluare; „Evaluează aplicația” din Setări deschide pagina aplicației
+  din magazin. Fereastra e a magazinului: nota și textul pe care le scrii ajung la Apple
+  sau la Google, după termenii lor, și apar în magazin ca orice recenzie (în testarea
+  închisă din Google Play, ajung doar la noi, privat, în Play Console). Aplicația nu află
+  dacă ai evaluat-o și nici ce ai scris; pe telefon ține doar două date, prima ei
+  verificare și ultima cerere.</li>
   <li><strong>App Check:</strong> fiecare cerere din aplicație către Firebase (contul, programele partajate, rapoartele de greșeală) poartă o dovadă că vine din aplicația adevărată,
   obținută pe telefon de la Google Play Integrity (Android) sau Apple App Attest (iPhone,
   iPad). Nu conține nume și nici date din cont; apără programele partajate și rapoartele de abuz. Un browser n-are o asemenea dovadă, deci pagina liderului nu are App Check.</li>
@@ -124,7 +158,8 @@ jurnalele lui, după politica lui:</p>
   <li><strong>Pagina liderului:</strong> <code>cantari.ontagonal.app/lider</code>
   ține sesiunea în stocarea browserului (sessionStorage), nu în cookies, doar cât e
   deschisă fila, ține minte în stocarea locală a browserului (localStorage) doar
-  versiunea termenilor acceptați și își trimite cererile direct la Firebase (Google), care primește
+  versiunea termenilor acceptați și câte rânduri pui pe un ecran (alegerea ta din pagină),
+  iar cererile le trimite direct la Firebase (Google), care primește
   adresa IP a browserului, ca orice site. Nu folosește cookies sau analytics, iar
   software-ul Firebase pe care îl rulează e găzduit pe același site.</li>
 </ul>
@@ -149,7 +184,7 @@ citi:</p>
   <li>poza de profil, dacă alegi una: un JPEG mic (256 de pixeli), ales prin selectorul
   de poze al sistemului, fără acces la galeria ta.</li>
 </ul>
-<p><strong>Rămân doar pe telefon:</strong> lista „Oamenii din echipă” (numele și rolurile
+<p><strong>Rămân doar pe telefon:</strong> lista „Echipa de închinare” (numele și rolurile
 obișnuite pe care le ții în aplicație), partiturile PDF adăugate de tine, cărțile
 descărcate, căutările și setările aplicației, inclusiv ecranul pe care îl alegi pentru
 urmărirea liderului (acorduri sau versuri, din versiunea 1.19.0), linkul grupului de
@@ -229,7 +264,7 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
   <li><strong>Prezentarea urmărită de echipă (din versiunea 1.19.0):</strong> când
   liderul (sau un co-lider) prezintă un program partajat, aplicația ține în el o singură
   înregistrare mică de poziție: identificatorul celui care conduce (cont sau anonim, fără
-  nume), ora fiecărei schimbări, ce cântare și ce strofă sunt pe ecran, dacă ecranul
+  nume), ora fiecărei schimbări, ce cântare, ce strofă și ce rânduri din ea sunt pe ecran, dacă ecranul
   sălii e golit („Negru”) și un cod aleator al acelei prezentări, care nu leagă nimic de
   un om sau de un dispozitiv. Nu conține text de cântare și nici nume. Telefoanele care
   au programul deschis, cu o sesiune, trec singure pe strofa respectivă; înregistrarea o
@@ -311,7 +346,7 @@ rapoartele de eroare automat, fără comutator.</p>
   Microfonul e folosit doar cât rulează acel buton, iar permisiunea se cere prima dată
   când îl apeși.</li>
   <li><strong>Camera (opțională, la cerere, din 1.6.0):</strong> butonul „Scanează codul
-  QR” din Programe și cel din Cartea bisericii citesc fiecare codul unui program, al unei cântări sau al cărții unei biserici; scanerul din ecranul membrilor unui program citește și codul QR al paginii liderului. Imaginea
+  QR” din Programe și cel din Colecția bisericii citesc fiecare codul unui program, al unei cântări sau al colecției unei biserici; scanerul din ecranul membrilor unui program citește și codul QR al paginii liderului. Imaginea
   camerei e citită <strong>pe dispozitivul tău</strong>, de un cititor de coduri inclus în
   aplicație, și aruncată: nu se salvează nicio poză și nicio imagine nu pleacă de pe
   telefon. Se păstrează doar programul sau cântarea pe care alegi apoi să le salvezi.
@@ -346,7 +381,13 @@ program”, iar pe toate, din setările de notificări ale telefonului. Dacă pr
 oprește, telefonul află abia când programul sau lista de programe e deschisă;
 până atunci, mementoul sună la ora veche. Ieșirea din cont și „Șterge
 datele mele din programe” opresc mementourile programelor primite; cele ale programelor
-tale rămân, ca programele, pe telefon.</p>
+tale rămân, ca programele, pe telefon. Din versiunea 1.27.0, dacă ai dat deja
+permisiunea de notificări, aplicația arată și un sfat scurt, fără sunet, când „Trimite pe
+WhatsApp” deschide grupul echipei: „Mesajul e copiat. Lipește-l în grup.” Nu conține
+nimic despre tine sau despre program și nu trimite nimic nicăieri; pe Android dispare
+singur după câteva secunde, pe iPhone când revii în aplicație. Aplicația nu cere
+permisiunea pentru el, iar îl oprești din setările de notificări ale telefonului („Sfaturi
+de partajare” pe Android).</p>
 
 <h2>Cine primește datele</h2>
 <ul>
@@ -455,8 +496,8 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
   scoate proprietarul sau până oprește partajarea. Numele calculatorului din lista echipei, până la „Ieși”, care îl șterge; rămas,
   până îl șterge aplicația proprietarului, la prima deschidere a programului de
   către proprietar după 90 de zile de la scriere, sau până la oprirea partajării
-  ori ștergerea programului. Versiunea termenilor acceptați rămâne în browser până ștergi
-  datele site-ului; „Ieși” n-o șterge.</li>
+  ori ștergerea programului. Versiunea termenilor acceptați și alegerea
+  rândurilor rămân în browser până ștergi datele site-ului; „Ieși” nu le șterge.</li>
   <li><strong>Rezervările codurilor:</strong> codul, identificatorul contului sau cel
   anonim și, la un program scos după o notificare, semnul că a fost scos, fără
   termen.</li>
@@ -614,7 +655,7 @@ răspundem cu motivul.</p>
 <p class="meta">
   App: <strong>Praise Songs</strong> (Cântări de Laudă), <code>com.worship.worship_book</code><br>
   Controller: Timotei Sorin Petre, natural person · Contact: <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a><br>
-  Last updated: 2026-12-06
+  Last updated: 2026-12-10
 </p>
 
 <div class="card">
@@ -670,17 +711,42 @@ under its own privacy policy:</p>
   check a day; a failed one is retried the next time you open or return to the app. On
   Wi-Fi it downloads the new versions by itself. "Laudele Domnului" (the 2024 and 2005
   editions) is inside the app and needs no download.</li>
-  <li><strong>Church songbook (from version 1.20.0):</strong> a church may keep its songs in
+  <li><strong>Church collection (from version 1.20.0):</strong> a church may keep its songs in
   a file of its own, on Google Drive or on its own server (from version 1.21.0, also in a
   Google Sheets spreadsheet). If you add it with the link or the QR code it gave you, the
   app downloads it <strong>straight from there</strong>, not through us, and keeps it on
   your phone. From version 1.21.0 it checks it again when you open or return to the app,
   at most once every 15 minutes and on any network; in version 1.20.0, once a day, on
   Wi-Fi. That server (Google, or the church's provider) sees your device's IP address, like any
-  website you open. The link stays only in the settings on your phone (and in your
+  website you open. From version 1.27.0 the collection may also sit on a server on the
+  church's own local network (an <code>http</code> address on the local network, for
+  example <code>http://192.168.1.10/book.json</code>). The app asks for it only while the
+  phone is on Wi-Fi or Ethernet, never on mobile data alone, but on any Wi-Fi network your
+  phone is on: it cannot tell which one is the church's. With a VPN turned on over Wi-Fi,
+  the request may instead leave through the VPN's tunnel, toward the VPN's network, as the
+  VPN routes it, still unencrypted by the app. For an <code>http://name.local/…</code>
+  address, the app looks the name up on the Wi-Fi network at each attempt, and the devices
+  on that network can see the lookup. If it cannot reach an address on the local network
+  (<code>http</code> or <code>https</code>), it tries again each time you open or return to
+  the app, without the 15-minute pause; on iPhone, a local request that gets no answer is
+  sent once more, 2.5 seconds later. An <code>http</code> transfer is not encrypted, and a
+  device with the same address on another network can see the request, link included, and
+  answer it. The local server sees your phone's address on that network, the time of each
+  request and the app's technical signature (<code>Dart/… (dart:io)</code>, without your
+  name); together with the network's own records (the church's router, for example), this
+  can show when your phone was at church. A collection on a local server is therefore only
+  as private as the network; for one that others must not see, the church should use an
+  <code>https</code> address. Any address outside the church network must be
+  <code>https</code>. On iPhone the app asks for local network access only for this. From
+  version 1.27.0 you also choose how long the songs stay on your phone: always, 30 days, 7
+  days (calendar days from the day of the last successful sync, or of your choice if that
+  is later), or "Don't keep them", only while connected (deleted when you start the app and
+  when you return to it after more than an hour in the background; each time, the app asks
+  the server for the collection again). The choice stays on your phone. Songs you starred
+  or put in a setlist stay either way. The link stays only in the settings on your phone (and in your
   phone's own iCloud or Google backup, if you use one): it is not uploaded to your
   account and never goes into crash reports. We do not receive, host or read the
-  church's book. A song from it that you star or put in a setlist becomes one of your
+  church's collection. A song from it that you star or put in a setlist becomes one of your
   songs: like any of them, it syncs with your account if you are signed in, and travels
   in a setlist you share.</li>
   <li><strong>Import from a Google link (from version 1.25.0):</strong> when you paste the
@@ -691,6 +757,14 @@ under its own privacy policy:</p>
   it is read; the song you save becomes one of your songs.</li>
   <li><strong>New version:</strong> at each start, the app asks the App Store (iPhone,
   iPad) or Google Play (Android) whether a newer version exists.</li>
+  <li><strong>Rating in the store (from version 1.27.0):</strong> at most once every 120
+  days, after you have used the app, it asks the App Store or Google Play to show you their
+  own rating window; "Rate the app" in Settings opens the app's page in the store. The
+  window belongs to the store: the rating and the text you write go to Apple or Google,
+  under their terms, and appear in the store like any review (in Google Play's closed
+  testing, they reach only us, privately, in Play Console). The app does not learn whether
+  you rated it or what you wrote; on your phone it keeps only two dates, its first check
+  and its last request.</li>
   <li><strong>App Check:</strong> every request from the app to Firebase (account, shared setlists, mistake reports) carries a proof that it comes from the real app, obtained on your
   device from Google Play Integrity (Android) or Apple App Attest (iPhone, iPad). It
   carries no name and no account data; it protects the shared setlists and the reports from abuse. A browser has no such proof, so the leader's web page has no App Check.</li>
@@ -703,8 +777,8 @@ under its own privacy policy:</p>
   <li><strong>The leader's web page:</strong>
   <code>cantari.ontagonal.app/lider</code> keeps its session in the browser's
   session storage (sessionStorage), not in cookies, only while the tab is open, remembers in
-  the browser's local storage (localStorage) only which version of the terms you accepted,
-  and sends its requests straight to Firebase (Google), which receives the browser's IP address,
+  the browser's local storage (localStorage) only which version of the terms you accepted
+  and how many lines you put on a screen (your choice on the page), and sends its requests straight to Firebase (Google), which receives the browser's IP address,
   like any website. It uses no cookies or analytics, and the Firebase software it
   runs is hosted on the same site.</li>
 </ul>
@@ -729,7 +803,7 @@ and follow you to your other devices. Nobody else can read them:</p>
   <li>your profile photo, if you choose one: a small JPEG (256 pixels), picked through the
   system photo picker, without access to your photo library.</li>
 </ul>
-<p><strong>Stays only on your phone:</strong> the "People in the team" list (the names and usual
+<p><strong>Stays only on your phone:</strong> the "Worship team" list (the names and usual
 roles you keep in the app), the sheet music PDFs you add, the downloaded books, your
 searches and the app's settings, including the screen you choose for following the
 leader (chords or lyrics, from version 1.19.0), the link of your team's WhatsApp group
@@ -814,7 +888,7 @@ also stays on your phone until you open a setlist someone else shared.</p>
   <li><strong>The presentation the team follows (from version 1.19.0):</strong> when the
   leader (or a co-leader) presents a shared setlist, the app keeps one small position
   record in it: the identifier of whoever is leading (account or anonymous, without a
-  name), the time of each change, which song and which verse are on screen, whether the
+  name), the time of each change, which song, which verse and which lines of it are on screen, whether the
   room screen is blanked, and a random code of that presentation, which links to no
   person or device. No song text and no name is in it. Phones that have the setlist open,
   with a session, move to that verse by themselves; anyone who has the code and a session
@@ -895,7 +969,7 @@ automatically, without a switch.</p>
   microphone is used only while that button is running, and the permission is asked the
   first time you press it.</li>
   <li><strong>Camera (optional, on request, from 1.6.0):</strong> the "Scan a QR code"
-  button in Setlists and the one under Church songbook each read the QR code of a shared setlist or song and of a church songbook; the scanner on a setlist's members screen also reads the QR code of the leader's web page. The camera image is
+  button in Setlists and the one under Church collection each read the QR code of a shared setlist or song and of a church collection; the scanner on a setlist's members screen also reads the QR code of the leader's web page. The camera image is
   read <strong>on your device</strong>, by a code reader built into the app, and dropped:
   no picture is saved and no image leaves your phone. Only the setlist or song you then
   choose to save is kept. The camera is used only while the scanner is open, and the
@@ -929,7 +1003,13 @@ setlist", and all of them in your phone's notification settings. If the setlist 
 phone only learns it while the setlist or the list of setlists is open; until
 then the reminder rings at the old time. Signing out and
 "Delete my data from setlists" turn off the reminders of setlists you received; those of
-your own setlists stay on the phone, like the setlists themselves.</p>
+your own setlists stay on the phone, like the setlists themselves. From version 1.27.0, if
+you have already given the notifications permission, the app also shows one short, silent
+tip when "Send on WhatsApp" opens your team's group: "Message copied. Paste it into the
+group." It contains nothing about you or the setlist and sends nothing anywhere; on
+Android it disappears by itself after a few seconds, on iPhone when you return to the app.
+The app never asks for the permission for it, and you turn it off in your phone's
+notification settings ("Sharing tips" on Android).</p>
 
 <h2>Who receives your data</h2>
 <ul>
@@ -1040,8 +1120,8 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
   without "Exit", until the owner removes it or stops sharing. The computer's name in the team list, until "Exit", which deletes it; left
   behind, until the owner's app deletes it, the first time the owner opens the
   setlist more than 90 days after it was written, or until sharing stops or the
-  setlist is deleted. The version of the terms you accepted stays in the browser until you
-  clear the site's data; "Exit" does not delete it.</li>
+  setlist is deleted. The version of the terms you accepted and your choice of lines stay in
+  the browser until you clear the site's data; "Exit" does not delete them.</li>
   <li><strong>Code reservations:</strong> the code, the account identifier or the
   anonymous one and, for a setlist taken down after a notice, the mark that it was taken down,
   without a time limit.</li>
