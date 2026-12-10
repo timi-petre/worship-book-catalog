@@ -76,7 +76,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 # repo's included: a missing one stops the run instead of publishing unguarded.
 from b3_autori import B3_AUTHORS  # noqa: E402
 from fetch_cantaricrestine import BOOKS as CC_BOOKS  # noqa: E402
-from icam_ids import ICAM_IDS  # noqa: E402
+from icam_ids import ICAM_ID_PREFIXES, ICAM_IDS, ICAM_URL_MARKERS  # noqa: E402
 
 BASE = "https://www.resursecrestine.ro"
 # The requests say what makes them and never pose as a browser (audit
@@ -1046,24 +1046,30 @@ ICAM_BOOK = "Laudele Domnului"
 
 def _is_icam(song_id, text="", book="", album=""):
     """Whether a song (or a correction) belongs to "Laudele Domnului", whose
-    2024 text from Editura ICAM is licensed for the app ONLY (ADR 0016): its
-    ids (tool/icam_ids.py, plus the `ld24-` ones), its source marker
-    `ld2024/` and its book name, which the public catalog no longer carries
-    under any source. The old cantaricrestine.ro text of the same book is
-    out too, so the name alone is enough to refuse.
+    2024 and 2005 editions from Editura ICAM are licensed for the app ONLY
+    (ADR 0016, ADR 0028): its ids (tool/icam_ids.py: the list and the
+    prefixes `ld24-`, `ld05-`), its source markers (`ld2024/`, `ld2005/`)
+    and its book name, "Laudele Domnului" or "Laudele Domnului (2005)",
+    which the public catalog no longer carries under any source. The old
+    cantaricrestine.ro text of the same book is out too, so the name alone
+    is enough to refuse. Each sign refuses on its own: a hand-built input
+    may carry only one of them. A `null` book, text or album is an empty
+    one, not a traceback in the public workflow.
 
     The album too (29 nov 2026): a song uploaded on resursecrestine.ro with
     the album "Laudele Domnului" gets no `book` (canonical_book() does not
     know the name) and would pass every check above. None on the site that
     day, but the full listing pass brings in whatever appears. Written the
     way people write it: any case, with or without diacritics or hyphens,
-    and "LD 2024"."""
-    folded = re.sub(r"[^a-z0-9]+", " ", _fold_search(album))
-    return (str(song_id) in ICAM_IDS or str(song_id).startswith("ld24-")
-            or "ld2024/" in text or book == ICAM_BOOK
+    and "LD 2024" or "LD 2005"."""
+    sid, text, book = str(song_id), text or "", book or ""
+    folded = re.sub(r"[^a-z0-9]+", " ", _fold_search(album or ""))
+    return (sid in ICAM_IDS or sid.startswith(ICAM_ID_PREFIXES)
+            or any(m in text for m in ICAM_URL_MARKERS)
+            or book.startswith(ICAM_BOOK)
             or f"# Carte: {ICAM_BOOK}" in text
             or "laudele domnului" in folded
-            or re.search(r"\bld ?2024\b", folded) is not None)
+            or re.search(r"\bld ?20(?:24|05)\b", folded) is not None)
 
 
 # Songs taken out of EVERY published file, by id. The sources keep serving
@@ -1155,8 +1161,8 @@ CC_URL = "https://creativecommons.org/licenses/by-nc-sa/3.0/"
 # 26 oct 2026). Until then every package said "CC BY-NC-SA 3.0", so the
 # project itself granted a CC licence on books nobody had licensed to it:
 #   - resursecrestine.ro: the site's terms license the uploads under CC
-#     BY-NC-SA 3.0. §4(a) wants the licence's address with every copy, §4(c)
-#     a note that the work was adapted (the conversion to ChordPro, the
+#     BY-NC-SA 3.0. §4(a) wants the licence's address with every copy,
+#     §4(d)(iv) a note that the work was adapted (the conversion to ChordPro, the
 #     corrections in tool/curated/, clean lyrics from another page).
 #   - "Pe Drumul Credinței": the BCEV Union allowed it in the app, nothing
 #     more. Keyed by BOOK, ahead of the sources: the permission covers the
@@ -1330,8 +1336,9 @@ def write_songs_file(path, payload):
         # by url, and _licensed picks the PDC licence with == on the book
         # name). Titles and lyrics with no diacritics are not "repaired":
         # that would be a guess; the guard protects the shape of the data,
-        # not the spelling. Laudele Domnului 2024 never passes here and stays
-        # exactly as ICAM sent it (ADR 0016, decision 9).
+        # not the spelling. Laudele Domnului never passes here: 2024 stays
+        # exactly as ICAM sent it (ADR 0016, decision 9), and the 2005 text
+        # gets this same table once, at its own import (ADR 0028).
         for field in TEXT_FIELDS:
             if isinstance(song.get(field), str):
                 song[field] = song[field].translate(COMMA_BELOW)
@@ -1402,7 +1409,13 @@ def _content_hash(songs):
     BEFORE write_songs_file(), so without it the conversion would be
     invisible to the gate: it would wait hidden and leave with the first
     unrelated change, on 17 books at once. With it, it leaves at the first run
-    after tool/ reaches worship-book-catalog, on a date chosen."""
+    after tool/ reaches worship-book-catalog, on a date chosen.
+
+    `addedAt` is NOT in it (finalize() stamps after hashing): a published song
+    keeps its date, so the field never changes on its own; but the songs that
+    write_songs_file() drops (REMOVED_SONGS, deleted, held back) are never in
+    the published catalog, get today's date at every run, and would publish
+    an unchanged catalog every week (ADR-0056)."""
     h = hashlib.sha256(
         json.dumps(songs, ensure_ascii=False, sort_keys=True).encode("utf-8"))
     h.update(json.dumps(LICENSES, ensure_ascii=False).encode("utf-8"))
@@ -1413,6 +1426,50 @@ def _content_hash(songs):
     for f in sorted(CURATED_DIR.glob("*.cho")):
         h.update(f.name.encode("utf-8") + b"\0" + f.read_bytes())
     return h.hexdigest()
+
+
+def _published_file():
+    """The catalog.json published before this run, the `dev` channel's: the
+    weekly workflow downloads it here before 'finalize' (ADR-0056)."""
+    return OUT / "published_catalog.json"
+
+
+def _published_dates():
+    """id -> `addedAt` ("" without one) of every song in the catalog published
+    before this run, or None when there is no such file or it is not a
+    catalog with songs (missing, cut short, another file)."""
+    try:
+        songs = json.loads(_published_file().read_text(encoding="utf-8"))["songs"]
+        dates = {str(s["id"]): s.get("addedAt") for s in songs}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return {k: v if isinstance(v, str) else "" for k, v in dates.items()} or None
+
+
+def stamp_added(songs, published, day):
+    """`addedAt`, the day a song first appeared in the published catalog, read
+    by the app's "Nou" sticker (ADR-0056). The state that survives between
+    runs is the published catalog itself, no file of its own.
+
+    A song the published catalog has keeps its date, or stays without one.
+    That is the seed: at the first run with the field no published song has
+    one, so the 36.000 already out stay "old" and only those new since then
+    get `day`. Without a published catalog (`published` None) nothing gets a
+    date: every song would look new on every phone for a week."""
+    if published is None:
+        print("::warning title=Fara catalogul publicat::tool/out/"
+              "published_catalog.json lipseste sau nu e un catalog; nicio "
+              "cantare nu primeste addedAt la rularea asta", flush=True)
+        return
+    new = 0
+    for s in songs:
+        old = published.get(str(s["id"]))
+        if old is None:
+            s["addedAt"] = day
+            new += 1
+        elif old:
+            s["addedAt"] = old
+    print(f"addedAt: {new} cantari care nu sunt in catalogul publicat, cu {day}")
 
 
 def finalize() -> None:
@@ -1448,9 +1505,10 @@ def finalize() -> None:
         numbers = _load_book_numbers()
         n_books = n_numbered = 0
         for rec in latest_records(books_file).values():
-            # Same book name as the edition bundled in the app (ADR 0016):
-            # from any public source it would merge into it in the Library.
-            # Dropped here, silently; write_songs_file() refuses (_is_icam).
+            # Same book name as the editions bundled in the app (ADR 0016,
+            # ADR 0028): from any public source it would merge into one of
+            # them in the Library. Dropped here, silently; write_songs_file()
+            # refuses (_is_icam).
             if not rec.get("ok") or _is_icam("", "", rec.get("book", ""),
                                              rec.get("album", "")):
                 continue
@@ -1529,11 +1587,16 @@ def finalize() -> None:
               f"({n_cc_dropped} duplicate uploads dropped)")
     songs.sort(key=lambda s: s["title"].translate(COMMA_BELOW).lower())
     CATALOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+    # Ziua pe ceasul UTC (ADR-0056), nu pe cel al mașinii: aceeași zi la
+    # workflow și pe laptop, iar aplicația știe că `addedAt` poate fi "mâine".
+    day = time.strftime("%Y-%m-%d", time.gmtime())
+    content_hash = _content_hash(songs)  # before addedAt, see its docstring
+    stamp_added(songs, _published_dates(), day)
     # `source` and `license` come from write_songs_file(), per song source.
     payload = {
-        "generated": time.strftime("%Y-%m-%d"),
+        "generated": day,
         "count": len(songs),
-        "content_hash": _content_hash(songs),
+        "content_hash": content_hash,
         "songs": songs,
     }
     write_songs_file(CATALOG_FILE, payload)

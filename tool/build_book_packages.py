@@ -49,7 +49,8 @@ PRIORITY = ["Laudele Domnului", "Pe Drumul Credinței", "Cântările Evangheliei
 # the manifest (welcome, manage books, "Actualizează biblioteca"). Ids only,
 # never text. HERE and not in a hand-edited books.json, because the weekly
 # workflow rebuilds the manifest from this script and would drop the edit.
-# To withdraw the 2024 edition: WITHDRAWN = ["laudele-domnului-2024"].
+# To withdraw the 2024 edition: WITHDRAWN = ["laudele-domnului-2024"]; the
+# 2005 one (ADR 0028) is "laudele-domnului-2005", each edition on its own.
 WITHDRAWN: list[str] = []
 
 

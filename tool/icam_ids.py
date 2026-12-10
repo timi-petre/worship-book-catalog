@@ -6,6 +6,13 @@ these ids, or a correction for one, in the public catalog. Ids only, no
 text, so this file may live in the public repo too.
 """
 
+# Every generated id and source address of an ICAM edition starts with one
+# of these: the 2024 songs new to the app (`ld24-`, ADR 0016) and the whole
+# 2005 edition (`ld05-`, `ld2005/`, ADR 0028). Read by _is_icam() in
+# import_resursecrestine.py and by icam() in rapoarte.py.
+ICAM_ID_PREFIXES = ("ld24-", "ld05-")
+ICAM_URL_MARKERS = ("ld2024/", "ld2005/")
+
 ICAM_IDS = frozenset({
     "k4101",
     "k4102",

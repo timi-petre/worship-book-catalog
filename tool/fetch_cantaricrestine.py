@@ -52,7 +52,9 @@ LIMIT = 200  # results per page, few requests per book
 # ships the 2024 edition from Editura ICAM inside the app, under a license
 # that forbids the public catalog (docs/adr/0016-laudele-domnului-2024.md).
 # This dict is also the whitelist finalize() keeps from the resumable state,
-# whose old pages still hold "ld" records.
+# whose old pages still hold "ld" records. The old text comes back only as
+# the 2005 edition INSIDE the app, with ICAM's agreement (ADR 0028), through
+# tool/ld2005/fetch_ld2005.py, which passes the book name itself.
 BOOKS = {
     "cr": "Cântările Evangheliei (Carte Roșie)",
     "cn": "Cântările Evangheliei (Carte Neagră)",
@@ -95,7 +97,11 @@ def fetch_page(code, page):
     return data if isinstance(data, dict) else {}
 
 
-def parse_song(code, raw):
+def parse_song(code, raw, book=None):
+    """One API record as a song, None without text or title. [book] names a
+    category that is NOT in BOOKS: "ld", read only by
+    tool/ld2005/fetch_ld2005.py for the 2005 edition kept inside the app
+    (ADR 0028), never by main() here."""
     denumire = (raw.get("denumire") or "").strip()
     text = (raw.get("descriere") or "").replace("\r\n", "\n").strip()
     if not text:
@@ -113,7 +119,7 @@ def parse_song(code, raw):
     return {
         "id": f"k{raw['id']}",
         "book_code": code,
-        "book": BOOKS[code],
+        "book": book or BOOKS[code],
         "number": number,
         "title": title,
         "text": text,

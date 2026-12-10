@@ -143,6 +143,19 @@ jobs:
           bash tool/ruleaza_cu_buget.sh 15m python3 tool/fetch_lyrics_for_chords.py
           bash tool/ruleaza_cu_buget.sh 10m python3 tool/fetch_book_numbers.py
 
+      # Catalogul publicat înainte de rularea asta (canalul dev): din el își
+      # păstrează fiecare cântare `addedAt`, ziua apariției în catalog, iar
+      # cele care nu sunt în el primesc ziua de azi (ADR-0056 din
+      # worship-book). Nu e obligatoriu: fără el (404, rețea) unealta nu dă
+      # nicio dată la rularea asta, cu ::warning, în loc ca toate cele 36.000
+      # să pară noi. O descărcare picată la jumătate se șterge, nu se citește.
+      - name: Catalogul publicat
+        run: |
+          gh release download dev --pattern catalog.json \
+              --output tool/out/published_catalog.json --clobber \
+            || { rm -f tool/out/published_catalog.json
+                 echo "::warning title=Catalogul publicat nu s-a putut aduce::Nicio cântare nouă nu primește addedAt la rularea asta."; }
+
       - name: Reface catalog.json din tot ce s-a strâns
         run: python3 tool/import_resursecrestine.py finalize
 
