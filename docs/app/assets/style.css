@@ -642,7 +642,7 @@ p { margin: 0 0 1em; letter-spacing: 0; }
   gap: var(--gap);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   align-items: stretch;
-  margin-bottom: var(--gap);
+  margin-block: var(--gap);
 }
 .plan {
   display: flex;
@@ -650,7 +650,9 @@ p { margin: 0 0 1em; letter-spacing: 0; }
   background: var(--surface);
   border: 1px solid var(--outline-variant);
   border-radius: 24px;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  /* Același spațiu ca la `.panel`: un panou deasupra sau dedesubt are textul
+     pe aceeași margine stângă cu cardurile. */
+  padding: clamp(1.75rem, 4vw, 3rem);
   box-shadow: var(--shadow-sm);
   overflow-wrap: break-word;
 }
@@ -704,7 +706,21 @@ p { margin: 0 0 1em; letter-spacing: 0; }
    încape lângă eticheta lui, ca ultimul grup să nu rămână singur pe un rând;
    se rupe doar sub ~330px. */
 .keep-whole { display: inline-block; }
+.plan-foot p { margin-bottom: 0.75rem; }
 .plan-foot p:last-child { margin-bottom: 0; }
+
+/* Textul de deasupra cardurilor: pe ecran lat, în două coloane, ca rândul să
+   nu treacă de ~70 de caractere; pe telefon, una sub alta. */
+.intro-text { display: grid; gap: 1.25rem clamp(2rem, 5vw, 4rem); }
+@media (min-width: 48rem) {
+  .intro-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.intro-text p:last-child, .intro-text .costs:last-child { margin-bottom: 0; }
+
+/* Panoul de sub carduri ține lățimea lor, ca marginile din dreapta să fie
+   una; rândul de citit îl limitează textul, nu panoul. */
+.plans + .terms-text { max-width: none; }
+.plans + .terms-text > * { max-width: 48rem; }
 
 .book-list { list-style: none; padding: 0; margin: 0 0 1rem; }
 .book-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--outline-variant); }
