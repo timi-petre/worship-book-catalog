@@ -677,8 +677,8 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 
 /* Panoul de sub carduri ține lățimea lor, ca marginile din dreapta să fie
    una; rândul de citit îl limitează textul, nu panoul. */
-.plans + .terms-text { max-width: none; }
-.plans + .terms-text > * { max-width: 48rem; }
+.plans ~ .terms-text { max-width: none; }
+.plans ~ .terms-text > * { max-width: 48rem; }
 
 .book-list { list-style: none; padding: 0; margin: 0 0 1rem; }
 .book-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--outline-variant); }
