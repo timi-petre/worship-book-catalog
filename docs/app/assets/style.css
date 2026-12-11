@@ -187,10 +187,22 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 .nav-links a:last-child {
   color: var(--accent-text);
   border: 1.5px solid var(--primary);
-  background: color-mix(in srgb, var(--primary) 12%, transparent);
   font-weight: 600;
+  /* Două straturi: umplutura violetă, la 0% lățime, și tonul discret de
+     dedesubt. La hover umplutura crește de la stânga la dreapta. */
+  background:
+    linear-gradient(var(--primary), var(--primary)) no-repeat left center / 0% 100%,
+    color-mix(in srgb, var(--primary) 12%, transparent);
+  transition: background-size 380ms cubic-bezier(0.2, 0.7, 0.2, 1), color 250ms ease;
 }
-.nav-links a:last-child:hover { border-color: var(--primary-container); }
+.nav-links a:last-child:hover,
+.nav-links a:last-child:focus-visible {
+  background-size: 100% 100%, auto;
+  color: var(--on-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-links a:last-child { transition: none; }
+}
 
 /* Sub ~760px încap doar numele, un link și butonul: rămâne linkul marcat
    `.nav-keep`, celelalte ies. Toate patru, cu numele și butonul, cer ~700px
