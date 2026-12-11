@@ -180,6 +180,18 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 
 .nav-links a:hover { background: var(--primary-container); color: var(--on-primary-container); }
 
+/* Ultimul link din bară se vede ca un buton, cu contur violet (Timi, 11 dec
+   2026): trebuie să sară în ochi. Se alege după poziție, fiindcă pe fiecare
+   pagină e ultimul, iar clasa și adresa lui sunt fixate de un test; cuvintele
+   despre bani nu au voie în afara paginii lor, deci nu apar nici aici. */
+.nav-links a:last-child {
+  color: var(--accent-text);
+  border: 1.5px solid var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  font-weight: 600;
+}
+.nav-links a:last-child:hover { border-color: var(--primary-container); }
+
 /* Sub ~760px încap doar numele, un link și butonul: rămâne linkul marcat
    `.nav-keep`, celelalte ies. Toate patru, cu numele și butonul, cer ~700px
    (măsurat pe pagina Android, cu butonul ei lung); mai jos numele se rupea
