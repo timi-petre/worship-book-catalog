@@ -180,16 +180,18 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 
 .nav-links a:hover { background: var(--primary-container); color: var(--on-primary-container); }
 
-@media (max-width: 34rem) { .nav-links { display: none; } }
-
-/* Pe ecrane înguste, bara are trei lucruri de dus: numele, tema și butonul.
-   Strâng spațiile în loc să las numele să se rupă pe două rânduri, un rând
-   rupt îngroașă bara pentru toată pagina. */
-@media (max-width: 26rem) {
-  .nav-row { gap: 0.25rem; }
-  .nav-brand { font-size: 0.9375rem; gap: 0.5rem; }
-  .nav .btn { padding-inline: 0.875rem; }
+/* Sub ~760px încap doar numele, un link și butonul: rămâne linkul marcat
+   `.nav-keep`, celelalte ies. Toate patru, cu numele și butonul, cer ~700px
+   (măsurat pe pagina Android, cu butonul ei lung); mai jos numele se rupea
+   pe trei rânduri și bara ieșea din ecran. */
+@media (max-width: 47.5rem) {
+  .nav-links a:not(.nav-keep) { display: none; }
+  .nav-links a { padding-inline: 0.5rem; }
 }
+
+/* Bara care nu se lipește sus: pe o pagină scurtă, fără scriptul care îi
+   dă material la scroll, conținutul ar trece pe sub o bară transparentă. */
+.nav-static { position: static; }
 
 /* Butonul din bară e mai compact decât cele din pagină, bara e cronică, nu
    un îndemn. Pastila scade la ~38px, dar ținta de atingere rămâne 44px,
@@ -200,6 +202,8 @@ p { margin: 0 0 1em; letter-spacing: 0; }
   padding: 0.4375rem 1.125rem;
   font-size: 0.9375rem;
   position: relative;
+  /* Pastila nu se rupe pe două rânduri: când nu e loc, cedează numele. */
+  white-space: nowrap;
 }
 
 .nav .btn::after {
@@ -211,6 +215,22 @@ p { margin: 0 0 1em; letter-spacing: 0; }
   height: 44px;
   transform: translateY(-50%);
 }
+
+/* Pe ecrane înguste, bara are trei lucruri de dus: numele, un link și
+   butonul. Strâng spațiile; numele, dacă tot nu încape (pe telefoanele de
+   360px, sau cu butonul lung de pe pagina Android), se rupe în două rânduri
+   strânse, ca o siglă, și rămâne sub înălțimea barei, deci bara nu se
+   îngroașă. Stă după `.nav .btn`, altfel regula de acolo, la fel de
+   specifică, i-ar lua înapoi spațiul. */
+@media (max-width: 26rem) {
+  .nav-row { gap: 0.25rem; }
+  .nav-brand { font-size: 0.9375rem; gap: 0.5rem; }
+  .nav .btn { padding-inline: 0.875rem; }
+  .nav-links a { padding-inline: 0.375rem; }
+}
+
+/* Numele rupt pe două rânduri, oriunde ar fi: strâns, ca o siglă. */
+.nav-brand { line-height: 1.15; }
 
 /* Comutatorul de temă: doar iconiță, dar cu aceeași țintă de 44px ca restul.
    Rămâne discret, e o preferință, nu un îndemn. */
@@ -277,20 +297,6 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 
 .hero { padding: clamp(1.5rem, 3vw, 3rem) 0 var(--section-y); position: relative; }
 
-.hero-grid {
-  display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 56rem) { .hero-grid { grid-template-columns: 1fr 1fr; } }
-
-/* Un `1fr` de grid înseamnă minmax(auto, 1fr): pista caruselului, lată de
-   ~1400px, ar dicta lățimea coloanei și ar strivi textul de lângă ea.
-   `min-width: 0` rupe legătura dintre conținutul lat și dimensiunea coloanei. */
-.hero-grid > * { min-width: 0; }
-
 .hero-icon {
   width: 76px; height: 76px;
   border-radius: 18px;
@@ -307,145 +313,94 @@ p { margin: 0 0 1em; letter-spacing: 0; }
   color: var(--on-surface-variant);
 }
 
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--outline-variant);
-}
+/* ── Pagina principală: titlul și animațiile ─────────────────────────────
+   Pagina arată funcțiile în clipuri, nu le povestește (Timi, 11 dec 2026).
+   Totul e centrat: ecranele stau pe o axă, iar titlul de deasupra le ține
+   aceeași axă. Restul paginii rămâne aliniat la stânga, ca text de citit. */
 
-.stat b {
+.hero-center { text-align: center; padding-bottom: clamp(2rem, 4vw, 3rem); }
+.hero-center .hero-icon { margin-inline: auto; }
+/* `balance`: rândurile ies cât de egale se poate, fără un cuvânt rămas
+   singur pe ultimul rând; unde browserul nu știe, rupe ca de obicei. */
+.hero-center h1 { max-width: 15ch; margin-inline: auto; text-wrap: balance; }
+.hero-center .lead { max-width: 44ch; margin-inline: auto; text-wrap: balance; }
+.hero-center .hero-actions { justify-content: center; }
+
+.clips-section { padding-bottom: var(--section-y); text-align: center; }
+
+/* Un ecran pe rând pe telefon, două pe tabletă, trei pe ecran lat. */
+.clips {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem) var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 40rem) { .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .clips { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.clip { margin: 0; }
+
+/* „Oprește animațiile" (WCAG 2.2.2): discret, deasupra grilei, ca un text
+   mic de ajutor, nu ca o acțiune a paginii. Ținta rămâne de 44px. */
+.clips-control { margin: 0 0 1.5rem; }
+.clips-toggle {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.clips-toggle:hover { color: var(--accent-text); }
+.clips-toggle[hidden] { display: none; }
+
+/* Clipul are proporțiile ecranului (640×1390), rezervate înainte să se
+   încarce, ca pagina să nu sară. Colțurile cresc cu ecranul, în procente pe
+   fiecare axă, ca la un telefon adevărat. */
+.clip video {
   display: block;
-  font-size: 1.75rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.stat span { font-size: 0.875rem; color: var(--on-surface-variant); }
-
-/* ── Caruselul de capturi ─────────────────────────────────────────────────
-   Aici trăiește partea fizică: degetul trage 1:1, la eliberare mișcarea
-   continuă cu viteza degetului, iar la capete rezistă în loc să se oprească
-   sec. Vezi assets/carousel.js. */
-
-.shots {
-  position: relative;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.shots-viewport {
-  position: relative;
-  /* Pista e mai lată decât cadrul: capturile vecine se văd intrând, iar
-     restul e tăiat aici, altfel ar lărgi pagina pe orizontală. */
-  overflow: hidden;
-  padding-block: 1rem;
-  /* Degetul poate derula pagina pe verticală; orizontala e a noastră. */
-  touch-action: pan-y;
-}
-
-.shots-track {
-  display: flex;
-  gap: clamp(0.75rem, 2vw, 1.25rem);
-  will-change: transform;
-  cursor: grab;
-}
-
-.shots-track:active { cursor: grabbing; }
-
-.shot {
-  flex: 0 0 auto;
-  /* <figure> vine cu `margin: 1em 40px` de la browser: fără resetare, fiecare
-     captură ar sta cu 80px mai departe decât spune `gap`, iar vecinele n-ar
-     mai intra în cadru. */
-  margin: 0;
-  width: clamp(200px, 58vw, 264px);
-  border-radius: 26px;
-  overflow: hidden;
+  width: min(100%, 16.5rem);
+  height: auto;
+  aspect-ratio: 640 / 1390;
+  margin-inline: auto;
+  border-radius: 12% / 5.5%;
+  border: 1px solid var(--chrome-edge);
   box-shadow: var(--shadow-lg);
   background: var(--surface);
-  /* Marginea luminoasă de sus = lumina care prinde materialul. */
-  border: 1px solid var(--chrome-edge);
-  transform-origin: center;
+  object-fit: cover;
 }
 
-.shot img { width: 100%; height: auto; display: block; }
-
-/* Săgețile: pastile de sticlă peste marginile cadrului. Cea din stânga
-   lipsește la prima captură, cea din dreapta la ultima, o săgeată care nu
-   duce nicăieri e o promisiune falsă. Dispar prin opacitate, nu prin
-   `display`, ca să nu salte layout-ul. */
-.shots-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  border: 1px solid var(--chrome-edge);
-  background: var(--chrome);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  box-shadow: var(--shadow-sm);
-  color: var(--on-surface);
-  cursor: pointer;
-  padding: 0;
-  transition: opacity 200ms ease, transform 100ms ease-out, background-color 150ms ease;
+.clip figcaption {
+  margin-bottom: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
-.shots-arrow svg { width: 20px; height: 20px; }
-.shots-arrow:active { transform: translateY(-50%) scale(0.92); }
-.shots-arrow[data-side="prev"] { left: 0.25rem; }
-.shots-arrow[data-side="next"] { right: 0.25rem; }
-
-.shots-arrow[aria-disabled="true"] {
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .shots-arrow { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
-}
-
-.shots-dots {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-
-.dot {
-  width: 44px; height: 44px;
-  display: grid;
-  place-items: center;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-}
-
-.dot::after {
-  content: "";
-  width: 8px; height: 8px;
-  border-radius: 999px;
-  background: var(--outline-variant);
-  transition: transform 200ms ease, background-color 200ms ease;
-}
-
-.dot[aria-selected="true"]::after { background: var(--primary); transform: scale(1.4); }
-
-.shot-caption {
-  text-align: center;
-  margin-top: 0.75rem;
-  font-size: 0.9375rem;
+.clips-credit {
+  max-width: 40rem;
+  margin: 2rem auto 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
   color: var(--on-surface-variant);
-  min-height: 1.5em;
 }
+
+/* Evidența drepturilor, întreagă pe pagină, dar strânsă: o deschide cine o
+   caută, fără JavaScript. Ținta de atingere a rândului rămâne de 44px. */
+.rights { max-width: 48rem; border-top: 1px solid var(--outline-variant); }
+.rights summary {
+  cursor: pointer;
+  padding-block: 0.75rem;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.rights p { color: var(--on-surface-variant); font-size: 0.9375rem; }
+.rights p:last-child { margin-bottom: 0; }
 
 /* ── Secțiuni ─────────────────────────────────────────────────────────── */
 
@@ -475,18 +430,9 @@ p { margin: 0 0 1em; letter-spacing: 0; }
   .section-head.split > h1, .section-head.split > h2 { margin-bottom: 0; }
 }
 
-/* Panourile alăturate (drepturile cărților și cartea bisericii): pe ecran
-   lat, două coloane, ca rândul de text să nu treacă de ~65 de caractere. */
-.panels {
-  display: grid;
-  gap: var(--gap);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  align-items: start;
-}
-.panels > .panel + .panel, .steps > .panel + .panel { margin-top: 0; }
-
 /* Pașii de pe pagina Android: carduri pe grilă, cu butonul jos, pe aceeași
    linie la toate. Pe telefon, unul sub altul. */
+.steps > .panel + .panel { margin-top: 0; }
 .steps {
   display: grid;
   gap: var(--gap);
@@ -581,18 +527,6 @@ p { margin: 0 0 1em; letter-spacing: 0; }
 .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 
 .card p { color: var(--on-surface-variant); margin-bottom: 0; }
-
-.card-icon {
-  width: 44px; height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--primary-container);
-  color: var(--on-primary-container);
-  margin-bottom: 1rem;
-}
-
-.card-icon svg { width: 22px; height: 22px; }
 
 .panel {
   background: var(--surface);
@@ -830,9 +764,6 @@ a { color: var(--accent-text); }
     transition-duration: 0.01ms !important;
   }
   .card:hover { transform: none; }
-  /* Caruselul devine o listă derulabilă normal, fără fizică, dar întreg. */
-  .shots-track { overflow-x: auto; scroll-snap-type: x mandatory; }
-  .shot { scroll-snap-align: center; }
 }
 
 /* Fără translucență: bara rămâne invizibilă sus, dar devine OPACĂ la scroll,

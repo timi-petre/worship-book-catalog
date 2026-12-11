@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#09090f">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css?v=19">
+<link rel="stylesheet" href="assets/style.css?v=21">
 
 
 <!-- Adresa oficială e cea de pe Cloudflare; copia de pe GitHub Pages rămâne
@@ -46,219 +46,85 @@
 
 <main>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <img class="hero-icon" src="assets/icon.png" alt="Iconița aplicației Cântări de Laudă" width="76" height="76">
-      <h1>Cartea de cântări a echipei de laudă.</h1>
-      <p class="lead">
-        Deschizi cântarea, vezi acordurile deasupra versurilor și o muți în
-        gama în care cântă echipa azi. Programul de duminică îl faci din timp
-        și ajunge la toată echipa. Cărțile le descarci o dată, iar la slujbă
-        merg și fără internet.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://apps.apple.com/ro/app/id6796594509">
-          Descarcă din App Store
-        </a>
-        <a class="btn btn-quiet" href="functii/">Vezi tot ce face</a>
-      </div>
-
-      <p class="hero-note">
-        E gratuită, fără reclame și fără abonament. Acum o găsești pe iPhone
-        și iPad. Pe Android e încă în testare închisă în Google Play, iar
-        <a href="android/">poți intra și tu printre testeri</a>.
-      </p>
-
-      <div class="stats">
-        <div class="stat"><b>30.000+</b><span>cântări creștine</span></div>
-        <div class="stat"><b>3.700+</b><span>cu acorduri</span></div>
-        <div class="stat"><b>18</b><span>cărți și ediții de cântări</span></div>
-      </div>
-    </div>
-
-    <!-- Caruselul: se trage cu degetul, păstrează viteza la eliberare și
-         rezistă la capete. Vezi assets/carousel.js. -->
-    <div class="shots" data-carousel tabindex="0" role="group"
-         aria-label="Capturi din aplicație, folosește săgețile stânga și dreapta">
-      <!-- Cadrul care taie pista lată ȘI ancorează săgețile: legate de tot
-           blocul, ele ar cădea sub jumătatea telefoanelor, fiindcă punctele
-           și legenda de dedesubt trag centrul în jos. -->
-      <div class="shots-viewport">
-      <div class="shots-track">
-        <figure class="shot" data-caption="Sus, la Recente, găsești ce ai deschis în ultimele zile">
-          <img src="assets/01-lista-cantari.png" alt="Pagina Cântări, cu bara de căutare și rândul Recente sus, apoi primele imnuri din Cântările Evangheliei, numerotate ca în carte; steaua din bara de sus deschide favoritele" width="640" height="1390" loading="eager" draggable="false">
-        </figure>
-        <figure class="shot" data-caption="Prea sus pentru vocea de azi? Cu minus, cântarea coboară un semiton">
-          <img src="assets/02-cantare-gama.png" alt="Isus amicul cel bun, din Cântările Evangheliei, ediția 1913, cu acordurile deasupra versurilor, cu gama, butoanele de transpunere, tempoul și butonul Prezentare sus" width="640" height="1390" loading="lazy" draggable="false">
-        </figure>
-        <figure class="shot" data-caption="Ai inversat două litere? Aplicația te întreabă dacă ai vrut „aurora”">
-          <img src="assets/03-cautare.png" alt="Căutare cu două litere inversate, aurroa. Aplicația scrie: Nimic exact pentru aurroa, poate ai vrut aurora, și arată cântările potrivite" width="640" height="1390" loading="lazy" draggable="false">
-        </figure>
-        <figure class="shot" data-caption="Programul de duminică, cu cântările și rugăciunea la locul lor">
-          <img src="assets/04-program.png" alt="Programul Duminică dimineață, cu cine slujește sus, patru cântări și momentul Rugăciune" width="640" height="1390" loading="lazy" draggable="false">
-        </figure>
-        <figure class="shot" data-caption="În Bibliotecă găsești cântările și pe teme, ca Evanghelizare">
-          <img src="assets/05-biblioteca.png" alt="Tema Evanghelizare din Bibliotecă: cântările ei din Cântările Evangheliei, fiecare cu numărul din carte, autorul și primul rând" width="640" height="1390" loading="lazy" draggable="false">
-        </figure>
-      </div>
-
-      <button class="shots-arrow" data-side="prev" type="button"
-              aria-label="Captura anterioară" aria-disabled="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-      </button>
-      <button class="shots-arrow" data-side="next" type="button"
-              aria-label="Captura următoare">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </button>
-      </div>
-
-      <div class="shots-dots" role="tablist" aria-label="Alege captura">
-        <button class="dot" role="tab" aria-selected="true" aria-label="Captura 1"></button>
-        <button class="dot" role="tab" aria-selected="false" aria-label="Captura 2"></button>
-        <button class="dot" role="tab" aria-selected="false" aria-label="Captura 3"></button>
-        <button class="dot" role="tab" aria-selected="false" aria-label="Captura 4"></button>
-        <button class="dot" role="tab" aria-selected="false" aria-label="Captura 5"></button>
-      </div>
-      <p class="shot-caption" aria-live="polite"></p>
+<!-- Pagina principală arată, nu povestește (Timi, 11 dec 2026: cât mai puțin
+     text, mai multe animații). Detaliile stau pe functii/. -->
+<section class="hero hero-center">
+  <div class="wrap">
+    <img class="hero-icon" src="assets/icon.png" alt="Iconița aplicației Cântări de Laudă" width="76" height="76">
+    <h1>Cartea de cântări a echipei de laudă.</h1>
+    <p class="lead">
+      Acordurile în gama ta și programul de duminică la toată echipa, într&#8209;o
+      aplicație gratuită, fără reclame.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://apps.apple.com/ro/app/id6796594509">Descarcă din App Store</a>
+      <a class="btn btn-quiet" href="android/">Android: intră în testare</a>
     </div>
   </div>
 </section>
 
-<section class="section" id="ce-face">
+<!-- Animațiile: fără autoplay în HTML. assets/clipuri.js pornește doar
+     clipul care se vede pe ecran și niciunul la mișcarea redusă, când rămâne
+     posterul. Sursa lor: docs/site-animatii.md. Butonul de oprire
+     stă ascuns până îl arată clipuri.js (fără JavaScript n-are ce opri). -->
+<section class="clips-section" id="ce-face" aria-label="Ce face">
   <div class="wrap">
-    <div class="section-head split">
-      <p class="eyebrow">Ce face</p>
-      <h2>De la repetiția de joi la slujba de duminică.</h2>
-      <p>
-        La repetiție cauți cântarea, o pui în gama potrivită și o adaugi în
-        program. Duminică o deschizi din program și, dacă e nevoie, o pui pe
-        ecranul mare.
-      </p>
+    <p class="clips-control"><button type="button" class="clips-toggle" id="clipuri-toggle" aria-pressed="false" hidden>Oprește animațiile</button></p>
+    <div class="clips">
+      <figure class="clip">
+        <figcaption>Acordurile, în gama ta</figcaption>
+        <video src="assets/animatii/transpunere.mp4" poster="assets/animatii/transpunere.jpg" width="640" height="1390" muted loop playsinline preload="metadata"
+               aria-label="Isus amicul cel bun: cu plus, cântarea urcă din G în Ab, A și Bb, apoi coboară înapoi în G, iar acordurile se schimbă pe loc"></video>
+      </figure>
+      <figure class="clip">
+        <figcaption>Căutarea iartă greșelile</figcaption>
+        <video src="assets/animatii/cautare.mp4" poster="assets/animatii/cautare.jpg" width="640" height="1390" muted loop playsinline preload="metadata"
+               aria-label="Căutarea aurroa, cu două litere inversate: aplicația întreabă dacă ai vrut aurora și arată cântările potrivite"></video>
+      </figure>
+      <figure class="clip">
+        <figcaption>Foaia se derulează singură</figcaption>
+        <video src="assets/animatii/derulare.mp4" poster="assets/animatii/derulare.jpg" width="640" height="1390" muted loop playsinline preload="metadata"
+               aria-label="Butonul Derulare e apăsat, iar foaia cântării urcă singură, cu bara de viteză"></video>
+      </figure>
+      <figure class="clip">
+        <figcaption>Cum se pun acordurile</figcaption>
+        <video src="assets/animatii/acorduri.mp4" poster="assets/animatii/acorduri.jpg" width="640" height="1390" muted loop playsinline preload="metadata"
+               aria-label="Din meniul cântării, Cum se pun acordurile: G, C și D pe chitară, apoi pe pian"></video>
+      </figure>
+      <figure class="clip">
+        <figcaption>Programul, dat prin cod QR</figcaption>
+        <video src="assets/animatii/program.mp4" poster="assets/animatii/program.jpg" width="640" height="1390" muted loop playsinline preload="metadata"
+               aria-label="Programul Duminică dimineață: o cântare e mutată de mâner, apoi Trimite fără internet arată codul QR al programului"></video>
+      </figure>
+      <figure class="clip">
+        <figcaption>Versurile, pe ecranul mare</figcaption>
+        <video src="assets/animatii/prezentare.mp4" poster="assets/animatii/prezentare.jpg" width="640" height="1390" muted loop playsinline preload="metadata"
+               aria-label="Mai aproape de Isus, în Prezentare: versurile umplu ecranul, iar cu câte o glisare vin refrenul și strofa a doua"></video>
+      </figure>
     </div>
 
-    <div class="cards">
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        </div>
-        <h3>Găsești cântarea</h3>
-        <p>
-          Scrii titlul, numărul din carte sau un rând de care îți amintești.
-          Merge și fără diacritice, iar dacă îți scapă o literă, aplicația îți
-          spune ce a înțeles. Cântările pe care le cânți des, favoritele și
-          cântările tale apar primele. La imnurile numerotate, numărul e cel
-          din cartea tipărită.
-        </p>
-      </article>
+    <p class="section-more"><a class="btn btn-quiet" href="functii/">Toate funcțiile</a></p>
 
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        </div>
-        <h3>Acordurile, în gama ta</h3>
-        <p>
-          Fiecare acord stă deasupra silabei unde intră. Dacă solistul de azi
-          cântă mai jos, muți cântarea cu câte un semiton, în orice gamă, până
-          îi vine bine. Când un imn are doar versuri, alegi varianta lui cu
-          acorduri, dacă există una.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M18 10v8"/><circle cx="19.5" cy="18.5" r="1.5"/></svg>
-        </div>
-        <h3>Programul slujbei</h3>
-        <p>
-          Pui cântările duminicii în ordine, cu data și ora, și bifezi cine
-          slujește. Echipei îi dai un cod de 6 caractere, prin internet: cine
-          îl are vede programul mereu la zi, răspunde „Vin” sau „Nu pot” și
-          își poate pune un memento. Liderul sau un
-          co-lider poate bloca pe cineva din echipă, iar un program primit
-          care nu e în regulă îl poți raporta. Regulile sunt în
-          <a href="termeni/">termenii de utilizare</a>.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v13l-4 4H4z"/><path d="M20 17h-4v4"/><path d="M8 9h8M8 13h5"/></svg>
-        </div>
-        <h3>Notițele tale</h3>
-        <p>
-          La fiecare cântare îți scrii ce nu vrei să uiți: gama în care o
-          cântați, acordurile, cum intri la refren. Pe o strofă anume ții
-          degetul apăsat și lași o notă doar acolo.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18v12H3z"/><path d="M12 16v4M8 20h8"/></svg>
-        </div>
-        <h3>Versurile, pe ecranul mare</h3>
-        <p>
-          Apeși „Prezentare” și versurile umplu ecranul, alb pe negru, strofă
-          cu strofă. De pe iPhone sau iPad le trimiți și pe televizorul din
-          sală, prin cablu sau prin AirPlay. N-ai nevoie de alt program și nu
-          pregătești nimic dinainte.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-        </div>
-        <h3>În sala fără semnal</h3>
-        <p>
-          Descarci o dată cărțile de care ai nevoie și apoi le ai și fără
-          internet, în subsolul bisericii sau în roaming. Cărțile descărcate se
-          țin singure la zi. O dată pe zi, când deschizi aplicația, ea se uită
-          dacă au apărut versiuni noi. Pe Wi&#8209;Fi le descarcă singură, pe
-          date mobile te întreabă întâi.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg>
-        </div>
-        <h3>Programul, dat prin cod QR</h3>
-        <p>
-          La repetiție arăți programul pe ecran, iar colegii îl scanează cu
-          camera telefonului. Îl primesc întreg, fără cont, și, dacă au
-          aplicația la zi, chiar și fără internet. Așa primesc o copie fixă,
-          iar un program foarte lung nu încape într-un QR. Programul are și un
-          cod, cu cont sau doar cu numele tău. Prin cod rămâne la zi pentru
-          toți, cine l-a primit îl poate da mai departe, iar echipa poate
-          propune cântări în el.
-        </p>
-      </article>
-    </div>
-
-    <p class="section-more">
-      <a class="btn btn-primary" href="functii/">Vezi toate funcțiile, cu imagini</a>
+    <p class="clips-credit">
+      Versurile din animații sunt din „Cântările Evangheliei”, ediția 1913,
+      care e domeniu public, după transcrierea de pe resursecrestine.ro
+      (licență <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>).
+      Acordurile din „Isus amicul cel bun” le-am pus noi. Numele din program
+      sunt inventate.
     </p>
   </div>
 </section>
 
 <section class="section" id="carti">
   <div class="wrap">
-    <div class="section-head split">
-      <p class="eyebrow">Cărțile de cântări</p>
+    <div class="section-head">
       <h2>La imnurile numerotate, același număr ca în carte.</h2>
-      <p>
-        Aplicația stă <em>alături</em> de cartea tipărită. Când se anunță un
-        imn numerotat, cine ține cartea în mână și cine are telefonul pe
-        stativ îl găsesc la același număr.
-      </p>
     </div>
 
-    <div class="panels">
-    <div class="panel">
-      <h3>Drepturile cărților</h3>
+    <!-- Textul de mai jos e evidența drepturilor (docs/juridic.md): rămâne
+         întreg pe pagină, doar strâns sub „Drepturile cărților și sursele”. -->
+    <details class="rights">
+      <summary>Drepturile cărților și sursele</summary>
       <p>
         <strong>«Pe Drumul Credinței»</strong> (ediția 2004, retipărită 2022)
         e cartea Uniunii Bisericilor Creștine după Evanghelie din România. O
@@ -277,7 +143,7 @@
         noiembrie 2026. Textul e cel al ediției 2005, cu numerotarea ei,
         preluat de pe cantaricrestine.ro la cererea editurii.
       </p>
-      <p class="muted">
+      <p>
         Celelalte cântări vin din două surse gratuite. Unele sunt de pe
         resursecrestine.ro, sub licența
         <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>
@@ -286,41 +152,23 @@
         cantaricrestine.ro, unde drepturile rămân ale titularilor. Fiecare
         cântare păstrează linkul spre locul de unde a venit.
       </p>
-      <p class="muted">
+      <p>
+        <strong>Colecția bisericii</strong> nu trece pe la noi. Aplicația o
+        descarcă direct din locul ales de biserică. Linkul e ca la un document
+        partajat prin link, deci oricine îl primește poate citi colecția. De
+        dreptul de a folosi textele răspunde biserica.
+      </p>
+      <p>
         Dacă deții drepturile asupra unei cântări și vrei s-o scoatem,
         <a href="mailto:ontagonal@gmail.com">scrie-ne</a> și o scoatem repede.
       </p>
-    </div>
-
-    <div class="panel">
-      <h3>Colecția bisericii</h3>
-      <p>
-        Aveți cântări doar ale voastre, traduceri făcute în biserică sau
-        cântări de la voi din zonă? Biserica le poate ține într-un fișier al
-        ei, pe Google Drive sau pe serverul ei, ori într-un tabel Google
-        Sheets. Liderul le importă în aplicație din PDF, Word, PowerPoint, text,
-        ProPresenter, OpenLP sau OpenSong, mai multe fișiere deodată, ori
-        dintr-un link Google Docs sau Slides, și le exportă ca o colecție,
-        sau le scrie direct în tabel.
-        Membrii adaugă colecția cu linkul sau cu codul QR și o au pe telefon, și
-        fără internet. Când liderul schimbă ceva, telefoanele iau colecția nouă
-        singure, când se deschide aplicația.
-      </p>
-      <p class="muted">
-        Colecția nu trece pe la noi. Aplicația o descarcă direct din locul ales
-        de biserică. Linkul e ca la un document partajat prin link, deci
-        oricine îl primește poate citi colecția. De dreptul de a folosi textele
-        răspunde biserica.
-      </p>
-    </div>
-    </div>
+    </details>
   </div>
 </section>
 
 <section class="section" id="confidentialitate">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Confidențialitate</p>
       <h2>Aproape nimic nu pleacă de pe telefon.</h2>
     </div>
 
@@ -382,5 +230,6 @@
 </footer>
 
 <script src="assets/carousel.js?v=12" defer></script>
+<script src="assets/clipuri.js?v=3" defer></script>
 </body>
 </html>
