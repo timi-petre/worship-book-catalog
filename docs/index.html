@@ -35,7 +35,7 @@
 <p class="meta">
   Aplicația: <strong>Cântări de Laudă</strong> (Praise Songs), <code>com.worship.worship_book</code><br>
   Operator: Timotei Sorin Petre, persoană fizică · Contact: <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a><br>
-  Ultima actualizare: 2026-12-10 · <a href="#english">English version below</a>
+  Ultima actualizare: 2026-12-11 · <a href="#english">English version below</a>
 </p>
 
 <div class="card">
@@ -241,8 +241,7 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
   (sau, dacă nu ai unul, eticheta generică „worship team”; versiunile de până la 1.15
   foloseau partea din fața lui „@” din email). Fără cont, e numele ales în aplicație,
   păstrat lângă identificatorul anonim pe care aplicația îl creează prima dată când
-  deschizi un program partajat de altcineva (sau lângă cel creat deja pentru un raport de
-  greșeală). Lista o văd doar liderul programului și co-liderii numiți de el, cu o excepție
+  deschizi un program partajat de altcineva (sau lângă cel creat deja pentru un raport de greșeală sau un mesaj de feedback). Lista o văd doar liderul programului și co-liderii numiți de el, cu o excepție
   îngustă: dacă programul a fost oprit dintr-o versiune a aplicației mai veche de 1.16, ce
   a rămas din listă o poate citi oricine are codul, până o șterge curățenia noastră
   lunară. Răspunsul arată dacă vii la slujba de la data programului, deci poate arăta că faci parte dintr-o comunitate religioasă. De aceea îl trimitem doar cu acordul tău explicit (GDPR art. 9 alin. 2 lit. a), cerut la primul răspuns dat programelor unui lider; acordul îl retragi oricând din Setări, iar odată cu el se șterg răspunsurile tale din programele urmărite pe telefon și din cele la care ai răspuns de pe el; acordul dat pe alt telefon se retrage de acolo. E legat de data aceea: dacă data se mută, răspunsul vechi nu mai contează. Îl poți schimba până la începutul programului și retrage oricând; la mai mult de o zi după slujbă, telefonul tău îl șterge singur la prima deschidere a programului, la fel după ce liderul te face co-lider; dacă ești blocat în program, retragerea lui (de tine sau de telefon) șterge toată intrarea ta; altfel rămâne cât intrarea ta (vezi „Cât păstrăm datele”). Intrarea ta se șterge după 90 de zile de la ultima ta deschidere (o șterge aplicația liderului, la prima lui deschidere a programului după acest termen, sau curățenia noastră lunară), când liderul oprește partajarea sau
@@ -312,16 +311,13 @@ Conține doar: ce cântare (identificatorul ei din catalog și, când le are, ca
 numărul), ce e greșit (versurile, acordurile, titlul sau autorul, altceva), textul pe care
 îl scrii (opțional, cel mult 500 de caractere), versiunea aplicației, data și un
 identificator. Cu cont, e identificatorul contului tău. Fără cont, e identificatorul anonim
-pe care aplicația îl folosește deja dacă ți-ai dat numele la deschiderea unui program
-partajat de altcineva (legat acolo de acest nume), altfel unul creat pentru raport
-(Firebase Authentication, fără email, parolă sau nume); dacă deschizi mai târziu un astfel
-de program și îți dai numele, același identificator e folosit și acolo. Raportul în sine
+pe care aplicația îl folosește deja dacă ți-ai dat numele ca să deschizi sau să partajezi un program ori ca să răspunzi „Vin” sau „Nu pot” (legat acolo de acest nume), altfel unul creat pentru raport (Firebase Authentication, fără email, parolă sau nume); dacă mai târziu deschizi sau partajezi un program ori răspunzi „Vin” sau „Nu pot” și îți dai numele, același identificator e folosit și acolo. Raportul în sine
 nu conține email, nume sau date despre dispozitiv. Te rugăm să nu scrii date personale în
 text. Nimeni nu poate citi rapoartele din aplicație, nici tu; le citește doar
 dezvoltatorul. Un identificator poate trimite un singur raport pentru o cântare.</p>
 
 <h2>Mesajele de feedback</h2>
-<p>Setări &gt; Feedback (din versiunea de după 1.27) ne trimite mesajul pe care îl scrii acolo, fără să ai nevoie de o aplicație de poștă. Conține doar: mesajul tău (cel mult 2000 de caractere), un email sau un număr de telefon doar dacă alegi să-l scrii, ca să-ți putem răspunde (opțional; mesajul ajunge și fără el), versiunea aplicației, platforma (Android sau iOS), limba aplicației, data și un identificator, același ca la raportul unei greșeli (al contului tău sau unul anonim, creat fără email, parolă sau nume). Nu conține nume și nici date despre dispozitiv. Te rugăm să nu scrii alte date personale în mesaj. Nimeni nu poate citi mesajele din aplicație, nici tu; le citește doar dezvoltatorul, iar contactul îl folosim doar ca să răspundem la acel mesaj. Un identificator poate trimite trei mesaje pe zi. Ne poți scrie în continuare și pe email, din același ecran.</p>
+<p>Setări &gt; Feedback (din versiunea 1.28.0) ne trimite mesajul pe care îl scrii acolo, fără să ai nevoie de o aplicație de poștă. Conține doar: mesajul tău (cel mult 2000 de caractere), un email sau un număr de telefon doar dacă alegi să-l scrii, ca să-ți putem răspunde (opțional; mesajul ajunge și fără el), versiunea aplicației, platforma (Android sau iOS), limba aplicației, data și un identificator, ales ca la raportul unei greșeli: cu cont, al contului tău; fără cont, identificatorul anonim pe care aplicația îl folosește deja dacă ți-ai dat numele ca să deschizi sau să partajezi un program ori ca să răspunzi „Vin” sau „Nu pot” (legat acolo de acest nume), altfel unul creat pentru mesaj (Firebase Authentication, fără email, parolă sau nume); dacă mai târziu deschizi sau partajezi un program ori răspunzi „Vin” sau „Nu pot” și îți dai numele, același identificator e folosit și acolo. Mesajul în sine nu conține nume și nici date despre dispozitiv. Te rugăm să nu scrii alte date personale în mesaj. Nimeni nu poate citi mesajele din aplicație, nici tu; le citește doar dezvoltatorul. Contactul îl folosim doar ca să răspundem la acel mesaj, pe canalul pe care ni l-ai lăsat: la un email, pe email; la un număr de telefon, prin SMS sau apel (prin operatorul de telefonie) sau pe WhatsApp. Pe WhatsApp, numărul și mesajele trec prin WhatsApp (Meta Platforms Ireland Ltd.), sub termenii și politica de confidențialitate a WhatsApp (vezi „Cine primește datele” și „Cât păstrăm datele”). Un identificator poate trimite trei mesaje pe zi. Ne poți scrie în continuare și pe email, din același ecran.</p>
 
 <h2>Rapoartele de eroare</h2>
 <p>Din versiunea 1.16, rapoartele de eroare sunt oprite până le pornești tu, din Setări
@@ -355,9 +351,7 @@ rapoartele de eroare automat, fără comutator.</p>
   Camera e folosită doar cât e deschis scanerul, iar permisiunea se cere prima dată când
   îl deschizi.</li>
   <li><strong>„Ascultă pe YouTube”, linkurile spre partituri și „Caută pe
-  internet”:</strong> deschid YouTube, site-ul partiturii sau o căutare Google, în
-  aplicația YouTube sau în browser. Aplicația nu trimite nimic; ce faci acolo ține de
-  politica de confidențialitate a site-ului respectiv. La fel butonul care deschide
+  internet”:</strong> deschid YouTube, site-ul partiturii sau o căutare Google, în aplicația YouTube sau în browser. „Caută negativul” (din versiunea 1.28.0) deschide în browser o căutare pe resursemuzicale.com, cu doar titlul cântării în adresă. Aplicația nu trimite nimic; ce faci acolo (și ce cumperi de acolo) ține de termenii și de politica de confidențialitate a site-ului respectiv. La fel butonul care deschide
   grupul de WhatsApp al unui program partajat: deschide WhatsApp, sub politica de
   confidențialitate a WhatsApp.</li>
 </ul>
@@ -395,7 +389,7 @@ de partajare” pe Android).</p>
 <ul>
   <li><strong>Google (Firebase)</strong>, ca persoană împuternicită, după termenii Firebase
   de prelucrare a datelor: Firebase Authentication (conturile și identificatorii anonimi, inclusiv cel al paginii liderului),
-  Cloud Firestore (datele sincronizate, programele partajate, rapoartele; regiune UE),
+  Cloud Firestore (datele sincronizate, programele partajate, rapoartele și mesajele de feedback; regiune UE),
   Crashlytics (doar dacă îl pornești, cu excepția trimiterii de o singură dată
   pe iPhone și iPad, vezi „Rapoartele de eroare”) și App Check.</li>
   <li><strong>Google și Apple, când intri cu ele:</strong> te autentifică în calitate de
@@ -413,6 +407,7 @@ de partajare” pe Android).</p>
   care ni-l dai stau în contul Gmail al dezvoltatorului. Tot acolo ajunge și adresa
   contului tău, dacă îți scriem fiindcă un program partajat de tine a fost scos (vezi
   „Contact”).</li>
+  <li><strong>Operatorul de telefonie și WhatsApp, când răspundem la un mesaj de feedback pe un număr de telefon:</strong> un SMS sau un apel trece prin operatorul de telefonie. Pe WhatsApp, numărul și mesajele trec prin WhatsApp (Meta Platforms Ireland Ltd.), sub termenii și politica de confidențialitate a WhatsApp. Conversațiile rămân pe telefonul dezvoltatorului și pot intra în copia lui de rezervă (iCloud sau Google).</li>
   <li><strong>Oricine are codul unui program:</strong> ce partajează programul, cum scrie
   la „Programele partajate”.</li>
 </ul>
@@ -429,6 +424,7 @@ Privacy Framework, iar acordul lui de prelucrare a datelor cuprinde clauzele con
 standard ale Comisiei Europene, care se aplică dacă certificarea cade.</p>
 <p>Emailurile pe care ni le scrii stau în Gmail, unde Google le poate prelucra și în afara
 SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
+<p>Dacă îți răspundem pe WhatsApp la un mesaj de feedback, Meta poate transfera numărul și mesajele în Statele Unite, pe baza EU-U.S. Data Privacy Framework sau a clauzelor contractuale standard ale Comisiei Europene, după politica de confidențialitate a WhatsApp.</p>
 
 <h2>Temeiurile legale (GDPR art. 6 și 9)</h2>
 <ul>
@@ -486,7 +482,7 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
   co-lider nu te deblochează mai devreme.</li>
   <li><strong>Rapoartele de greșeală:</strong> se șterg la 30 de zile după ce sunt
   rezolvate (corectura apare în catalog sau raportul e respins); orice raport mai vechi de 12 luni se șterge oricum.</li>
-  <li><strong>Mesajele de feedback, cu contactul adăugat:</strong> se șterg la 30 de zile după ce sunt rezolvate (am răspuns sau le-am notat); orice mesaj mai vechi de 12 luni se șterge oricum. Dacă îți răspundem pe email, schimbul acela rămâne în Gmail, cum scrie la „Google (Gmail)”.</li>
+  <li><strong>Mesajele de feedback, cu contactul adăugat:</strong> se șterg la 30 de zile după ce sunt rezolvate (am răspuns sau le-am notat); orice mesaj mai vechi de 12 luni se șterge oricum. Dacă îți răspundem pe email, schimbul acela rămâne în Gmail, cum scrie la „Google (Gmail)”; dacă îți răspundem prin SMS, apel sau WhatsApp, mesajele și apelurile rămân pe telefonul dezvoltatorului (și în copia lui de rezervă) cât durează discuția, apoi cel mult 12 luni de la ultimul mesaj, ca emailurile.</li>
   <li><strong>Identificatorii anonimi:</strong> unul nefolosit de 12 luni (aplicația nu
   s-a conectat deloc cu el în acest timp) se șterge, împreună cu numele de pe el, afară
   de unul care încă are un program partajat: rămâne până se șterge programul.</li>
@@ -653,7 +649,7 @@ răspundem cu motivul.</p>
 <p class="meta">
   App: <strong>Praise Songs</strong> (Cântări de Laudă), <code>com.worship.worship_book</code><br>
   Controller: Timotei Sorin Petre, natural person · Contact: <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a><br>
-  Last updated: 2026-12-10
+  Last updated: 2026-12-11
 </p>
 
 <div class="card">
@@ -859,7 +855,7 @@ also stays on your phone until you open a setlist someone else shared.</p>
   if you have none, the generic label "worship team"; versions up to 1.15 used the part of
   your email before the "@"). Without an account, it is the name you chose in the app,
   stored with the anonymous identifier the app creates the first time you open a setlist
-  someone else shared (or the one it already created for a mistake report). Only the
+  someone else shared (or the one it already created for a mistake report or a feedback message). Only the
   setlist's leader and the co-leaders the leader appoints can see this list, with one narrow exception: if
   the setlist was stopped from an app version older than 1.16, whatever is left of the
   list can be read by anyone who has the code, until our monthly cleanup deletes it.
@@ -934,16 +930,13 @@ catalog song (its catalog identifier and, when it has them, the songbook and the
 number), what is wrong (lyrics, chords, title or author, something else), the text you
 write (optional, up to 500 characters), the app version, the date, and an identifier. With
 an account it is your account's identifier. Without one, it is the anonymous identifier
-the app already uses if you gave your name when opening a setlist someone else shared
-(linked there to that name), or otherwise one it creates for this (Firebase
-Authentication, without email, password or name); if you later open such a setlist and
-give your name, that same identifier is used there too. The report itself contains no
+the app already uses if you gave your name to open or share a setlist, or to answer whether you are coming to one (linked there to that name), or otherwise one it creates for this (Firebase Authentication, without email, password or name); if you later open or share a setlist, or answer whether you are coming, and give your name, that same identifier is used there too. The report itself contains no
 email, no name and no device details. Please don't write personal information in the
 text. Nobody can read reports from the app, not even you; only the developer reads them.
 Each identifier can send one report per song.</p>
 
 <h2>Feedback messages</h2>
-<p>Settings &gt; Feedback (from the version after 1.27) sends us the message you write there, so you don't need a mail app. It contains only: your message (up to 2000 characters), an email address or phone number only if you choose to write one so we can reply (optional; the message reaches us without it), the app version, the platform (Android or iOS), the app's language, the date and an identifier, the same as for a mistake report (your account's, or an anonymous one created without email, password or name). It contains no name and no device details. Please don't write other personal information in the message. Nobody can read these messages from the app, not even you; only the developer reads them, and we use the contact only to reply to that message. Each identifier can send three messages a day. You can still write to us by email instead, from the same screen.</p>
+<p>Settings &gt; Feedback (from version 1.28.0) sends us the message you write there, so you don't need a mail app. It contains only: your message (up to 2000 characters), an email address or phone number only if you choose to write one so we can reply (optional; the message reaches us without it), the app version, the platform (Android or iOS), the app's language, the date and an identifier, chosen as for a mistake report: with an account, your account's; without one, the anonymous identifier the app already uses if you gave your name to open or share a setlist, or to answer whether you are coming to one (linked there to that name), or otherwise one it creates for this (Firebase Authentication, without email, password or name); if you later open or share a setlist, or answer whether you are coming, and give your name, that same identifier is used there too. The message itself contains no name and no device details. Please don't write other personal information in the message. Nobody can read these messages from the app, not even you; only the developer reads them. We use the contact only to reply to that message, on the channel you left: an email address by email; a phone number by SMS or a call (through the phone operator) or on WhatsApp. On WhatsApp, the number and the messages go through WhatsApp (Meta Platforms Ireland Ltd.), under WhatsApp's terms and privacy policy (see "Who receives your data" and "How long we keep data"). Each identifier can send three messages a day. You can still write to us by email instead, from the same screen.</p>
 
 <h2>Crash reports</h2>
 <p>From version 1.16, crash reports are off until you turn them on, in Settings (where the
@@ -975,8 +968,7 @@ automatically, without a switch.</p>
   permission is asked the first time you open it.</li>
   <li><strong>"Listen on YouTube", sheet music links and "Search the web":</strong> they
   open YouTube, the sheet music site or a Google search in the YouTube app or in your
-  browser. The app itself sends nothing; what you do there falls under the privacy policy
-  of that site. The same goes for the button that opens a shared setlist's WhatsApp
+  browser. "Find a backing track" (from version 1.28.0) opens, in your browser, a search on resursemuzicale.com with only the song's title in the address. The app itself sends nothing; what you do there (including anything you buy there) falls under the terms and privacy policy of that site. The same goes for the button that opens a shared setlist's WhatsApp
   group: it opens WhatsApp, under WhatsApp's own privacy policy.</li>
 </ul>
 
@@ -1013,8 +1005,7 @@ notification settings ("Sharing tips" on Android).</p>
 <h2>Who receives your data</h2>
 <ul>
   <li><strong>Google (Firebase)</strong>, as our processor, under the Firebase data
-  processing terms: Firebase Authentication (accounts and anonymous identifiers, including that of the leader's web page), Cloud
-  Firestore (synced data, shared setlists, reports; EU region), Crashlytics
+  processing terms: Firebase Authentication (accounts and anonymous identifiers, including that of the leader's web page), Cloud Firestore (synced data, shared setlists, reports and feedback messages; EU region), Crashlytics
   (only if you turn it on, except the one-time case on iPhone and iPad, see
   "Crash reports") and App Check.</li>
   <li><strong>Google and Apple, when you sign in with them:</strong> they authenticate you
@@ -1032,6 +1023,7 @@ notification settings ("Sharing tips" on Android).</p>
   address and the name you give are kept in the developer's Gmail account. So is your
   account's address if we write to you because a setlist you shared was taken down (see
   "Contact").</li>
+  <li><strong>The phone operator and WhatsApp, when we reply to a feedback message on a phone number:</strong> an SMS or a call goes through the phone operator. On WhatsApp, the number and the messages go through WhatsApp (Meta Platforms Ireland Ltd.), under WhatsApp's terms and privacy policy. The conversations stay on the developer's phone and may be included in its backup (iCloud or Google).</li>
   <li><strong>Anyone who has a setlist's code:</strong> what that setlist shares, as
   described under "Shared setlists".</li>
 </ul>
@@ -1048,6 +1040,7 @@ Privacy Framework, and its data processing addendum includes the European Commis
 standard contractual clauses, which apply if that certification lapses.</p>
 <p>Emails you write to us are kept in Gmail, where Google may process them outside the EEA;
 Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
+<p>If we reply to a feedback message on WhatsApp, Meta may transfer the number and the messages to the United States, on the basis of the EU-U.S. Data Privacy Framework or the European Commission's standard contractual clauses, as WhatsApp's privacy policy sets out.</p>
 
 <h2>Legal bases (GDPR art. 6 and 9)</h2>
 <ul>
@@ -1108,7 +1101,7 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
   <li><strong>Mistake reports:</strong> deleted 30 days after being handled (the
   correction is published in the catalog or the report is rejected); any report older than
   12 months is deleted regardless.</li>
-  <li><strong>Feedback messages, with the contact you added:</strong> deleted 30 days after being handled (answered or noted); any message older than 12 months is deleted regardless. If we reply by email, that exchange is kept in Gmail, as described under "Google (Gmail)".</li>
+  <li><strong>Feedback messages, with the contact you added:</strong> deleted 30 days after being handled (answered or noted); any message older than 12 months is deleted regardless. If we reply by email, that exchange is kept in Gmail, as described under "Google (Gmail)"; if we reply by SMS, a call or WhatsApp, the messages and calls stay on the developer's phone (and in its backup) while the conversation lasts, then at most 12 months after the last message, like emails.</li>
   <li><strong>Anonymous identifiers:</strong> one unused for 12 months (the app has not
   connected with it at all in that time) is deleted, together with the name on it, except
   one that still has a shared setlist: it stays until that setlist is deleted.</li>
