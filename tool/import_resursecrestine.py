@@ -76,6 +76,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 # repo's included: a missing one stops the run instead of publishing unguarded.
 from b3_autori import B3_AUTHORS  # noqa: E402
 from fetch_cantaricrestine import BOOKS as CC_BOOKS  # noqa: E402
+from fetch_cantaricrestine import clean_title as cc_clean_title  # noqa: E402
 from icam_ids import ICAM_ID_PREFIXES, ICAM_IDS, ICAM_URL_MARKERS  # noqa: E402
 
 BASE = "https://www.resursecrestine.ro"
@@ -1062,14 +1063,30 @@ def _is_icam(song_id, text="", book="", album=""):
     day, but the full listing pass brings in whatever appears. Written the
     way people write it: any case, with or without diacritics or hyphens,
     and "LD 2024" or "LD 2005"."""
-    sid, text, book = str(song_id), text or "", book or ""
+    sid, book = str(song_id), book or ""
     folded = re.sub(r"[^a-z0-9]+", " ", _fold_search(album or ""))
     return (sid in ICAM_IDS or sid.startswith(ICAM_ID_PREFIXES)
-            or any(m in text for m in ICAM_URL_MARKERS)
+            or _icam_text(text)
             or book.startswith(ICAM_BOOK)
-            or f"# Carte: {ICAM_BOOK}" in text
             or "laudele domnului" in folded
             or re.search(r"\bld ?20(?:24|05)\b", folded) is not None)
+
+
+def _icam_text(text):
+    """The signs of _is_icam() that live only in a song's TEXT: the source
+    markers (`ld2024/`, `ld2005/`) and the `# Carte: Laudele Domnului` line.
+    Apart because write_songs_file() treats them apart (F15, audit of
+    14 dec 2026; ADR 0028): anyone with an account on resursecrestine.ro can
+    type them into a song, so they drop that song, while the identity signs
+    (id, book, album) still stop the run."""
+    text = text or ""
+    return (any(m in text for m in ICAM_URL_MARKERS)
+            or f"# Carte: {ICAM_BOOK}" in text)
+
+
+def _icam_text_song(song):
+    """_icam_text() over every published field that carries a song's text."""
+    return _icam_text(song.get("chordpro")) or _icam_text(song.get("lyrics"))
 
 
 # Songs taken out of EVERY published file, by id. The sources keep serving
@@ -1272,10 +1289,10 @@ def write_songs_file(path, payload):
     curated = _curated()
     # The last door before a file goes public: whatever path brought an
     # ICAM song here (a stale state, "ld" back in BOOKS, a hand-built input),
-    # nothing is written (ADR 0016).
+    # nothing is written (ADR 0016). Only the identity signs (id, book,
+    # album): they come from our own pipeline, so one of them is a bug.
     icam = [s["id"] for s in payload["songs"]
-            if _is_icam(s["id"], s.get("chordpro", ""), s.get("book", ""),
-                        s.get("album", ""))]
+            if _is_icam(s["id"], "", s.get("book", ""), s.get("album", ""))]
     if icam:
         sys.exit(f"{path.name}: {len(icam)} cantari din Laudele Domnului (ICAM), "
                  f"ex. {icam[:3]}; textul e licentiat doar pentru aplicatie, ADR 0016")
@@ -1284,16 +1301,22 @@ def write_songs_file(path, payload):
     # verified by walk_listing()) and the held-back ones (HOLD_BACK). In
     # place, so a caller holding the list (the book packages) counts what was
     # written; `count` follows. `text_source` is a state marker, never shipped.
+    # The ICAM text signs too (F15, ADR 0028): a text typed by a site user
+    # must not stop every publication; the song goes, named in the log.
     songs = payload["songs"]
     gone = gone_ids()
     out_of = collections.Counter()
-    kept, named = [], []
+    kept, named, icam_text = [], [], []
     for s in songs:
         sid = str(s["id"])
         why = ("REMOVED_SONGS" if sid in REMOVED_SONGS
-               else "sterse de pe site" if sid in gone else _held_back(s))
+               else "sterse de pe site" if sid in gone
+               else "ICAM in text" if _icam_text_song(s)
+               else _held_back(s))
         if why:
             out_of[why] += 1
+            if why == "ICAM in text":
+                icam_text.append(f"{sid} {s.get('title', '')}")
             continue
         if s.pop("text_source", None):
             named.append(f"{sid} {s['title']}")
@@ -1302,13 +1325,16 @@ def write_songs_file(path, payload):
     # and the run summary, for whatever file it goes into: nobody has read
     # them yet. Once: the marker is gone after this pass (write_package()
     # writes a file twice; the book packages are cut from catalog.json).
-    if named:
-        print(f"{path.name}: din cantecContent, publicate {len(named)}:",
-              *named, sep="\n  ")
+    # The ICAM text drops the same way, by name, for a human to look at.
+    for what, ids in (("din cantecContent, publicate", named),
+                      ("scoase, semne ICAM in text (ADR 0028, F15)", icam_text)):
+        if not ids:
+            continue
+        print(f"{path.name}: {what} {len(ids)}:", *ids, sep="\n  ")
         if os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-                f.write(f"\n{path.name}, din cantecContent, publicate ({len(named)}):\n")
-                f.write("".join(f"- {x}\n" for x in named))
+                f.write(f"\n{path.name}, {what} ({len(ids)}):\n")
+                f.write("".join(f"- {x}\n" for x in ids))
     if len(kept) != len(songs):
         for why, n in sorted(out_of.items()):
             print(f"{path.name}: {n} scoase ({why})")
@@ -1546,22 +1572,38 @@ def finalize() -> None:
             rec for rec in _read_jsonl(cc_file)
             if "page_done" not in rec and rec.get("book") in cc_books
         ]
+        # Titles cleaned again from the stored record (clean_title(): the
+        # state is never re-parsed), so "595 - Aleluia", stored as
+        # "- Aleluia", meets its unnumbered twin "Aleluia" below.
+        for rec in cc_songs:
+            rec["title"] = cc_clean_title(rec["title"], rec["text"])
         # The site keeps duplicate uploads: most unnumbered entries shadow a
-        # numbered one of the same title in the same book; drop those (and
-        # repeated unnumbered titles), keep the canonical numbered hymn.
-        numbered_titles = set()
+        # numbered one of the same title, or of the same words, in the same
+        # book ("Cantati marire lui Isus - v2" is nr. 9 without diacritics);
+        # drop those (and repeated unnumbered ones), keep the canonical
+        # numbered hymn. Same words = the text folded like a search (case,
+        # diacritics, punctuation and spacing ignored), nothing looser: a
+        # guard on the shape of the data, not a judgment of which version is
+        # better. Two NUMBERED entries with the same words both stay ("Nu mai
+        # sunt al meu (I)" 217 and "(II)" 218: the book prints both).
+        def text_key(rec):
+            words = re.sub(r"[^a-z0-9]+", " ", _fold_search(rec["text"]))
+            return (rec["book"], words.strip())
+
+        numbered = set()
         for rec in cc_songs:
             if rec.get("number") is not None:
-                numbered_titles.add((rec["book"], _fold_search(rec["title"])))
+                numbered.add((rec["book"], _fold_search(rec["title"])))
+                numbered.add(text_key(rec))
         seen_unnumbered = set()
         n_cc = n_cc_dropped = 0
         for rec in cc_songs:
             if rec.get("number") is None:
-                key = (rec["book"], _fold_search(rec["title"]))
-                if key in numbered_titles or key in seen_unnumbered:
+                keys = {(rec["book"], _fold_search(rec["title"])), text_key(rec)}
+                if keys & (numbered | seen_unnumbered):
                     n_cc_dropped += 1
                     continue
-                seen_unnumbered.add(key)
+                seen_unnumbered |= keys
             doc = "\n".join([
                 f"{{title: {rec['title']}}}",
                 f"# Carte: {rec['book']}",

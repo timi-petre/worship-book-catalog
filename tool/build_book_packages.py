@@ -32,7 +32,8 @@ import sys
 import unicodedata
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from import_resursecrestine import REMOVED_SONGS, write_package  # noqa: E402
+from import_resursecrestine import (  # noqa: E402
+    REMOVED_SONGS, _icam_text_song, write_package)
 
 ROOT = pathlib.Path(__file__).parent.parent
 OUT = ROOT / "tool" / "out" / "books"
@@ -52,6 +53,44 @@ PRIORITY = ["Laudele Domnului", "Pe Drumul Credinței", "Cântările Evangheliei
 # To withdraw the 2024 edition: WITHDRAWN = ["laudele-domnului-2024"]; the
 # 2005 one (ADR 0028) is "laudele-domnului-2005", each edition on its own.
 WITHDRAWN: list[str] = []
+
+# The line under a book's name in "Gestionează cărțile" (books.json
+# `description`, CollectionInfo; lib/screens/manage_books_screen.dart shows it
+# above the count and size, three lines in all). One short sentence, written
+# from what the data and docs/juridic.md say, nothing more: no years, editors
+# or rights. A book missing here gets "", which the app shows as before.
+#
+# In the MANIFEST only, never in the package (its `description` stays ""):
+# the package's bytes are its sha256 and its `generated` (write_package()),
+# so a description there would date every book again and send every phone
+# to download them all for a sentence the app reads from the manifest
+# anyway. It would also come before `generated` in the file's first 512
+# bytes, where CollectionsStore.generatedOf() looks for it.
+_CC = "Versurile cântărilor, cu numerele din carte, de pe cantaricrestine.ro."
+_RC = "Versurile cântărilor, de pe resursecrestine.ro."
+_MOLDOVEANU = "Cântări de Nicolae Moldoveanu"
+DESCRIPTIONS = {
+    "Pe Drumul Credinței": ("Cartea de cântări a Uniunii BCEV, cu numerele "
+                            "din carte."),
+    "Cântările Evangheliei (Carte Roșie)": _CC,
+    "Cântările Evangheliei (Carte Neagră)": _CC,
+    "Cântările Evangheliei (Carte Albastră)": _CC,
+    "Imnuri Creștine": _CC,
+    "Imnuri Creștine (AZSMR)": _CC,
+    "Imnurile Harului": _CC,
+    "Lăudați pe Domnul": _CC,
+    "Lăudați pe Domnul (Groza)": _CC,
+    "Cântecele Bucuriei": _CC,
+    "Carte de cântări": _CC,
+    "Cântările Harului": f"{_MOLDOVEANU}, pe volume, de pe resursecrestine.ro.",
+    "Cântările Domnului": f"{_MOLDOVEANU}, de pe resursecrestine.ro.",
+    "Cântările Psalmilor": f"{_MOLDOVEANU}, de pe resursecrestine.ro.",
+    "Cântările Evangheliei": _RC,
+    "Harfa Coriștilor": _RC,
+    "Jubilate": _RC,
+    "Diverse": ("Cântări care nu fac parte dintr-o carte, de pe "
+                "resursecrestine.ro."),
+}
 
 
 def book_rank(book: str) -> int:
@@ -103,7 +142,7 @@ def main() -> None:
         payload = {
             "collection": cid,
             "name": name,
-            "description": "",
+            "description": "",  # see DESCRIPTIONS
             # `source` and `license`: write_songs_file(), from the songs.
             "generated": date,
             "count": len(book_songs),
@@ -117,7 +156,7 @@ def main() -> None:
             {
                 "id": cid,
                 "name": name,
-                "description": "",
+                "description": DESCRIPTIONS.get(name, ""),
                 "count": len(book_songs),
                 "bytes": size,
                 "url": f"{RELEASE_URL}/{cid}.json",
@@ -129,8 +168,10 @@ def main() -> None:
         print(f"{cid}.json: {len(book_songs)} songs, "
               f"{size / 1e6:.2f} MB ({gz / 1e6:.2f} MB gzip), {generated}")
 
-    # write_songs_file() drops REMOVED_SONGS from the lists, in place.
-    removed = sum(str(s["id"]) in REMOVED_SONGS for s in songs)
+    # write_songs_file() drops REMOVED_SONGS and the ICAM text signs (F15)
+    # from the lists, in place.
+    removed = sum(str(s["id"]) in REMOVED_SONGS or _icam_text_song(s)
+                  for s in songs)
     assert total == len(songs) - removed, (
         f"{total} packaged != {len(songs)} in catalog - {removed} removed")
     manifest = {"collections": entries, "generated": date, "withdrawn": WITHDRAWN}

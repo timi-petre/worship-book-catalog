@@ -73,6 +73,11 @@ BOOKS = {
 NUMBERED = re.compile(r"^\s*(\d{1,4})\s+(.*\S)\s*$")
 # Site-side dedup suffixes: "Doamne mare Te slavim_2", "..._lpd", "..._ca".
 SUFFIX = re.compile(r"_[a-z0-9]{1,6}$")
+# "595 - Aleluia": a few `denumire` put a dash between the number and the
+# title, which NUMBERED left on the title ("- Aleluia", 18 dec 2026: six in
+# the red Cântările Evangheliei, two in the black one). Only "- " right at the
+# start: a dash inside a title ("Aduceti-i ... - Mergeti pe drumuri") stays.
+LEAD_DASH = re.compile(r"^-\s+")
 
 
 def fetch_page(code, page):
@@ -108,14 +113,9 @@ def parse_song(code, raw, book=None):
         return None  # a handful of entries carry only the .pptx, no text
     match = NUMBERED.match(denumire)
     number = int(match.group(1)) if match else None
-    title = SUFFIX.sub("", match.group(2) if match else denumire).strip()
+    title = clean_title(match.group(2) if match else denumire, text)
     if not title:
         return None
-    # The title field lacks diacritics; the text has them; when the first
-    # text line is the same phrase, prefer its spelling for display.
-    first_line = text.split("\n", 1)[0].strip().rstrip(".,;:!?")
-    if first_line and _fold(first_line) == _fold(title):
-        title = first_line
     return {
         "id": f"k{raw['id']}",
         "book_code": code,
@@ -125,6 +125,22 @@ def parse_song(code, raw, book=None):
         "text": text,
         "url": (raw.get("url") or "").strip(),
     }
+
+
+def clean_title(title, text):
+    """The display title of a record: no leading "- " (LEAD_DASH), no site
+    suffix (SUFFIX), and the text's spelling when its first line is the same
+    phrase (the title field lacks diacritics, the text has them). Idempotent.
+
+    Called by parse_song() AND by finalize() in import_resursecrestine.py on
+    every stored record: the resumable state keeps a record as it was parsed
+    the day it was fetched and never asks for it again, so a fix made here
+    alone would reach only songs added after it."""
+    title = SUFFIX.sub("", LEAD_DASH.sub("", title.strip())).strip()
+    first_line = text.split("\n", 1)[0].strip().rstrip(".,;:!?")
+    if title and first_line and _fold(first_line) == _fold(title):
+        title = first_line
+    return title
 
 
 def _fold(s):
