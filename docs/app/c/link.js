@@ -25,6 +25,12 @@
    cantaridelauda://program?c=..., ca la program. Nicio cerere de rețea,
    nicio stocare.
 
+   ?s#c=ABC234 e linkul scurt al unei singure cântări (SharePayload.isSongCode,
+   ADR-0067): pagina spune „cântare” și NU arată codul, fiindcă tastat în
+   aplicație ar deschide un program. Butonul duce la
+   cantaridelauda://program/s?c=...: semnul trece în cale, ca query-ul să
+   rămână exact c=COD și pentru o aplicație care nu știe semnul.
+
    Aceeași regulă ca în aplicație (SharePayload.tryDecode), probată de
    test/site/link_js_test.dart pe aceleași adrese: întâi se decodează doar
    %XX-urile caracterelor nerezervate (A-Z a-z 0-9 - . _ ~), cum face
@@ -32,10 +38,14 @@
    (nici carte, nici program, chiar dacă poartă și b= sau d=), bun numai
    când după „c=” stă exact un cod. */
 (function () {
-  var raw = location.hash.slice(1).replace(/%([0-9A-Fa-f]{2})/g, function (m, h) {
-    var ch = String.fromCharCode(parseInt(h, 16));
-    return /^[A-Za-z0-9._~-]$/.test(ch) ? ch : m;
-  });
+  function plain(text) {
+    return text.replace(/%([0-9A-Fa-f]{2})/g, function (m, h) {
+      var ch = String.fromCharCode(parseInt(h, 16));
+      return /^[A-Za-z0-9._~-]$/.test(ch) ? ch : m;
+    });
+  }
+  var raw = plain(location.hash.slice(1));
+  var song = /(^|&)s(=|&|$)/.test(plain(location.search.slice(1)));
   var hash = new URLSearchParams(location.hash.slice(1));
   var base64url = /^[A-Za-z0-9_-]+=*$/;
   var shortLink = /^c=/.test(raw);
@@ -45,7 +55,9 @@
   var b = hash.get('b') || '';
   var block = shortLink
     ? c
-      ? 'cu-cod'
+      ? song
+        ? 'cu-cantare'
+        : 'cu-cod'
       : 'fara-link'
     : base64url.test(b)
       ? 'cu-carte'
@@ -57,6 +69,10 @@
     document.getElementById('cod').textContent = c;
     document.getElementById('deschide-cod').href =
       'cantaridelauda://program?c=' + c;
+  }
+  if (block === 'cu-cantare') {
+    document.getElementById('deschide-cantare').href =
+      'cantaridelauda://program/s?c=' + c;
   }
   if (block === 'cu-link') {
     document.getElementById('deschide').href =

@@ -11,7 +11,8 @@
      server, iar pagina nu afișează nimic din el: fără versuri aici.
      Singura excepție e linkul scurt #c=ABC234 al lui „Trimite”: pagina
      arată codul programului (nu e secret, stă și în mesaj), ca să-l tasteze
-     cine are o aplicație care nu citește #c=.
+     cine are o aplicație care nu citește #c=. Cu semnul ?s, linkul scurt e
+     al unei singure cântări (ADR-0067), iar codul nu se arată.
      Același drum poartă și codul QR al cărții bisericii (#b=..., ADR-0038):
      adresa cărții e un secret, deci nici ea nu se afișează.
      Logica stă în link.js (CSP-ul nu permite scripturi inline noi). -->
@@ -21,7 +22,7 @@
 <link rel="icon" href="../assets/icon.png">
 <link rel="apple-touch-icon" href="../assets/icon.png">
 <link rel="stylesheet" href="../assets/style.css?v=24">
-<script src="link.js?v=4" defer></script>
+<script src="link.js?v=5" defer></script>
 </head>
 <body>
 
@@ -41,8 +42,9 @@
     <img class="hero-icon" src="../assets/icon.png" alt="Iconița aplicației Cântări de Laudă" width="76" height="76">
     <h1>Cântări de Laudă</h1>
 
-    <!-- Unul din cele patru blocuri îl arată link.js, după fragment. Fără
-         JavaScript rămân ascunse toate și se văd doar magazinele. -->
+    <!-- Unul din cele cinci blocuri îl arată link.js, după fragment și, la
+         o cântare, după „?s”. Fără JavaScript rămân ascunse toate și se văd
+         doar magazinele. -->
     <div id="cu-link" hidden>
       <p class="lead">Cineva ți-a trimis o cântare sau un program din aplicație.</p>
       <div class="hero-actions">
@@ -88,6 +90,19 @@
         instalată pe acest telefon sau e prea veche. O găsești gratuit mai
         jos. Cu aplicația instalată, intră în Programe › Introdu un cod și
         tastează codul de mai sus; programul vine de pe internet.
+      </p>
+    </div>
+
+    <!-- Linkul scurt al unei cântări (?s#c=ABC234, ADR-0067), fără cod:
+         tastat în aplicație, ar deschide un program. -->
+    <div id="cu-cantare" hidden>
+      <p class="lead">Cineva ți-a trimis o cântare din aplicație.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="deschide-cantare" href="../">Deschide în aplicație</a>
+      </div>
+      <p class="hero-note">
+        Nu se deschide? Instalează sau actualizează aplicația, gratuit, apoi
+        atinge din nou linkul.
       </p>
     </div>
 
