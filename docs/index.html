@@ -35,20 +35,28 @@
 <p class="meta">
   Aplicația: <strong>Cântări de Laudă</strong> (Praise Songs), <code>com.worship.worship_book</code><br>
   Operator: Timotei Sorin Petre, persoană fizică · Contact: <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a><br>
-  Ultima actualizare: 2026-12-24 · <a href="#english">English version below</a>
+  Ultima actualizare: 2026-12-25 · <a href="#english">English version below</a>
 </p>
 
 <div class="card">
 <h2>Pe scurt</h2>
-<p><strong>Fără cont, Cântări de Laudă nu trimite nimic din care să fii recunoscut, cu
-patru excepții:</strong> când deschizi un program partajat de altcineva, trimite numele pe
-care l-ai ales în aplicație și un identificator anonim (și, dacă îl dai, răspunsul tău „Vin” sau „Nu pot”), ca liderul să te vadă în echipă; când alegi să partajezi chiar tu un program, pleacă și el cu numele ales și un identificator anonim (vezi „Programele partajate”); când raportezi o greșeală într-o cântare din catalog, trimite raportul cu un identificator anonim, fără numele tău; iar când ne scrii din Setări &gt; Feedback, trimite mesajul (și contactul, dacă alegi să-l adaugi) cu un identificator anonim, fără numele tău. Separat, pagina liderului (<code>cantari.ontagonal.app/lider</code>), când o folosești, creează un identificator anonim al browserului, pe care proprietarul programului îl face co-lider din aplicație. Ca orice aplicație care folosește internetul,
-cererile ei tehnice (cărțile de cântări, verificarea versiunii noi) ajung la serverele
-respective cu adresa IP a telefonului. Contul e opțional; cu el, ce scrie la „Ce se
-sincronizează cu contul” se păstrează privat în cont. Rapoartele de eroare
-pleacă doar dacă le pornești (cu excepția trimiterii de o singură dată pe iPhone
-și iPad, vezi „Rapoartele de eroare”). Fără analytics, fără reclame, fără
-tracking.</p>
+<p><strong>Fără cont, Cântări de Laudă nu trimite nimic din care să fii recunoscut, cu cinci
+  excepții:</strong> când deschizi un program partajat de altcineva, trimite numele pe care
+  l-ai ales în aplicație și un identificator anonim (și, dacă îl dai, răspunsul tău „Vin” sau
+  „Nu pot”), ca liderul să te vadă în echipă; când alegi să partajezi chiar tu un program,
+  pleacă și el cu numele ales și un identificator anonim (vezi „Programele partajate”); când
+  trimiți o cântare cu link scurt, pleacă titlul și textul ei cu un identificator anonim, fără
+  numele tău; când raportezi o greșeală într-o cântare din catalog, trimite raportul cu un
+  identificator anonim, fără numele tău; iar când ne scrii din Setări &gt; Feedback, trimite
+  mesajul (și contactul, dacă alegi să-l adaugi) cu un identificator anonim, fără numele tău.
+  Separat, pagina liderului (<code>cantari.ontagonal.app/lider</code>), când o folosești,
+  creează un identificator anonim al browserului, pe care proprietarul programului îl face
+  co-lider din aplicație. Ca orice aplicație care folosește internetul, cererile ei tehnice
+  (cărțile de cântări, verificarea versiunii noi) ajung la serverele respective cu adresa IP a
+  telefonului. Contul e opțional; cu el, ce scrie la „Ce se sincronizează cu contul” se
+  păstrează privat în cont. Rapoartele de eroare pleacă doar dacă le pornești (cu excepția
+  trimiterii de o singură dată pe iPhone și iPad, vezi „Rapoartele de eroare”). Fără
+  analytics, fără reclame, fără tracking.</p>
 </div>
 
 <h2>Cine răspunde</h2>
@@ -72,10 +80,14 @@ scrie la <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a>.</p>
   <li>Când partajezi chiar tu un program fără cont (din versiunea 1.23.0), aplicația îți
   cere același nume, creează același identificator anonim (sau îl folosește pe cel pe care
   îl are deja) și ține programul sub el, cum scrie la „Programele partajate”.</li>
-  <li>A treia excepție e raportul unei greșeli, trimis doar dacă vrei, descris la
-  „Raportarea unei greșeli dintr-o cântare din catalog”; a patra, mesajul trimis doar dacă vrei din Setări &gt; Feedback, descris la „Mesajele de feedback”. Rapoartele de eroare pleacă doar
-  dacă le pornești (cu excepția trimiterii de o singură dată pe iPhone și iPad, vezi
-  „Rapoartele de eroare”). Nimic altceva despre tine nu se încarcă.</li>
+  <li>Când trimiți o cântare cu link scurt (din versiunea 1.34.0), aplicația creează același
+  identificator anonim (sau îl folosește pe cel pe care îl are deja), fără să-ți ceară numele,
+  și urcă titlul și textul cântării, cum scrie la „Programele partajate”.</li>
+  <li>A patra excepție e raportul unei greșeli, trimis doar dacă vrei, descris la „Raportarea unei
+  greșeli dintr-o cântare din catalog”; a cincea, mesajul trimis doar dacă vrei din Setări
+  &gt; Feedback, descris la „Mesajele de feedback”. Rapoartele de eroare pleacă doar dacă le
+  pornești (cu excepția trimiterii de o singură dată pe iPhone și iPad, vezi „Rapoartele de
+  eroare”). Nimic altceva despre tine nu se încarcă.</li>
 </ul>
 
 <h2>Cereri tehnice, cu sau fără cont</h2>
@@ -146,15 +158,21 @@ jurnalele lui, după politica lui:</p>
   închisă din Google Play, ajung doar la noi, privat, în Play Console). Aplicația nu află
   dacă ai evaluat-o și nici ce ai scris; pe telefon ține doar două date, prima ei
   verificare și ultima cerere.</li>
-  <li><strong>App Check:</strong> fiecare cerere din aplicație către Firebase (contul, programele partajate, rapoartele de greșeală, mesajele de feedback) poartă o dovadă că vine din aplicația adevărată,
-  obținută pe telefon de la Google Play Integrity (Android) sau Apple App Attest (iPhone,
-  iPad). Nu conține nume și nici date din cont; apără de abuz programele partajate, rapoartele și mesajele de feedback. Un browser n-are o asemenea dovadă, deci pagina liderului nu are App Check.</li>
-  <li><strong>Linkurile pe care le trimiți:</strong> o cântare sau un program trimise ca
-  link deschid pagina <code>cantari.ontagonal.app</code> pentru cine le atinge. Cântarea
-  sau programul stau în partea linkului de după „#”, pe care browserul n-o trimite
-  serverului. Pagina e găzduită de Cloudflare, care, ca persoană împuternicită, păstrează
-  jurnale tehnice cu adresa IP a vizitatorilor; site-ul nu folosește cookies sau
-  analytics și ține minte în stocarea locală a browserului doar tema aleasă.</li>
+  <li><strong>App Check:</strong> fiecare cerere din aplicație către Firebase (contul, programele
+  partajate, cântările trimise cu link scurt, rapoartele de greșeală, mesajele de feedback)
+  poartă o dovadă că vine din aplicația adevărată, obținută pe telefon de la Google Play
+  Integrity (Android) sau Apple App Attest (iPhone, iPad). Nu conține nume și nici date din
+  cont; apără de abuz programele partajate, cântările trimise cu link scurt, rapoartele și
+  mesajele de feedback. Un browser n-are o asemenea dovadă, deci pagina liderului nu are App
+  Check.</li>
+  <li><strong>Linkurile pe care le trimiți:</strong> o cântare sau un program trimise ca link
+  deschid pagina <code>cantari.ontagonal.app</code> pentru cine le atinge. Ce poartă linkul
+  (cântarea, programul sau doar codul lor) stă în partea de după „#”, pe care browserul n-o
+  trimite serverului. Un link scurt poartă doar codul: programul sau cântarea le citește
+  aplicația din Firebase, cum scrie la „Programele partajate”. Pagina e găzduită de
+  Cloudflare, care, ca persoană împuternicită, păstrează jurnale tehnice cu adresa IP a
+  vizitatorilor; site-ul nu folosește cookies sau analytics și ține minte în stocarea locală a
+  browserului doar tema aleasă.</li>
   <li><strong>Pagina liderului:</strong> <code>cantari.ontagonal.app/lider</code>
   ține sesiunea în stocarea browserului (sessionStorage), nu în cookies, doar cât e
   deschisă fila, ține minte în stocarea locală a browserului (localStorage) doar
@@ -181,18 +199,21 @@ citi:</p>
   tempoul, numele dat cântării pentru echipă);</li>
   <li>istoricul cântărilor deschise: cel mult ultimele 500 de deschideri, cu data și ora,
   și de câte ori ai deschis fiecare cântare;</li>
+  <li>lista linkurilor de cântări trimise: codul și titlul fiecăreia, ca să le poți opri de pe
+  orice telefon;</li>
   <li>poza de profil, dacă alegi una: un JPEG mic (256 de pixeli), ales prin selectorul
   de poze al sistemului, fără acces la galeria ta.</li>
 </ul>
 <p><strong>Rămân doar pe telefon:</strong> lista „Echipa de închinare” (numele și rolurile
-obișnuite pe care le ții în aplicație), partiturile PDF adăugate de tine, cărțile
-descărcate, căutările (textul scris de tine ajunge la un site doar dacă atingi un buton
-care caută acolo, vezi „Microfonul, camera și linkurile”) și setările aplicației, inclusiv ecranul pe care îl alegi pentru
-urmărirea liderului (acorduri sau versuri, din versiunea 1.19.0), linkul grupului de
-WhatsApp al echipei, pe care îl salvezi în Programe (pleacă de pe telefon doar într-un
-program pe care îl partajezi cu el, vezi „Programele partajate”) și mementourile pe care
-le pornești. Fără cont, și numele
-ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
+  obișnuite pe care le ții în aplicație), partiturile PDF adăugate de tine, cărțile
+  descărcate, căutările (textul scris de tine ajunge la un site doar dacă atingi un buton care
+  caută acolo, vezi „Microfonul, camera și linkurile”) și setările aplicației, inclusiv
+  ecranul pe care îl alegi pentru urmărirea liderului (acorduri sau versuri, din versiunea
+  1.19.0), linkul grupului de WhatsApp al echipei, pe care îl salvezi în Programe (pleacă de
+  pe telefon doar într-un program pe care îl partajezi cu el, vezi „Programele partajate”) și
+  mementourile pe care le pornești. Fără cont, și numele ales stă pe telefon până când
+  deschizi un program partajat de altcineva, iar lista linkurilor de cântări trimise (codul și
+  titlul fiecăreia) stă doar pe telefon.</p>
 
 <h2>Programele partajate</h2>
 <ul>
@@ -207,6 +228,17 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
   sau schimbi telefonul, nu-l mai poți opri sau schimba din aplicație (aplicația îți spune
   asta la prima partajare). Scrie-ne și îl scoatem noi. Dacă îți faci un cont nou în
   aplicație, identificatorul devine acel cont, iar programul rămâne al tău.</li>
+  <li><strong>Cântarea trimisă cu link scurt (din versiunea 1.34.0):</strong> titlul și textul ei
+  devin lizibile pentru oricine are linkul, sub identificatorul contului tău sau cel anonim,
+  fără numele tău, fără notițe și fără reglaje. Linkul merge un an de la ultima trimitere și
+  îl oprești oricând din Cont → Linkuri de cântări trimise. Textele din «Laudele Domnului», de
+  pe cantaricrestine.ro și din colecția bisericii nu primesc link scurt: când trimiți o
+  asemenea cântare, pleacă linkul lung, care nu trece prin serverul nostru. Fără cont, linkul
+  e legat de telefon, ca un program partajat fără cont, iar identificatorul e același cu cel
+  din programele pe care le deschizi sau le partajezi și din rapoartele și mesajele pe care ni
+  le trimiți. Cine îl deschide cu o versiune mai veche de 1.33.0 îl vede ca program de o
+  cântare și poate apărea în lista lui de echipă, cum scrie mai jos. Ce scrie aici despre
+  rezervarea codului și despre un program scos după o notificare e valabil și pentru ea.</li>
   <li><strong>Data și grupul de WhatsApp ale unui program:</strong> data și ora le pun
   sau le schimbă liderul și co-liderii (și din pagina liderului) și rămân în program cât
   e partajat. Linkul grupului îl adaugă doar liderul: dacă ți-ai salvat în Programe
@@ -240,27 +272,40 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
   program scos după o notificare, rezervarea păstrează și un semn că a fost
   scos, ca să nu mai poată fi publicat din nou sub acel cod. La un program șters după ce
   partajarea lui s-a oprit singură, păstrează ora ștergerii, din același motiv.</li>
-  <li><strong>Oamenii dintr-un program partajat:</strong> când deschizi un program
-  partajat, lista echipei lui păstrează numele tău, momentul ultimei deschideri și, dacă
-  îl dai, răspunsul tău „Vin” sau „Nu pot” pentru programul acela, și te
-  arată „online” pentru scurt timp după aceea. Cu cont, numele e numele afișat al contului
-  (sau, dacă nu ai unul, eticheta generică „worship team”; versiunile de până la 1.15
-  foloseau partea din fața lui „@” din email). Fără cont, e numele ales în aplicație,
-  păstrat lângă identificatorul anonim pe care aplicația îl creează prima dată când
-  deschizi un program partajat de altcineva (sau lângă cel creat deja pentru un raport de greșeală sau un mesaj de feedback). Lista o văd doar liderul programului și co-liderii numiți de el, cu o excepție
-  îngustă: dacă programul a fost oprit dintr-o versiune a aplicației mai veche de 1.16, ce
-  a rămas din listă o poate citi oricine are codul, până o șterge curățenia noastră
-  lunară. Răspunsul arată dacă vii la slujba de la data programului, deci poate arăta că faci parte dintr-o comunitate religioasă. De aceea îl trimitem doar cu acordul tău explicit (GDPR art. 9 alin. 2 lit. a), cerut la primul răspuns dat programelor unui lider; acordul îl retragi oricând din Setări, iar odată cu el se șterg răspunsurile tale din programele urmărite pe telefon și din cele la care ai răspuns de pe el; acordul dat pe alt telefon se retrage de acolo. E legat de data aceea: dacă data se mută, răspunsul vechi nu mai contează. Îl poți schimba până la începutul programului și retrage oricând; la mai mult de o zi după slujbă, telefonul tău îl șterge singur la prima deschidere a programului, la fel după ce liderul te face co-lider; dacă ești blocat în program, retragerea lui (de tine sau de telefon) șterge toată intrarea ta; altfel rămâne cât intrarea ta (vezi „Cât păstrăm datele”). Intrarea ta se șterge după 90 de zile de la ultima ta deschidere (o șterge aplicația liderului, la prima lui deschidere a programului după acest termen, sau curățenia noastră lunară), când liderul oprește partajarea sau
-  când își șterge contul; ne poți cere oricând pe email s-o ștergem.</li>
+  <li><strong>Oamenii dintr-un program partajat:</strong> când deschizi un program partajat, lista
+  echipei lui păstrează numele tău, momentul ultimei deschideri și, dacă îl dai, răspunsul tău
+  „Vin” sau „Nu pot” pentru programul acela, și te arată „online” pentru scurt timp după
+  aceea. Cu cont, numele e numele afișat al contului (sau, dacă nu ai unul, eticheta generică
+  „worship team”; versiunile de până la 1.15 foloseau partea din fața lui „@” din email). Fără
+  cont, e numele ales în aplicație, păstrat lângă identificatorul anonim pe care aplicația îl
+  creează prima dată când deschizi un program partajat de altcineva (sau lângă cel creat deja
+  pentru un raport de greșeală, un mesaj de feedback sau o cântare trimisă cu link scurt).
+  Lista o văd doar liderul programului și co-liderii numiți de el, cu o excepție îngustă: dacă
+  programul a fost oprit dintr-o versiune a aplicației mai veche de 1.16, ce a rămas din listă
+  o poate citi oricine are codul, până o șterge curățenia noastră lunară. Răspunsul arată dacă
+  vii la slujba de la data programului, deci poate arăta că faci parte dintr-o comunitate
+  religioasă. De aceea îl trimitem doar cu acordul tău explicit (GDPR art. 9 alin. 2 lit. a),
+  cerut la primul răspuns dat programelor unui lider; acordul îl retragi oricând din Setări,
+  iar odată cu el se șterg răspunsurile tale din programele urmărite pe telefon și din cele la
+  care ai răspuns de pe el; acordul dat pe alt telefon se retrage de acolo. E legat de data
+  aceea: dacă data se mută, răspunsul vechi nu mai contează. Îl poți schimba până la începutul
+  programului și retrage oricând; la mai mult de o zi după slujbă, telefonul tău îl șterge
+  singur la prima deschidere a programului, la fel după ce liderul te face co-lider; dacă ești
+  blocat în program, retragerea lui (de tine sau de telefon) șterge toată intrarea ta; altfel
+  rămâne cât intrarea ta (vezi „Cât păstrăm datele”). Intrarea ta se șterge după 90 de zile de
+  la ultima ta deschidere (o șterge aplicația liderului, la prima lui deschidere a programului
+  după acest termen, sau curățenia noastră lunară), când liderul oprește partajarea sau când
+  își șterge contul; ne poți cere oricând pe email s-o ștergem.</li>
   <li><strong>Co-liderii:</strong> liderul te poate face co-lider cu sau fără cont. Un
   co-lider e păstrat în programul partajat doar ca identificator intern al contului, fără
   nume. Fără cont, rolul e legat de identificatorul anonim, care se pierde dacă
   dezinstalezi aplicația sau îi ștergi datele, ori dacă intri într-un cont care există
   deja (aplicația te anunță înainte). Dacă îți faci mai târziu un cont nou în aplicație,
   identificatorul anonim devine acel cont, deci rolul și numele ales rămân.</li>
-  <li><strong>Propunerile:</strong> o cântare pe care o propui în programul altcuiva
-  poartă numele tău afișat (fără cont, numele ales) și poate fi citită de oricine are
-  codul, până când aplicația liderului o preia; după aceea rămâne doar cântarea.</li>
+  <li><strong>Propunerile:</strong> o cântare pe care o propui în programul altcuiva poartă numele
+  tău afișat (fără cont, numele ales) și poate fi citită de oricine are codul, până când
+  liderul sau un co-lider o aprobă ori o respinge (până la versiunea 1.33.0, până când
+  aplicația liderului o preia singură); aprobată, rămâne doar cântarea.</li>
   <li><strong>Blocarea:</strong> liderul sau un co-lider te poate bloca în programul
   lui; nu mai poți propune cântări în el și nu mai apari în lista echipei lui.
   Identificatorul tău intern (al contului sau cel anonim), fără nume, rămâne în programul
@@ -313,19 +358,41 @@ ales stă pe telefon până când deschizi un program partajat de altcineva.</p>
 </ul>
 
 <h2>Raportarea unei greșeli dintr-o cântare din catalog</h2>
-<p>Intrarea „Raportează o greșeală” din meniul unei cântări din catalog (din 1.7.0) ne
-trimite un raport, ca să corectăm cântarea în catalogul pe care îl descarcă toată lumea.
-Conține doar: ce cântare (identificatorul ei din catalog și, când le are, cartea și
-numărul), ce e greșit (versurile, acordurile, titlul sau autorul, altceva), textul pe care
-îl scrii (opțional, cel mult 500 de caractere), versiunea aplicației, data și un
-identificator. Cu cont, e identificatorul contului tău. Fără cont, e identificatorul anonim
-pe care aplicația îl folosește deja dacă ți-ai dat numele ca să deschizi sau să partajezi un program ori ca să răspunzi „Vin” sau „Nu pot” (legat acolo de acest nume), altfel unul creat pentru raport (Firebase Authentication, fără email, parolă sau nume); dacă mai târziu deschizi sau partajezi un program ori răspunzi „Vin” sau „Nu pot” și îți dai numele, același identificator e folosit și acolo. Raportul în sine
-nu conține email, nume sau date despre dispozitiv. Te rugăm să nu scrii date personale în
-text. Nimeni nu poate citi rapoartele din aplicație, nici tu; le citește doar
-dezvoltatorul. Un identificator poate trimite un singur raport pentru o cântare.</p>
+<p>Intrarea „Raportează o greșeală” din meniul unei cântări din catalog (din 1.7.0) ne trimite
+  un raport, ca să corectăm cântarea în catalogul pe care îl descarcă toată lumea. Conține
+  doar: ce cântare (identificatorul ei din catalog și, când le are, cartea și numărul), ce e
+  greșit (versurile, acordurile, titlul sau autorul, altceva), textul pe care îl scrii
+  (opțional, cel mult 500 de caractere), versiunea aplicației, data și un identificator. Cu
+  cont, e identificatorul contului tău. Fără cont, e identificatorul anonim pe care aplicația
+  îl folosește deja dacă ți-ai dat numele ca să deschizi sau să partajezi un program ori ca să
+  răspunzi „Vin” sau „Nu pot” (legat acolo de acest nume) sau dacă ai trimis o cântare cu link
+  scurt, altfel unul creat pentru raport (Firebase Authentication, fără email, parolă sau
+  nume); dacă mai târziu deschizi sau partajezi un program ori răspunzi „Vin” sau „Nu pot” și
+  îți dai numele, același identificator e folosit și acolo. Raportul în sine nu conține email,
+  nume sau date despre dispozitiv. Te rugăm să nu scrii date personale în text. Nimeni nu
+  poate citi rapoartele din aplicație, nici tu; le citește doar dezvoltatorul. Un
+  identificator poate trimite un singur raport pentru o cântare.</p>
 
 <h2>Mesajele de feedback</h2>
-<p>Setări &gt; Feedback (din versiunea 1.28.0) ne trimite mesajul pe care îl scrii acolo, fără să ai nevoie de o aplicație de poștă. Conține doar: mesajul tău (cel mult 2000 de caractere), un email sau un număr de telefon doar dacă alegi să-l scrii, ca să-ți putem răspunde (opțional; mesajul ajunge și fără el), versiunea aplicației, platforma (Android sau iOS), limba aplicației, data și un identificator, ales ca la raportul unei greșeli: cu cont, al contului tău; fără cont, identificatorul anonim pe care aplicația îl folosește deja dacă ți-ai dat numele ca să deschizi sau să partajezi un program ori ca să răspunzi „Vin” sau „Nu pot” (legat acolo de acest nume), altfel unul creat pentru mesaj (Firebase Authentication, fără email, parolă sau nume); dacă mai târziu deschizi sau partajezi un program ori răspunzi „Vin” sau „Nu pot” și îți dai numele, același identificator e folosit și acolo. Mesajul în sine nu conține nume și nici date despre dispozitiv. Te rugăm să nu scrii alte date personale în mesaj. Nimeni nu poate citi mesajele din aplicație, nici tu; le citește doar dezvoltatorul. Contactul îl folosim doar ca să răspundem la acel mesaj, pe canalul pe care ni l-ai lăsat: la un email, pe email; la un număr de telefon, prin SMS sau apel (prin operatorul de telefonie) sau pe WhatsApp. Pe WhatsApp, numărul și mesajele trec prin WhatsApp (Meta Platforms Ireland Ltd.), sub termenii și politica de confidențialitate a WhatsApp (vezi „Cine primește datele” și „Cât păstrăm datele”). Un identificator poate trimite trei mesaje pe zi. Ne poți scrie în continuare și pe email, din același ecran.</p>
+<p>Setări &gt; Feedback (din versiunea 1.28.0) ne trimite mesajul pe care îl scrii acolo, fără
+  să ai nevoie de o aplicație de poștă. Conține doar: mesajul tău (cel mult 2000 de
+  caractere), un email sau un număr de telefon doar dacă alegi să-l scrii, ca să-ți putem
+  răspunde (opțional; mesajul ajunge și fără el), versiunea aplicației, platforma (Android sau
+  iOS), limba aplicației, data și un identificator, ales ca la raportul unei greșeli: cu cont,
+  al contului tău; fără cont, identificatorul anonim pe care aplicația îl folosește deja dacă
+  ți-ai dat numele ca să deschizi sau să partajezi un program ori ca să răspunzi „Vin” sau „Nu
+  pot” (legat acolo de acest nume) sau dacă ai trimis o cântare cu link scurt, altfel unul
+  creat pentru mesaj (Firebase Authentication, fără email, parolă sau nume); dacă mai târziu
+  deschizi sau partajezi un program ori răspunzi „Vin” sau „Nu pot” și îți dai numele, același
+  identificator e folosit și acolo. Mesajul în sine nu conține nume și nici date despre
+  dispozitiv. Te rugăm să nu scrii alte date personale în mesaj. Nimeni nu poate citi mesajele
+  din aplicație, nici tu; le citește doar dezvoltatorul. Contactul îl folosim doar ca să
+  răspundem la acel mesaj, pe canalul pe care ni l-ai lăsat: la un email, pe email; la un
+  număr de telefon, prin SMS sau apel (prin operatorul de telefonie) sau pe WhatsApp. Pe
+  WhatsApp, numărul și mesajele trec prin WhatsApp (Meta Platforms Ireland Ltd.), sub termenii
+  și politica de confidențialitate a WhatsApp (vezi „Cine primește datele” și „Cât păstrăm
+  datele”). Un identificator poate trimite trei mesaje pe zi. Ne poți scrie în continuare și
+  pe email, din același ecran.</p>
 
 <h2>Rapoartele de eroare</h2>
 <p>Din versiunea 1.16, rapoartele de eroare sunt oprite până le pornești tu, din Setări
@@ -395,11 +462,12 @@ de partajare” pe Android).</p>
 
 <h2>Cine primește datele</h2>
 <ul>
-  <li><strong>Google (Firebase)</strong>, ca persoană împuternicită, după termenii Firebase
-  de prelucrare a datelor: Firebase Authentication (conturile și identificatorii anonimi, inclusiv cel al paginii liderului),
-  Cloud Firestore (datele sincronizate, programele partajate, rapoartele și mesajele de feedback; regiune UE),
-  Crashlytics (doar dacă îl pornești, cu excepția trimiterii de o singură dată
-  pe iPhone și iPad, vezi „Rapoartele de eroare”) și App Check.</li>
+  <li><strong>Google (Firebase)</strong>, ca persoană împuternicită, după termenii Firebase de
+  prelucrare a datelor: Firebase Authentication (conturile și identificatorii anonimi,
+  inclusiv cel al paginii liderului), Cloud Firestore (datele sincronizate, programele
+  partajate, cântările trimise cu link scurt, rapoartele și mesajele de feedback; regiune UE),
+  Crashlytics (doar dacă îl pornești, cu excepția trimiterii de o singură dată pe iPhone și
+  iPad, vezi „Rapoartele de eroare”) și App Check.</li>
   <li><strong>Google și Apple, când intri cu ele:</strong> te autentifică în calitate de
   operatori proprii, după politicile lor, și trimit emailul și numele tău la Firebase
   Authentication. Cu Sign in with Apple îți poți ascunde emailul; atunci primim doar o
@@ -409,15 +477,14 @@ de partajare” pe Android).</p>
   <li><strong>GitHub, App Store și Google Play:</strong> cererile tehnice de mai
   sus și, pentru notificările despre conținut, GitHub găzduiește și jurnalul de
   la „Contact”, fără nume sau adrese.</li>
-  <li><strong>Google (Gmail), când ne scrii pe email:</strong> mesajul (cu versiunea
-  aplicației, pe care aplicația o completează când folosești „Scrie un email”), adresa și
-  numele pe
-  care ni-l dai stau în contul Gmail al dezvoltatorului. Tot acolo ajunge și adresa
-  contului tău, dacă îți scriem fiindcă un program partajat de tine a fost scos (vezi
-  „Contact”).</li>
+  <li><strong>Google (Gmail), când ne scrii pe email:</strong> mesajul (cu versiunea aplicației,
+  pe care aplicația o completează când folosești „Scrie un email”), adresa și numele pe care
+  ni-l dai stau în contul Gmail al dezvoltatorului. Tot acolo ajunge și adresa contului tău,
+  dacă îți scriem fiindcă un program partajat de tine sau o cântare trimisă de tine cu link
+  scurt a fost scoasă (vezi „Contact”).</li>
   <li><strong>Operatorul de telefonie și WhatsApp, când răspundem la un mesaj de feedback pe un număr de telefon:</strong> un SMS sau un apel trece prin operatorul de telefonie. Pe WhatsApp, numărul și mesajele trec prin WhatsApp (Meta Platforms Ireland Ltd.), sub termenii și politica de confidențialitate a WhatsApp. Conversațiile rămân pe telefonul dezvoltatorului și pot intra în copia lui de rezervă (iCloud sau Google).</li>
-  <li><strong>Oricine are codul unui program:</strong> ce partajează programul, cum scrie
-  la „Programele partajate”.</li>
+  <li><strong>Oricine are codul unui program sau linkul scurt al unei cântări:</strong> ce
+  partajează programul sau cântarea, cum scrie la „Programele partajate”.</li>
 </ul>
 <p>Nu vindem datele tale și nu le dăm nimănui altcuiva.</p>
 
@@ -436,10 +503,10 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
 
 <h2>Temeiurile legale (GDPR art. 6 și 9)</h2>
 <ul>
-  <li><strong>Executarea serviciului pe care îl ceri (art. 6 alin. 1 lit. b):</strong>
-  contul și sincronizarea lui, programele partajate, numele tău și răspunsul tău „Vin” sau
-  „Nu pot” în echipa unui program,
-  co-liderii (și din pagina liderului) și propunerile.</li>
+  <li><strong>Executarea serviciului pe care îl ceri (art. 6 alin. 1 lit. b):</strong> contul și
+  sincronizarea lui, programele partajate și cântările trimise cu link scurt, numele tău și
+  răspunsul tău „Vin” sau „Nu pot” în echipa unui program, co-liderii (și din pagina
+  liderului) și propunerile.</li>
   <li><strong>Interesul legitim (art. 6 alin. 1 lit. f):</strong> rapoartele de greșeală (corectarea catalogului), mesajele de feedback și emailurile pe care ni le scrii (răspunsul către tine și
   îmbunătățirea aplicației), App Check, rezervarea codului și blocarea (apărarea
   programelor partajate de abuz), copia unui program scos după o notificare (revenirea
@@ -481,8 +548,12 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
   programul îl mai văd doar el și co-liderii, iar liderul îl poate partaja din nou; se
   șterge la fel, la 30 de zile după ce partajarea lui s-a oprit singură, dacă nici nu s-a
   mai scris nimic în el de 30 de zile.</li>
-  <li><strong>Propunerile:</strong> până când aplicația liderului le preia; după aceea
-  rămâne în program doar cântarea.</li>
+  <li><strong>Cântările trimise cu link scurt:</strong> un an de la ultima trimitere, sau până
+  oprești linkul ori îți ștergi contul. După un an le mai poți citi doar tu, iar documentul se
+  șterge la 30 de zile după aceea. Rezervarea codului rămâne, ca la programe.</li>
+  <li><strong>Propunerile:</strong> până când liderul sau un co-lider le aprobă ori le respinge
+  (până la versiunea 1.33.0, până când aplicația liderului le preia); nehotărâte, cât există
+  programul partajat. Aprobată, în program rămâne doar cântarea.</li>
   <li><strong>Poziția prezentării:</strong> până când liderul închide prezentarea; dacă
   aplicația a fost oprită, până la prima deschidere a programului de către un editor după
   3 ore sau până la oprirea partajării. Niciun istoric.</li>
@@ -491,9 +562,10 @@ SEE; Google LLC e certificat în cadrul EU-U.S. Data Privacy Framework.</p>
   <li><strong>Rapoartele de greșeală:</strong> se șterg la 30 de zile după ce sunt
   rezolvate (corectura apare în catalog sau raportul e respins); orice raport mai vechi de 12 luni se șterge oricum.</li>
   <li><strong>Mesajele de feedback, cu contactul adăugat:</strong> se șterg la 30 de zile după ce sunt rezolvate (am răspuns sau le-am notat); orice mesaj mai vechi de 12 luni se șterge oricum. Dacă îți răspundem pe email, schimbul acela rămâne în Gmail, cum scrie la „Google (Gmail)”; dacă îți răspundem prin SMS, apel sau WhatsApp, mesajele și apelurile rămân pe telefonul dezvoltatorului (și în copia lui de rezervă) cât durează discuția, apoi cel mult 12 luni de la ultimul mesaj, ca emailurile.</li>
-  <li><strong>Identificatorii anonimi:</strong> unul nefolosit de 12 luni (aplicația nu
-  s-a conectat deloc cu el în acest timp) se șterge, împreună cu numele de pe el, afară
-  de unul care încă are un program partajat: rămâne până se șterge programul.</li>
+  <li><strong>Identificatorii anonimi:</strong> unul nefolosit de 12 luni (aplicația nu s-a
+  conectat deloc cu el în acest timp) se șterge, împreună cu numele de pe el, afară de unul
+  care încă are un program partajat sau o cântare trimisă cu link scurt: rămâne până se șterg
+  ele.</li>
   <li><strong>Pagina liderului:</strong> identificatorul ei, până apeși „Ieși”, care
   îl șterge; închiderea filei încheie sesiunea, dar nu îl șterge, iar unul nefolosit
   de 12 luni se șterge ca orice identificator anonim. Locul lui printre co-lideri,
@@ -540,33 +612,37 @@ sau la autoritatea din țara UE în care locuiești.</p>
 
 <h2>Ștergerea</h2>
 <ul>
-  <li><strong>Cu cont:</strong> ștergerea contului din aplicație (Cont → Șterge contul)
-  oprește programele pe care le partajezi (codurile lor nu mai funcționează, iar tot ce e
-  stocat în ele se șterge, afară de rezervarea codului de mai sus), îți scoate numele din
-  listele de echipă ale programelor pe care le-ai urmărit pe telefonul respectiv,
-  împreună cu propunerile tale încă nepreluate din ele și cu înregistrarea de poziție a
-  unei prezentări pe care o conduceai în ele, cere Google (și, pe iPhone și iPad, Apple) să retragă accesul aplicației la contul Google sau
-  Apple cu care ai intrat și elimină înregistrarea de autentificare și datele tale private
-  sincronizate. Ștergerea cere
-  internet și o autentificare recentă; aplicația te roagă să te autentifici din nou dacă e
-  nevoie. Intrările și propunerile din alte programe, deschise de pe alt dispozitiv, se
-  șterg cum scrie
-  la „Cât păstrăm datele”, sau le ștergem la cerere, pe email. Rapoartele de greșeală și mesajele de feedback trimise se șterg tot cum scrie acolo; la cerere, pe email, le ștergem mai devreme. Dacă
-  ți-ai făcut contul după ce ai folosit aplicația fără cont, ștergerea acoperă și
-  intrările de dinainte.</li>
-  <li><strong>Fără cont:</strong> Cont → Șterge datele mele din programe oprește întâi
-  partajarea programelor pe care le conduci fără cont, apoi îți scoate
-  intrările din listele de echipă ale programelor urmărite pe telefonul respectiv,
-  împreună cu propunerile tale încă nepreluate din ele și cu înregistrarea de poziție a
-  unei prezentări pe care o conduceai în ele, scoate numele de pe identificatorul anonim și șterge identificatorul. Dacă Firebase nu mai lasă
-  telefonul să-l șteargă (poate cere o autentificare recentă, pe care un identificator
-  anonim n-o poate da), în Firebase Authentication rămâne un identificator fără nume și
-  fără date, care nu mai duce la tine și se șterge după 12 luni de nefolosire. Numele ales
-  rămâne doar pe telefonul tău. Intrarea într-un cont care există deja scoate și ea întâi
-  aceste intrări și acest nume; cât conduci programe fără cont, aplicația nu te lasă să
-  intri într-un cont existent până nu le oprești partajarea (un cont nou le păstrează).
-  Intrările rămase (de pildă, deschise fără internet) se
-  șterg după 90 de zile, sau la cerere, pe email. Rapoartele de greșeală și mesajele de feedback trimise se șterg cum scrie la „Cât păstrăm datele”, sau mai devreme, la cerere, pe email; după ștergerea identificatorului nu mai duc la tine, decât prin contactul scris într-un mesaj de feedback.</li>
+  <li><strong>Cu cont:</strong> ștergerea contului din aplicație (Cont → Șterge contul) oprește
+  programele pe care le partajezi și linkurile cântărilor trimise (codurile lor nu mai
+  funcționează, iar tot ce e stocat în ele se șterge, afară de rezervarea codului de mai sus),
+  îți scoate numele din listele de echipă ale programelor pe care le-ai urmărit pe telefonul
+  respectiv, împreună cu propunerile tale care încă așteaptă în ele și cu înregistrarea de
+  poziție a unei prezentări pe care o conduceai în ele, cere Google (și, pe iPhone și iPad,
+  Apple) să retragă accesul aplicației la contul Google sau Apple cu care ai intrat și elimină
+  înregistrarea de autentificare și datele tale private sincronizate. Ștergerea cere internet
+  și o autentificare recentă; aplicația te roagă să te autentifici din nou dacă e nevoie.
+  Intrările și propunerile din alte programe, deschise de pe alt dispozitiv, se șterg cum
+  scrie la „Cât păstrăm datele”, sau le ștergem la cerere, pe email. Rapoartele de greșeală și
+  mesajele de feedback trimise se șterg tot cum scrie acolo; la cerere, pe email, le ștergem
+  mai devreme. Dacă ți-ai făcut contul după ce ai folosit aplicația fără cont, ștergerea
+  acoperă și intrările de dinainte. De pe un telefon cu o versiune mai veche de 1.34.0,
+  linkurile cântărilor rămân până expiră; scrie-ne și le oprim.</li>
+  <li><strong>Fără cont:</strong> Cont → Șterge datele mele din programe oprește întâi partajarea
+  programelor pe care le conduci fără cont și linkurile cântărilor trimise, apoi îți scoate
+  intrările din listele de echipă ale programelor urmărite pe telefonul respectiv, împreună cu
+  propunerile tale care încă așteaptă în ele și cu înregistrarea de poziție a unei prezentări
+  pe care o conduceai în ele, scoate numele de pe identificatorul anonim și șterge
+  identificatorul. Dacă Firebase nu mai lasă telefonul să-l șteargă (poate cere o
+  autentificare recentă, pe care un identificator anonim n-o poate da), în Firebase
+  Authentication rămâne un identificator fără nume și fără date, care nu mai duce la tine și
+  se șterge după 12 luni de nefolosire. Numele ales rămâne doar pe telefonul tău. Intrarea
+  într-un cont care există deja scoate și ea întâi aceste intrări și acest nume; cât conduci
+  programe sau ai linkuri de cântări fără cont, aplicația nu te lasă să intri într-un cont
+  existent până nu le oprești (un cont nou le păstrează). Intrările rămase (de pildă, deschise
+  fără internet) se șterg după 90 de zile, sau la cerere, pe email. Rapoartele de greșeală și
+  mesajele de feedback trimise se șterg cum scrie la „Cât păstrăm datele”, sau mai devreme, la
+  cerere, pe email; după ștergerea identificatorului nu mai duc la tine, decât prin contactul
+  scris într-un mesaj de feedback.</li>
 </ul>
 
 <h2 id="stergere">Cereri de ștergere a contului și a datelor</h2>
@@ -575,8 +651,8 @@ sau la autoritatea din țara UE în care locuiești.</p>
 <em>Cont → Șterge contul</em>.</p>
 <p>Dacă nu mai ai aplicația instalată, scrie la
 <a href="mailto:ontagonal@gmail.com?subject=%C8%98tergere%20cont%20C%C3%A2nt%C4%83ri%20de%20Laud%C4%83">ontagonal@gmail.com</a>
-de pe adresa cu care te-ai înregistrat și contul, datele private sincronizate și programele
-pe care le partajezi vor fi șterse în cel mult 30 de zile.</p>
+de pe adresa cu care te-ai înregistrat și contul, datele private sincronizate, programele pe
+care le partajezi și linkurile cântărilor trimise vor fi șterse în cel mult 30 de zile.</p>
 <p>Dacă ai intrat cu Apple și ți-ai ascuns emailul, noi știm doar o adresă privată de
 redirecționare, deci un mesaj de pe adresa ta reală nu ne duce la cont: trimite-ne în
 schimb adresa privată. O găsești pe iPhone în Setări, la contul tău Apple, la „Sign in with
@@ -588,14 +664,16 @@ numele ales și codurile programelor.</p>
 
 <h2>Copii</h2>
 <p>Aplicația nu se adresează copiilor și nu cere vârsta nimănui. Fără cont, în afară de
-cererile tehnice (vezi „Cereri tehnice, cu sau fără cont”), singurele date personale pe
-care le trimite sunt numele pe care îl alegi când deschizi un program partajat de
-altcineva sau partajezi chiar tu un program, cu un identificator anonim (iar când
-partajezi, și programul; într-un program pe care îl deschizi, răspunsul tău „Vin” sau
-„Nu pot”, dacă îl dai), rapoartele de greșeală pe care alegi să le trimiți,
-fără nume și fără email, mesajele de feedback pe care alegi să le trimiți, cu un email sau un telefon doar dacă îl scrii, și rapoartele de eroare, trimise doar dacă le pornești (cu
-excepția trimiterii de o singură dată pe iPhone și iPad, vezi „Rapoartele de eroare”). Cu
-cont, păstrează datele de la „Ce se sincronizează cu contul”.</p>
+  cererile tehnice (vezi „Cereri tehnice, cu sau fără cont”), singurele date personale pe care
+  le trimite sunt numele pe care îl alegi când deschizi un program partajat de altcineva sau
+  partajezi chiar tu un program, cu un identificator anonim (iar când partajezi, și programul;
+  într-un program pe care îl deschizi, răspunsul tău „Vin” sau „Nu pot”, dacă îl dai),
+  cântările pe care alegi să le trimiți cu link scurt, cu un identificator anonim, fără nume,
+  rapoartele de greșeală pe care alegi să le trimiți, fără nume și fără email, mesajele de
+  feedback pe care alegi să le trimiți, cu un email sau un telefon doar dacă îl scrii, și
+  rapoartele de eroare, trimise doar dacă le pornești (cu excepția trimiterii de o singură
+  dată pe iPhone și iPad, vezi „Rapoartele de eroare”). Cu cont, păstrează datele de la „Ce se
+  sincronizează cu contul”.</p>
 
 <h2>Conținutul bibliotecii</h2>
 <ul>
@@ -644,11 +722,11 @@ cu data primirii, obiectul (codul programului sau cântarea), ce am făcut, data
 o trimitere la conversația din Gmail, fără numele sau adresa ta, în depozitul privat de cod
 al dezvoltatorului, pe GitHub, cât e nevoie.</p>
 
-<p>Dacă un program partajat de tine e scos după o notificare sau o raportare, îți scriem
-motivul la adresa contului, din același cont Gmail, și cum poți contesta decizia. Jurnalul
-ține doar data acelui email și o trimitere la conversație, fără adresa ta. Fără cont nu
-avem o adresă la care să-ți scriem; ne poți scrie tu, cu codul programului, și îți
-răspundem cu motivul.</p>
+<p>Dacă un program partajat de tine sau o cântare trimisă de tine cu link scurt e scoasă după o
+  notificare sau o raportare, îți scriem motivul la adresa contului, din același cont Gmail,
+  și cum poți contesta decizia. Jurnalul ține doar data acelui email și o trimitere la
+  conversație, fără adresa ta. Fără cont nu avem o adresă la care să-ți scriem; ne poți scrie
+  tu, cu codul programului sau cu linkul cântării, și îți răspundem cu motivul.</p>
 
 <hr>
 
@@ -656,20 +734,28 @@ răspundem cu motivul.</p>
 <p class="meta">
   App: <strong>Praise Songs</strong> (Cântări de Laudă), <code>com.worship.worship_book</code><br>
   Controller: Timotei Sorin Petre, natural person · Contact: <a href="mailto:ontagonal@gmail.com">ontagonal@gmail.com</a><br>
-  Last updated: 2026-12-24
+  Last updated: 2026-12-25
 </p>
 
 <div class="card">
 <h2>Summary</h2>
-<p><strong>Without an account, Praise Songs sends nothing that identifies you, with four exceptions:</strong> when you open a setlist someone else shared with you, it sends the
-name you chose in the app and an anonymous identifier (and, if you give it, your answer on whether you are coming), so the leader can see you in the
-team; when you choose to share a setlist yourself, it goes out with the name you chose and
-an anonymous identifier too (see "Shared setlists"); when you report a mistake in a catalog song, it sends your report with an anonymous identifier, without your name; and when you send us a message from Settings &gt; Feedback, it sends the message (and the contact you choose to add) with an anonymous identifier, without your name. Separately, the leader's web page (<code>cantari.ontagonal.app/lider</code>), when you use it, creates an anonymous identifier of the browser, which the setlist's owner makes a co-leader from the app. Like any app that uses the internet, its
-technical requests (the song books, the check for a new version) reach those servers with
-your device's IP address. An account is optional; with one, the items listed under "What
-syncs with your account" are kept privately in it. Crash reports are sent only
-if you turn them on (except the one-time case on iPhone and iPad, see "Crash
-reports"). No analytics, no ads, no tracking.</p>
+<p><strong>Without an account, Praise Songs sends nothing that identifies you, with five
+  exceptions:</strong> when you open a setlist someone else shared with you, it sends the name
+  you chose in the app and an anonymous identifier (and, if you give it, your answer on
+  whether you are coming), so the leader can see you in the team; when you choose to share a
+  setlist yourself, it goes out with the name you chose and an anonymous identifier too (see
+  "Shared setlists"); when you send a song with a short link, its title and text go out with
+  an anonymous identifier, without your name; when you report a mistake in a catalog song, it
+  sends your report with an anonymous identifier, without your name; and when you send us a
+  message from Settings &gt; Feedback, it sends the message (and the contact you choose to
+  add) with an anonymous identifier, without your name. Separately, the leader's web page
+  (<code>cantari.ontagonal.app/lider</code>), when you use it, creates an anonymous identifier
+  of the browser, which the setlist's owner makes a co-leader from the app. Like any app that
+  uses the internet, its technical requests (the song books, the check for a new version)
+  reach those servers with your device's IP address. An account is optional; with one, the
+  items listed under "What syncs with your account" are kept privately in it. Crash reports
+  are sent only if you turn them on (except the one-time case on iPhone and iPad, see "Crash
+  reports"). No analytics, no ads, no tracking.</p>
 </div>
 
 <h2>Who is responsible</h2>
@@ -693,10 +779,14 @@ the app, a natural person. For anything about this policy or your data, write to
   <li>When you share a setlist yourself without an account (from version 1.23.0), the app
   asks for the same name, creates the same anonymous identifier (or uses the one it already
   has) and keeps the setlist under it, as described under "Shared setlists".</li>
-  <li>The third exception is a mistake report you choose to send, described under
-  "Reporting a mistake in a catalog song"; the fourth, a message you choose to send from Settings &gt; Feedback, described under "Feedback messages". Crash reports are sent only if you turn them on
-  (except the one-time case on iPhone and iPad, see "Crash reports"). Nothing else about you
-  is uploaded.</li>
+  <li>When you send a song with a short link (from version 1.34.0), the app creates the same
+  anonymous identifier (or uses the one it already has), without asking for your name, and
+  uploads the song's title and text, as described under "Shared setlists".</li>
+  <li>The fourth exception is a mistake report you choose to send, described under "Reporting a
+  mistake in a catalog song"; the fifth, a message you choose to send from Settings &gt;
+  Feedback, described under "Feedback messages". Crash reports are sent only if you turn them
+  on (except the one-time case on iPhone and iPad, see "Crash reports"). Nothing else about
+  you is uploaded.</li>
 </ul>
 
 <h2>Technical requests, with or without an account</h2>
@@ -765,15 +855,20 @@ under its own privacy policy:</p>
   testing, they reach only us, privately, in Play Console). The app does not learn whether
   you rated it or what you wrote; on your phone it keeps only two dates, its first check
   and its last request.</li>
-  <li><strong>App Check:</strong> every request from the app to Firebase (account, shared setlists, mistake reports, feedback messages) carries a proof that it comes from the real app, obtained on your
-  device from Google Play Integrity (Android) or Apple App Attest (iPhone, iPad). It
-  carries no name and no account data; it protects the shared setlists, the reports and the feedback messages from abuse. A browser has no such proof, so the leader's web page has no App Check.</li>
+  <li><strong>App Check:</strong> every request from the app to Firebase (account, shared
+  setlists, songs sent with a short link, mistake reports, feedback messages) carries a proof
+  that it comes from the real app, obtained on your device from Google Play Integrity
+  (Android) or Apple App Attest (iPhone, iPad). It carries no name and no account data; it
+  protects the shared setlists, the songs sent with a short link, the reports and the feedback
+  messages from abuse. A browser has no such proof, so the leader's web page has no App Check.</li>
   <li><strong>Links you send:</strong> a song or setlist sent as a link opens the page
-  <code>cantari.ontagonal.app</code> for whoever taps it. The song or setlist travels in
-  the part of the link after "#", which the browser does not send to the server. The page
-  is hosted by Cloudflare, which, as our processor, keeps technical logs with the IP
-  address of visitors; the site uses no cookies or analytics and remembers in the browser's
-  local storage only the theme you chose.</li>
+  <code>cantari.ontagonal.app</code> for whoever taps it. What the link carries (the song, the
+  setlist or just their code) travels in the part after "#", which the browser does not send
+  to the server. A short link carries only the code: the app reads the setlist or the song
+  from Firebase, as described under "Shared setlists". The page is hosted by Cloudflare,
+  which, as our processor, keeps technical logs with the IP address of visitors; the site uses
+  no cookies or analytics and remembers in the browser's local storage only the theme you
+  chose.</li>
   <li><strong>The leader's web page:</strong>
   <code>cantari.ontagonal.app/lider</code> keeps its session in the browser's
   session storage (sessionStorage), not in cookies, only while the tab is open, remembers in
@@ -800,17 +895,20 @@ and follow you to your other devices. Nobody else can read them:</p>
   tempo, the name you give a song for your team);</li>
   <li>the history of the songs you opened: up to the last 500 openings, with date and
   time, and how many times you opened each song;</li>
+  <li>the list of song links you sent: each one's code and title, so you can stop them from any
+  phone;</li>
   <li>your profile photo, if you choose one: a small JPEG (256 pixels), picked through the
   system photo picker, without access to your photo library.</li>
 </ul>
 <p><strong>Stays only on your phone:</strong> the "Worship team" list (the names and usual
-roles you keep in the app), the sheet music PDFs you add, the downloaded books, your
-searches (the text you type reaches a website only if you tap a button that searches
-there, see "Microphone, camera and links") and the app's settings, including the screen you choose for following the
-leader (chords or lyrics, from version 1.19.0), the link of your team's WhatsApp group
-that you save in Setlists (it leaves the phone only in a setlist you share with it, see
-"Shared setlists") and the reminders you turn on. Without an account, the name you chose
-also stays on your phone until you open a setlist someone else shared.</p>
+  roles you keep in the app), the sheet music PDFs you add, the downloaded books, your
+  searches (the text you type reaches a website only if you tap a button that searches there,
+  see "Microphone, camera and links") and the app's settings, including the screen you choose
+  for following the leader (chords or lyrics, from version 1.19.0), the link of your team's
+  WhatsApp group that you save in Setlists (it leaves the phone only in a setlist you share
+  with it, see "Shared setlists") and the reminders you turn on. Without an account, the name
+  you chose also stays on your phone until you open a setlist someone else shared, and the
+  list of song links you sent (each one's code and title) stays only on your phone.</p>
 
 <h2>Shared setlists</h2>
 <ul>
@@ -826,6 +924,17 @@ also stays on your phone until you open a setlist someone else shared.</p>
   (the app tells you the first time you share). Write to us and we take it down. If you
   create a new account in the app, the identifier becomes that account and the setlist
   stays yours.</li>
+  <li><strong>A song sent with a short link (from version 1.34.0):</strong> its title and text
+  become readable by anyone who has the link, under your account's identifier or the anonymous
+  one, without your name, notes or settings. The link works for a year after you last sent it,
+  and you can stop it at any time from Account → Song links you sent. Texts from «Laudele
+  Domnului», from cantaricrestine.ro and from a church collection get no short link: when you
+  send such a song, the long link goes out, which does not pass through our server. Without an
+  account, the link is tied to that phone, like a setlist shared without an account, and the
+  identifier is the same one as in the setlists you open or share and in the reports and
+  messages you send us. Someone who opens it with a version older than 1.33.0 sees it as a
+  one-song setlist and may appear in its team list, as described below. What this section says
+  about the code reservation and about a setlist taken down after a notice applies to it too.</li>
   <li><strong>The date and the WhatsApp group of a setlist:</strong> the date and time are
   set or changed by the leader and the co-leaders (also from the leader's web page) and
   stay in the setlist while it is shared. Only the leader adds the group link: if you
@@ -862,20 +971,32 @@ also stays on your phone until you open a setlist someone else shared.</p>
   mark that it was taken down, so it cannot be published again under that
   code. For a setlist deleted after its sharing stopped by itself, it keeps the time of
   that deletion, for the same reason.</li>
-  <li><strong>People in a shared setlist:</strong> when you open a shared setlist, its
-  team list records your name and the time you last opened it and, if you give it, your
-  answer on whether you are coming to that setlist, and shows you as "online"
-  for a short while after. With an account, the name is your account's display name (or,
-  if you have none, the generic label "worship team"; versions up to 1.15 used the part of
-  your email before the "@"). Without an account, it is the name you chose in the app,
-  stored with the anonymous identifier the app creates the first time you open a setlist
-  someone else shared (or the one it already created for a mistake report or a feedback message). Only the
-  setlist's leader and the co-leaders the leader appoints can see this list, with one narrow exception: if
-  the setlist was stopped from an app version older than 1.16, whatever is left of the
-  list can be read by anyone who has the code, until our monthly cleanup deletes it.
-  Your answer shows whether you will be at the service on the setlist's date, so it can reveal that you take part in a religious community. That is why we send it only with your explicit consent (GDPR art. 9(2)(a)), asked at your first answer to a leader's setlists; you can withdraw your consent at any time in Settings, and with it your answers are deleted from the setlists followed on that phone and from those you answered from it; consent given on another phone is withdrawn there. It is tied to that date: if the date changes, the old answer no longer counts. You can change it until the setlist starts and withdraw it at any time; more than a day after the service, your phone deletes it by itself the first time you open the setlist, and it does the same after the leader makes you a co-leader; if you are blocked from the setlist, withdrawing it (by you or by your phone) deletes your whole entry; otherwise it stays as long as your entry (see "How long we keep data"). Your entry is deleted once 90 days have passed since you last opened the setlist (by the leader's app, the first time the leader opens the setlist after that, or by our monthly cleanup), when the leader stops sharing it, or
-  when the leader deletes their account; you can ask us by email to delete it at any
-  time.</li>
+  <li><strong>People in a shared setlist:</strong> when you open a shared setlist, its team list
+  records your name and the time you last opened it and, if you give it, your answer on
+  whether you are coming to that setlist, and shows you as "online" for a short while after.
+  With an account, the name is your account's display name (or, if you have none, the generic
+  label "worship team"; versions up to 1.15 used the part of your email before the "@").
+  Without an account, it is the name you chose in the app, stored with the anonymous
+  identifier the app creates the first time you open a setlist someone else shared (or the one
+  it already created for a mistake report, a feedback message or a song sent with a short
+  link). Only the setlist's leader and the co-leaders the leader appoints can see this list,
+  with one narrow exception: if the setlist was stopped from an app version older than 1.16,
+  whatever is left of the list can be read by anyone who has the code, until our monthly
+  cleanup deletes it. Your answer shows whether you will be at the service on the setlist's
+  date, so it can reveal that you take part in a religious community. That is why we send it
+  only with your explicit consent (GDPR art. 9(2)(a)), asked at your first answer to a
+  leader's setlists; you can withdraw your consent at any time in Settings, and with it your
+  answers are deleted from the setlists followed on that phone and from those you answered
+  from it; consent given on another phone is withdrawn there. It is tied to that date: if the
+  date changes, the old answer no longer counts. You can change it until the setlist starts
+  and withdraw it at any time; more than a day after the service, your phone deletes it by
+  itself the first time you open the setlist, and it does the same after the leader makes you
+  a co-leader; if you are blocked from the setlist, withdrawing it (by you or by your phone)
+  deletes your whole entry; otherwise it stays as long as your entry (see "How long we keep
+  data"). Your entry is deleted once 90 days have passed since you last opened the setlist (by
+  the leader's app, the first time the leader opens the setlist after that, or by our monthly
+  cleanup), when the leader stops sharing it, or when the leader deletes their account; you
+  can ask us by email to delete it at any time.</li>
   <li><strong>Co-leaders:</strong> the leader can make you a co-leader with or without an
   account. A co-leader is stored in the shared setlist only as an internal account
   identifier, without a name. Without an account, the role is tied to the anonymous
@@ -883,9 +1004,10 @@ also stays on your phone until you open a setlist someone else shared.</p>
   to an account that already exists (the app warns you first). If you later create a new
   account in the app, the anonymous identifier becomes that account, so your role and your
   chosen name stay.</li>
-  <li><strong>Proposals:</strong> a song you propose to someone else's setlist carries
-  your display name (without an account, the name you chose) and can be read by anyone who
-  has the code until the leader's app takes it in; after that only the song remains.</li>
+  <li><strong>Proposals:</strong> a song you propose to someone else's setlist carries your
+  display name (without an account, the name you chose) and can be read by anyone who has the
+  code until the leader or a co-leader approves or declines it (up to version 1.33.0, until
+  the leader's app takes it in by itself); once approved, only the song remains.</li>
   <li><strong>Blocking:</strong> the leader or a co-leader can block you in their setlist;
   you can then no longer propose songs to it or appear in its team list. Your internal
   identifier (of your account, or the anonymous one), without a name, stays in the shared
@@ -940,19 +1062,40 @@ also stays on your phone until you open a setlist someone else shared.</p>
 </ul>
 
 <h2>Reporting a mistake in a catalog song</h2>
-<p>The "Report a mistake" entry in a catalog song's menu (from 1.7.0) sends us a report
-so we can correct the song in the catalog everyone downloads. It contains only: which
-catalog song (its catalog identifier and, when it has them, the songbook and the hymn
-number), what is wrong (lyrics, chords, title or author, something else), the text you
-write (optional, up to 500 characters), the app version, the date, and an identifier. With
-an account it is your account's identifier. Without one, it is the anonymous identifier
-the app already uses if you gave your name to open or share a setlist, or to answer whether you are coming to one (linked there to that name), or otherwise one it creates for this (Firebase Authentication, without email, password or name); if you later open or share a setlist, or answer whether you are coming, and give your name, that same identifier is used there too. The report itself contains no
-email, no name and no device details. Please don't write personal information in the
-text. Nobody can read reports from the app, not even you; only the developer reads them.
-Each identifier can send one report per song.</p>
+<p>The "Report a mistake" entry in a catalog song's menu (from 1.7.0) sends us a report so we
+  can correct the song in the catalog everyone downloads. It contains only: which catalog song
+  (its catalog identifier and, when it has them, the songbook and the hymn number), what is
+  wrong (lyrics, chords, title or author, something else), the text you write (optional, up to
+  500 characters), the app version, the date, and an identifier. With an account it is your
+  account's identifier. Without one, it is the anonymous identifier the app already uses if
+  you gave your name to open or share a setlist, or to answer whether you are coming to one
+  (linked there to that name), or if you sent a song with a short link, or otherwise one it
+  creates for this (Firebase Authentication, without email, password or name); if you later
+  open or share a setlist, or answer whether you are coming, and give your name, that same
+  identifier is used there too. The report itself contains no email, no name and no device
+  details. Please don't write personal information in the text. Nobody can read reports from
+  the app, not even you; only the developer reads them. Each identifier can send one report
+  per song.</p>
 
 <h2>Feedback messages</h2>
-<p>Settings &gt; Feedback (from version 1.28.0) sends us the message you write there, so you don't need a mail app. It contains only: your message (up to 2000 characters), an email address or phone number only if you choose to write one so we can reply (optional; the message reaches us without it), the app version, the platform (Android or iOS), the app's language, the date and an identifier, chosen as for a mistake report: with an account, your account's; without one, the anonymous identifier the app already uses if you gave your name to open or share a setlist, or to answer whether you are coming to one (linked there to that name), or otherwise one it creates for this (Firebase Authentication, without email, password or name); if you later open or share a setlist, or answer whether you are coming, and give your name, that same identifier is used there too. The message itself contains no name and no device details. Please don't write other personal information in the message. Nobody can read these messages from the app, not even you; only the developer reads them. We use the contact only to reply to that message, on the channel you left: an email address by email; a phone number by SMS or a call (through the phone operator) or on WhatsApp. On WhatsApp, the number and the messages go through WhatsApp (Meta Platforms Ireland Ltd.), under WhatsApp's terms and privacy policy (see "Who receives your data" and "How long we keep data"). Each identifier can send three messages a day. You can still write to us by email instead, from the same screen.</p>
+<p>Settings &gt; Feedback (from version 1.28.0) sends us the message you write there, so you
+  don't need a mail app. It contains only: your message (up to 2000 characters), an email
+  address or phone number only if you choose to write one so we can reply (optional; the
+  message reaches us without it), the app version, the platform (Android or iOS), the app's
+  language, the date and an identifier, chosen as for a mistake report: with an account, your
+  account's; without one, the anonymous identifier the app already uses if you gave your name
+  to open or share a setlist, or to answer whether you are coming to one (linked there to that
+  name), or if you sent a song with a short link, or otherwise one it creates for this
+  (Firebase Authentication, without email, password or name); if you later open or share a
+  setlist, or answer whether you are coming, and give your name, that same identifier is used
+  there too. The message itself contains no name and no device details. Please don't write
+  other personal information in the message. Nobody can read these messages from the app, not
+  even you; only the developer reads them. We use the contact only to reply to that message,
+  on the channel you left: an email address by email; a phone number by SMS or a call (through
+  the phone operator) or on WhatsApp. On WhatsApp, the number and the messages go through
+  WhatsApp (Meta Platforms Ireland Ltd.), under WhatsApp's terms and privacy policy (see "Who
+  receives your data" and "How long we keep data"). Each identifier can send three messages a
+  day. You can still write to us by email instead, from the same screen.</p>
 
 <h2>Crash reports</h2>
 <p>From version 1.16, crash reports are off until you turn them on, in Settings (where the
@@ -1020,10 +1163,11 @@ notification settings ("Sharing tips" on Android).</p>
 
 <h2>Who receives your data</h2>
 <ul>
-  <li><strong>Google (Firebase)</strong>, as our processor, under the Firebase data
-  processing terms: Firebase Authentication (accounts and anonymous identifiers, including that of the leader's web page), Cloud Firestore (synced data, shared setlists, reports and feedback messages; EU region), Crashlytics
-  (only if you turn it on, except the one-time case on iPhone and iPad, see
-  "Crash reports") and App Check.</li>
+  <li><strong>Google (Firebase)</strong>, as our processor, under the Firebase data processing
+  terms: Firebase Authentication (accounts and anonymous identifiers, including that of the
+  leader's web page), Cloud Firestore (synced data, shared setlists, songs sent with a short
+  link, reports and feedback messages; EU region), Crashlytics (only if you turn it on, except
+  the one-time case on iPhone and iPad, see "Crash reports") and App Check.</li>
   <li><strong>Google and Apple, when you sign in with them:</strong> they authenticate you
   as controllers in their own right, under their own privacy policies, and pass your email
   and name to Firebase Authentication. With Sign in with Apple you can hide your email;
@@ -1034,14 +1178,14 @@ notification settings ("Sharing tips" on Android).</p>
   <li><strong>GitHub, the App Store and Google Play:</strong> the technical
   requests described above and, for notices about content, GitHub also hosts the
   log described under "Contact", without names or addresses.</li>
-  <li><strong>Google (Gmail), when you write to us by email:</strong> your message (with the
-  app version the app fills in when you use "Write an email"), your
-  address and the name you give are kept in the developer's Gmail account. So is your
-  account's address if we write to you because a setlist you shared was taken down (see
+  <li><strong>Google (Gmail), when you write to us by email:</strong> your message (with the app
+  version the app fills in when you use "Write an email"), your address and the name you give
+  are kept in the developer's Gmail account. So is your account's address if we write to you
+  because a setlist you shared or a song you sent with a short link was taken down (see
   "Contact").</li>
   <li><strong>The phone operator and WhatsApp, when we reply to a feedback message on a phone number:</strong> an SMS or a call goes through the phone operator. On WhatsApp, the number and the messages go through WhatsApp (Meta Platforms Ireland Ltd.), under WhatsApp's terms and privacy policy. The conversations stay on the developer's phone and may be included in its backup (iCloud or Google).</li>
-  <li><strong>Anyone who has a setlist's code:</strong> what that setlist shares, as
-  described under "Shared setlists".</li>
+  <li><strong>Anyone who has a setlist's code or a song's short link:</strong> what that setlist
+  or song shares, as described under "Shared setlists".</li>
 </ul>
 <p>We do not sell your data and do not pass it to anyone else.</p>
 
@@ -1060,9 +1204,10 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
 
 <h2>Legal bases (GDPR art. 6 and 9)</h2>
 <ul>
-  <li><strong>Performance of the service you ask for (art. 6(1)(b)):</strong> the account
-  and its sync, shared setlists, your name and your answer on whether you are coming in
-  a setlist's team, co-leaders (also from the leader's web page) and proposals.</li>
+  <li><strong>Performance of the service you ask for (art. 6(1)(b)):</strong> the account and its
+  sync, shared setlists and songs sent with a short link, your name and your answer on whether
+  you are coming in a setlist's team, co-leaders (also from the leader's web page) and
+  proposals.</li>
   <li><strong>Legitimate interest (art. 6(1)(f)):</strong> mistake reports (keeping the catalog correct), feedback messages and the emails you write to us (answering you and improving the app),
   App Check, the code reservation and blocking (keeping the shared
   setlists safe from abuse), the copy of a setlist taken down after a notice (restoring it
@@ -1107,8 +1252,12 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
   the leader and the co-leaders see the setlist after it, and the leader can share it
   again; it is deleted the same way 30 days after its sharing stopped by itself, if nothing
   has been written in it for 30 days either.</li>
-  <li><strong>Proposals:</strong> until the leader's app takes them in; then only the song
-  remains in the setlist.</li>
+  <li><strong>Songs sent with a short link:</strong> one year after you last sent them, or until
+  you stop the link or delete your account. After the year only you can read them, and the
+  document is deleted 30 days later. The code reservation stays, as for setlists.</li>
+  <li><strong>Proposals:</strong> until the leader or a co-leader approves or declines them (up to
+  version 1.33.0, until the leader's app takes them in); if nobody decides, for as long as the
+  shared setlist exists. Once approved, only the song remains in the setlist.</li>
   <li><strong>The presentation position:</strong> until the leader closes the
   presentation; if the app was killed, until the first time an editor opens the setlist
   after 3 hours, or until sharing stops. No history is kept.</li>
@@ -1118,9 +1267,9 @@ Google LLC is certified under the EU-U.S. Data Privacy Framework.</p>
   correction is published in the catalog or the report is rejected); any report older than
   12 months is deleted regardless.</li>
   <li><strong>Feedback messages, with the contact you added:</strong> deleted 30 days after being handled (answered or noted); any message older than 12 months is deleted regardless. If we reply by email, that exchange is kept in Gmail, as described under "Google (Gmail)"; if we reply by SMS, a call or WhatsApp, the messages and calls stay on the developer's phone (and in its backup) while the conversation lasts, then at most 12 months after the last message, like emails.</li>
-  <li><strong>Anonymous identifiers:</strong> one unused for 12 months (the app has not
-  connected with it at all in that time) is deleted, together with the name on it, except
-  one that still has a shared setlist: it stays until that setlist is deleted.</li>
+  <li><strong>Anonymous identifiers:</strong> one unused for 12 months (the app has not connected
+  with it at all in that time) is deleted, together with the name on it, except one that still
+  has a shared setlist or a song sent with a short link: it stays until they are deleted.</li>
   <li><strong>The leader's web page:</strong> its identifier, until you press
   "Exit", which deletes it; closing the tab ends the session but does not delete it,
   and one unused for 12 months is deleted like any anonymous identifier. Its place
@@ -1167,30 +1316,36 @@ the EU country where you live.</p>
 <h2>Deletion</h2>
 <ul>
   <li><strong>With an account:</strong> deleting your account in the app (Account → Delete
-  account) stops the setlists you share (their codes stop working and everything stored
-  in them is removed, except the code reservation described above), removes your name
-  from the team lists of the setlists you followed on that phone, together with your
-  proposals to them not yet taken in and the position record of a presentation you were
-  leading in them, asks Google (and, on
-  iPhone and iPad, Apple) to remove the app's access to the Google or Apple account you
-  signed in with, and removes your authentication record and your private synced
-  data. This needs an internet connection
-  and a recent sign-in; the app asks you to sign in again if necessary. Entries and
-  proposals in other setlists that you opened from a different device are deleted as described under "How
-  long we keep data", or we remove them on request by email. Mistake reports and feedback messages you sent are deleted as described there too; we delete them sooner on request by email. If you
-  created the account after using the app without one, this also covers the entries from
-  before.</li>
+  account) stops the setlists you share and the song links you sent (their codes stop working
+  and everything stored in them is removed, except the code reservation described above),
+  removes your name from the team lists of the setlists you followed on that phone, together
+  with your proposals still waiting in them and the position record of a presentation you were
+  leading in them, asks Google (and, on iPhone and iPad, Apple) to remove the app's access to
+  the Google or Apple account you signed in with, and removes your authentication record and
+  your private synced data. This needs an internet connection and a recent sign-in; the app
+  asks you to sign in again if necessary. Entries and proposals in other setlists that you
+  opened from a different device are deleted as described under "How long we keep data", or we
+  remove them on request by email. Mistake reports and feedback messages you sent are deleted
+  as described there too; we delete them sooner on request by email. If you created the
+  account after using the app without one, this also covers the entries from before. From a
+  phone with a version older than 1.34.0, song links stay until they expire; write to us and
+  we stop them.</li>
   <li><strong>Without an account:</strong> Account → Delete my data from setlists first stops
-  sharing the setlists you lead without an account, then removes your entries from the team lists of the setlists you followed on that phone, together
-  with your proposals to them not yet taken in and the position record of a presentation
-  you were leading in them, removes your name from the anonymous identifier and deletes the identifier. If Firebase no
-  longer lets the phone delete it (it can ask for a recent sign-in, which an anonymous
-  identifier cannot give), an identifier without a name or any data remains in Firebase
-  Authentication; it no longer leads to you and is deleted after 12 months unused. The name you chose stays only on your phone. Signing in to an account that
-  already exists removes those entries and that name first, too; while you lead setlists
-  without an account, the app does not sign you in to an existing account until you stop
-  sharing them (a new account keeps them). Entries left behind (for
-  example, opened offline) are deleted after 90 days, or on request by email. Mistake reports and feedback messages you sent are deleted as described under "How long we keep data", or sooner on request by email; once the identifier is deleted, they no longer lead to you, except through a contact you wrote in a feedback message.</li>
+  sharing the setlists you lead without an account and the song links you sent, then removes
+  your entries from the team lists of the setlists you followed on that phone, together with
+  your proposals still waiting in them and the position record of a presentation you were
+  leading in them, removes your name from the anonymous identifier and deletes the identifier.
+  If Firebase no longer lets the phone delete it (it can ask for a recent sign-in, which an
+  anonymous identifier cannot give), an identifier without a name or any data remains in
+  Firebase Authentication; it no longer leads to you and is deleted after 12 months unused.
+  The name you chose stays only on your phone. Signing in to an account that already exists
+  removes those entries and that name first, too; while you lead setlists or have song links
+  without an account, the app does not sign you in to an existing account until you stop them
+  (a new account keeps them). Entries left behind (for example, opened offline) are deleted
+  after 90 days, or on request by email. Mistake reports and feedback messages you sent are
+  deleted as described under "How long we keep data", or sooner on request by email; once the
+  identifier is deleted, they no longer lead to you, except through a contact you wrote in a
+  feedback message.</li>
 </ul>
 
 <h2 id="deletion">Account &amp; data deletion requests</h2>
@@ -1199,8 +1354,8 @@ the EU country where you live.</p>
 <em>Account → Delete account</em>.</p>
 <p>If you no longer have the app installed, email
 <a href="mailto:ontagonal@gmail.com?subject=Account%20deletion%20Praise%20Songs">ontagonal@gmail.com</a>
-from the address you registered with and your account, private synced data and the setlists
-you share will be deleted within 30 days.</p>
+from the address you registered with and your account, private synced data, the setlists you
+share and the song links you sent will be deleted within 30 days.</p>
 <p>If you signed in with Apple and chose to hide your email, we only know a private relay
 address, so a message from your real address does not lead us to your account: send us
 that private address instead. You find it on your iPhone in Settings, under your Apple
@@ -1211,14 +1366,17 @@ the name you chose and the setlist codes.</p>
 </div>
 
 <h2>Children</h2>
-<p>The app is not directed at children and does not ask anyone's age. Without an account,
-apart from the technical requests (see "Technical requests, with or without an account"),
-the only personal data it sends is the name you choose when you open a setlist someone
-else shared or share a setlist yourself, with an anonymous identifier (and, when you
-share, the setlist; in a setlist you open, your answer on whether you are coming, if you
-give it), the mistake reports you choose to send, which carry no name and no email, the feedback messages you choose to send, which carry an email or phone number only if you write one, and the crash reports, sent only if you turn them on (except
-the one-time case on iPhone and iPad, see "Crash reports"). With an account, it keeps the
-data listed under "What syncs with your account".</p>
+<p>The app is not directed at children and does not ask anyone's age. Without an account, apart
+  from the technical requests (see "Technical requests, with or without an account"), the only
+  personal data it sends is the name you choose when you open a setlist someone else shared or
+  share a setlist yourself, with an anonymous identifier (and, when you share, the setlist; in
+  a setlist you open, your answer on whether you are coming, if you give it), the songs you
+  choose to send with a short link, with an anonymous identifier and no name, the mistake
+  reports you choose to send, which carry no name and no email, the feedback messages you
+  choose to send, which carry an email or phone number only if you write one, and the crash
+  reports, sent only if you turn them on (except the one-time case on iPhone and iPad, see
+  "Crash reports"). With an account, it keeps the data listed under "What syncs with your
+  account".</p>
 
 <h2>Library content</h2>
 <ul>
@@ -1266,11 +1424,12 @@ the date it arrived, what it is about (the setlist code or the song), what we di
 answered and a reference to the conversation in Gmail, without your name or address, in the
 developer's private code repository on GitHub, for as long as needed.</p>
 
-<p>If a setlist you share is taken down after a notice or a report, we email you the reason
-at your account's address, from the same Gmail account, and tell you how to contest the
-decision. The log keeps only the date of that email and a reference to the conversation,
-without your address. Without an account we have no address to write to; you can write to
-us, with the setlist's code, and we answer with the reason.</p>
+<p>If a setlist you share or a song you sent with a short link is taken down after a notice or
+  a report, we email you the reason at your account's address, from the same Gmail account,
+  and tell you how to contest the decision. The log keeps only the date of that email and a
+  reference to the conversation, without your address. Without an account we have no address
+  to write to; you can write to us, with the setlist's code or the song's link, and we answer
+  with the reason.</p>
 
 </body>
 </html>
